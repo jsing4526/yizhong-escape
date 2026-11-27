@@ -1295,3 +1295,6 @@ body.light .hud {
 
 /* 上课横幅下移,避开属性栏 */
 .class-banner { top: 202px; }
+
+/* 加载条不拦截点击 */
+.load-overlay { pointer-events: none; }

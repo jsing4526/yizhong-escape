@@ -1795,11 +1795,12 @@ function init() {
   document.addEventListener('pointerdown', function () {
     AudioMgr.boot();
     AudioMgr.startMusic(Store.settings().music);
+  }, { once: true });
+
+  /* 启动流程:回主页 → 加载条 → 首次弹交流群(不在pointerdown内!) */
   show('scr-home');
   runLoadBar();
-  if (window.__testNoAnn) return;   // 测试跳过首次弹窗
-  showGroupOnce();
-  }, { once: true });
+  if (!window.__testNoAnn) showGroupOnce();   // 测试跳过首次弹窗
 
   /* 游戏时钟每秒刷新 */
   setInterval(function () {
