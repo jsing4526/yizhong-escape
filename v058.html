@@ -1,0 +1,4604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#070b12">
+<title>逃离遵化益众</title>
+<style>
+/* ============================================================
+ * 逃离遵化益众 - 科技感简洁 UI v0.2(深色默认,支持浅色)
+ * ============================================================ */
+:root {
+  --bg: #070b12;
+  --bg2: #0b1220;
+  --panel: rgba(15, 22, 36, 0.92);
+  --panel2: #16202f;
+  --line: #22334a;
+  --text: #e8eef6;
+  --dim: #7e8fa5;
+  --accent: #3fd0f5;
+  --accent2: #7c8cff;
+  --gold: #ffd97a;
+  --danger: #ff5d73;
+  --ok: #4ade80;
+  --glow: 0 0 14px rgba(63, 208, 245, 0.35);
+}
+body.light {
+  --bg: #eef1f6;
+  --bg2: #e2e7ef;
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel2: #e8edf4;
+  --line: #ccd5e0;
+  --text: #17222f;
+  --dim: #5a6a7c;
+  --accent: #0ea5d6;
+  --accent2: #5a6bf0;
+  --glow: 0 0 12px rgba(14, 165, 214, 0.25);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+button { font-family: inherit; transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease; }
+button:active { transform: scale(0.94); }
+.hidden { display: none !important; }
+
+/* ---------- 屏幕与转场 ---------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  z-index: 10;
+}
+.screen.active { display: flex; animation: screenIn 0.32s ease both; }
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 背景 ---------- */
+.bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  z-index: 0;
+}
+.bg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(4, 8, 15, 0.6) 0%, rgba(4, 8, 15, 0.25) 45%, rgba(4, 8, 15, 0.9) 100%);
+}
+body.light .bg-veil {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.15) 45%, rgba(238, 241, 246, 0.92) 100%);
+}
+.scanline {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(63, 208, 245, 0.03) 0 1px, transparent 1px 4px);
+  mix-blend-mode: screen;
+}
+
+/* ---------- 通用按钮 ---------- */
+.btn-big {
+  min-width: 250px;
+  padding: 16px 48px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: #04101a;
+  background: linear-gradient(135deg, #57e0ff, #2fb7ee);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 0 26px rgba(63, 208, 245, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+.btn-big:active { transform: scale(0.95); box-shadow: 0 0 40px rgba(63, 208, 245, 0.65); }
+.icon-btn {
+  position: absolute;
+  z-index: 5;
+  padding: 9px 14px;
+  font-size: 14px;
+  color: var(--text);
+  background: rgba(9, 15, 26, 0.72);
+  border: 1px solid rgba(63, 208, 245, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.icon-btn:active { transform: scale(0.92); box-shadow: var(--glow); }
+body.light .icon-btn { background: rgba(255, 255, 255, 0.8); border-color: rgba(14, 165, 214, 0.3); }
+.tl { top: 14px; left: 12px; }
+.tr { top: 14px; right: 12px; }
+.tr2 { top: 66px; right: 12px; }
+.tr3 { top: 118px; right: 12px; }
+.br { bottom: 16px; right: 12px; }
+.bl { bottom: 16px; left: 12px; }
+
+/* 行为面板按钮 */
+.act-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #04101a;
+  background: linear-gradient(135deg, #57e0ff, #2fb7ee);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 0 14px rgba(63, 208, 245, 0.3);
+  cursor: pointer;
+}
+.act-btn:disabled {
+  background: var(--panel2);
+  color: var(--dim);
+  border-color: var(--line);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- 主页 ---------- */
+.home-center {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  text-align: center;
+  padding: 0 20px;
+}
+.game-logo {
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: var(--accent);
+  margin-bottom: 12px;
+  text-shadow: 0 0 12px rgba(63, 208, 245, 0.8);
+}
+.game-title {
+  font-size: 40px;
+  margin: 0 0 10px;
+  letter-spacing: 5px;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.85), 0 0 34px rgba(63, 208, 245, 0.45);
+}
+.game-subtitle {
+  margin: 0 0 44px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+body.light .game-title { color: #17222f; text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9); }
+body.light .game-subtitle { color: #41536a; text-shadow: none; }
+.home-footer {
+  position: absolute;
+  bottom: 10px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.55);
+  z-index: 2;
+}
+.home-footer .disclaimer { font-size: 10px; color: rgba(255, 255, 255, 0.4); }
+.home-footer .contact-link {
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+}
+body.light .home-footer { color: var(--dim); }
+body.light .home-footer .disclaimer { color: var(--dim); }
+
+/* ---------- 面板页 ---------- */
+.panel-page { background: var(--bg); padding: 0 14px; overflow-y: auto; }
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 2px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 2;
+}
+.panel-title { font-size: 18px; font-weight: 700; flex: 1; }
+.panel-body { padding-bottom: 24px; }
+
+.btn-back {
+  padding: 8px 15px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn-back:active { border-color: var(--accent); box-shadow: var(--glow); }
+
+/* ---------- 存档 ---------- */
+.save-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+  animation: screenIn 0.3s ease both;
+}
+.save-main { flex: 1; min-width: 0; }
+.save-title { font-size: 15px; font-weight: 700; }
+.save-sub { font-size: 12px; color: var(--dim); margin-top: 4px; }
+.save-btns { display: flex; flex-direction: column; gap: 6px; }
+.btn-mini {
+  padding: 7px 16px;
+  font-size: 13px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  color: var(--text);
+  background: var(--panel2);
+}
+.btn-mini.ok { color: #04101a; background: var(--ok); border-color: var(--ok); font-weight: 700; }
+.btn-mini.danger { color: #fff; background: rgba(255, 93, 115, 0.18); border-color: var(--danger); }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
+.badge-run { background: rgba(63, 208, 245, 0.18); color: var(--accent); }
+.badge-win { background: rgba(255, 217, 122, 0.22); color: var(--gold); }
+.badge-dead { background: rgba(255, 93, 115, 0.2); color: var(--danger); }
+.empty-tip { text-align: center; color: var(--dim); padding: 48px 0; line-height: 1.9; font-size: 14px; }
+
+/* ---------- 设置 ---------- */
+.set-block {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.set-label { font-size: 13px; color: var(--dim); margin-bottom: 10px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.pill.selected {
+  background: rgba(63, 208, 245, 0.18);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: var(--glow);
+}
+.pill input { display: none; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+
+/* ---------- 角色卡 ---------- */
+.card-field { margin-bottom: 18px; }
+.card-label { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.card-label small { color: var(--dim); font-weight: 400; margin-left: 6px; }
+.card-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+}
+.card-input:focus { border-color: var(--accent); box-shadow: var(--glow); }
+.faction-row { display: flex; gap: 10px; }
+.faction {
+  flex: 1;
+  position: relative;
+  padding: 14px 0;
+  text-align: center;
+  font-size: 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+}
+.faction.selected { border-color: var(--accent); background: rgba(63, 208, 245, 0.14); box-shadow: var(--glow); }
+.faction.disabled { opacity: 0.45; cursor: not-allowed; }
+.faction .lock { display: block; font-size: 11px; color: var(--danger); margin-top: 4px; }
+.faction.selected .lock { display: none; }
+.card-actions { display: flex; gap: 10px; margin-top: 6px; }
+.card-actions .btn-big { flex: 1; letter-spacing: 2px; font-size: 17px; }
+.card-actions .btn-back { flex: 0 0 auto; font-size: 15px; padding: 8px 18px; }
+
+/* ---------- 游戏界面 ---------- */
+.clock {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9), 0 0 18px rgba(63, 208, 245, 0.7);
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+}
+body.light .clock { color: #17222f; text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9), 0 0 14px rgba(14, 165, 214, 0.4); }
+.game-floor {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  min-width: 58px;
+  padding: 4px 14px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--accent);
+  background: rgba(9, 15, 26, 0.72);
+  border: 1px solid rgba(63, 208, 245, 0.4);
+  border-radius: 14px;
+  box-shadow: var(--glow);
+  backdrop-filter: blur(6px);
+}
+body.light .game-floor { background: rgba(255, 255, 255, 0.85); }
+
+.hud {
+  position: absolute;
+  z-index: 5;
+  top: 84px;
+  left: 12px;
+  max-width: 64%;
+  background: linear-gradient(160deg, rgba(11, 18, 31, 0.94), rgba(8, 13, 23, 0.94));
+  border: 1px solid rgba(63, 208, 245, 0.35);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5), var(--glow);
+  backdrop-filter: blur(8px);
+}
+body.light .hud {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(242, 246, 250, 0.97));
+  border-color: rgba(14, 165, 214, 0.3);
+}
+.hud-top { display: flex; align-items: baseline; gap: 8px; }
+.hud-name { font-size: 16px; font-weight: 700; }
+.hud-form { font-size: 12px; }
+.hud-cls { font-size: 11px; color: var(--dim); margin-top: 2px; }
+.hud-loc { font-size: 11px; color: var(--dim); margin-top: 2px; }
+.stat-row { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+.stat-name { font-size: 11px; width: 34px; color: var(--dim); }
+.stat-bar { flex: 1; height: 9px; background: rgba(255, 255, 255, 0.14); border-radius: 5px; overflow: hidden; }
+.stat-fill { height: 100%; border-radius: 5px; transition: width 0.3s; }
+#hp-fill { background: linear-gradient(90deg, #ff5d73, #ff8a9b); }
+#sp-fill { background: linear-gradient(90deg, #2fd489, #4ade80); }
+#san-fill { background: linear-gradient(90deg, #8b7cf7, #b39ddb); }
+.stat-num { font-size: 11px; width: 30px; text-align: right; color: var(--text); }
+
+/* ---------- 对话(galgame) ---------- */
+.dlg {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 90;
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(6, 10, 18, 0.4), rgba(6, 10, 18, 0.96) 45%);
+  cursor: pointer;
+}
+.dlg.dlg-in { animation: dlgIn 0.3s ease both; }
+@keyframes dlgIn {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.light .dlg { background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.97) 45%); }
+.dlg-portrait {
+  flex: 0 0 88px;
+  height: 118px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  border: 1px solid rgba(63, 208, 245, 0.4);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), var(--glow);
+}
+.dlg-portrait img { width: 100%; height: 100%; object-fit: cover; display: none; }
+.dlg-body { flex: 1; min-width: 0; }
+.dlg-name {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(9, 15, 26, 0.8);
+  border: 1px solid rgba(63, 208, 245, 0.35);
+  border-radius: 9px;
+  padding: 3px 12px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+body.light .dlg-name { background: rgba(255, 255, 255, 0.85); }
+.dlg-text {
+  font-size: 15.5px;
+  line-height: 1.75;
+  min-height: 54px;
+  color: var(--text);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+body.light .dlg-text { text-shadow: none; }
+.dlg-choices { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.choice-btn {
+  padding: 11px 14px;
+  font-size: 14px;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  cursor: pointer;
+  animation: screenIn 0.25s ease both;
+}
+.choice-btn:active { border-color: var(--accent); box-shadow: var(--glow); }
+.dlg-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 4px;
+  font-size: 10px;
+  color: var(--dim);
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+/* ---------- 提示 ---------- */
+.toast {
+  position: fixed;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99;
+  max-width: 84%;
+  padding: 10px 18px;
+  font-size: 13px;
+  text-align: center;
+  color: #fff;
+  background: rgba(9, 15, 26, 0.9);
+  border: 1px solid rgba(63, 208, 245, 0.4);
+  border-radius: 20px;
+  box-shadow: var(--glow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.toast.show { opacity: 1; }
+
+/* ---------- 地图 ---------- */
+#scr-map { background: transparent; }
+#scr-map .bg-img { z-index: 0; }
+#scr-map .map-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(3, 6, 11, 0.6);
+  pointer-events: none;
+}
+/* 地图内容全部浮在背景图与暗幕之上 */
+#scr-map > *:not(.bg-img):not(.map-veil) { position: relative; z-index: 2; }
+.map-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 6px;
+}
+.map-top .btn-back { flex: 0 0 auto; }
+.map-floor {
+  flex: 1;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-shadow: 0 0 22px rgba(63, 208, 245, 0.75);
+}
+.map-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 4px;
+}
+#map-svg {
+  height: 100%;
+  max-width: 100%;
+  display: block;
+}
+.map-pos {
+  text-align: center;
+  font-size: 12px;
+  color: var(--dim);
+  padding: 2px 0;
+}
+.map-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px 0;
+}
+.map-act {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #04101a;
+  background: linear-gradient(135deg, #57e0ff, #2fb7ee);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 0 16px rgba(63, 208, 245, 0.35);
+  cursor: pointer;
+  animation: screenIn 0.25s ease both;
+}
+.map-act.danger { background: linear-gradient(135deg, #ffd97a, #f0b54a); box-shadow: 0 0 16px rgba(255, 217, 122, 0.4); }
+.dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0 2px;
+}
+.dpad-mid { display: flex; gap: 4px; }
+.dpad-btn {
+  width: 54px;
+  height: 40px;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.dpad-btn:active { border-color: var(--accent); box-shadow: var(--glow); }
+.dpad-btn:disabled { opacity: 0.28; }
+.contact-line { font-size: 17px; margin: 6px 0 8px; }
+.contact-line b { color: var(--accent); font-size: 20px; letter-spacing: 2px; }
+.contact-tip { font-size: 12px; color: var(--dim); margin-bottom: 12px; }
+.map-legend {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 10px 10px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.map-legend i {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+.lg-pl { background: #ffe066; }
+.lg-go { background: #57e07a; }
+.lg-st { background: #7ad7ff; }
+.lg-ro { background: #4a5a6a; }
+.map-class-panel {
+  position: absolute;
+  left: 10px; right: 10px;
+  bottom: 96px;
+  max-height: 44%;
+  overflow-y: auto;
+  background: rgba(9, 15, 26, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  z-index: 8;
+}
+body.light .map-class-panel { background: rgba(255, 255, 255, 0.97); }
+.cp-title { font-size: 12px; color: var(--gold); margin-bottom: 8px; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 11px;
+  padding: 4px 9px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+}
+.chip.own { border-color: #ffe066; color: #ffe066; font-weight: 700; }
+.pl-pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ---------- 游戏内菜单 ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(3, 6, 11, 0.6);
+}
+.overlay .sheet {
+  width: 100%;
+  max-height: 82%;
+  overflow-y: auto;
+  background: var(--bg);
+  border-top: 1px solid rgba(63, 208, 245, 0.3);
+  border-radius: 20px 20px 0 0;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  animation: dlgIn 0.28s ease both;
+}
+.sheet-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+.gm-btns { display: flex; gap: 10px; margin-top: 14px; }
+.gm-btns .pill { flex: 1; text-align: center; }
+
+/* ---------- 结局 ---------- */
+.end-box { margin: auto; text-align: center; padding: 0 30px; }
+.end-title { font-size: 34px; font-weight: 900; margin-bottom: 18px; letter-spacing: 3px; }
+.end-text { font-size: 15px; line-height: 2; color: var(--dim); margin-bottom: 34px; }
+
+@media (min-width: 520px) {
+  .screen { max-width: 480px; left: 50%; transform: translateX(-50%); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .screen.active { animation: fadeOnly 0.32s ease both; }
+  .dlg { max-width: 480px; left: 50%; transform: translateX(-50%); }
+  .dlg.dlg-in { animation: fadeOnly 0.3s ease both; }
+  .toast { max-width: 440px; }
+}
+@keyframes fadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- v0.3 战斗/等级/状态/背包 ---------- */
+.tr4 { top: 170px; right: 12px; }
+.hud-lv {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 1px 8px;
+  border: 1px solid;
+  border-radius: 8px;
+  letter-spacing: 1px;
+}
+.exp-row { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+.exp-bar { flex: 1; height: 7px; background: rgba(255, 255, 255, 0.14); border-radius: 4px; overflow: hidden; }
+.exp-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #3fd0f5, #7c8cff); transition: width 0.3s; }
+.exp-num { font-size: 10px; color: var(--dim); min-width: 44px; text-align: right; }
+.stat-pop {
+  position: absolute;
+  left: 12px;
+  bottom: -26px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.stat-pop.show { opacity: 1; transform: translateY(-4px); }
+.status-col {
+  position: absolute;
+  left: 12px;
+  bottom: 90px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.status-badge {
+  padding: 5px 10px;
+  font-size: 11px;
+  color: #ffd97a;
+  background: rgba(9, 15, 26, 0.85);
+  border: 1px solid rgba(255, 217, 122, 0.5);
+  border-radius: 9px;
+  cursor: pointer;
+  max-width: 44vw;
+}
+.status-badge.ghost { color: #fff; background: rgba(255, 45, 85, 0.55); border-color: #ff2d55; animation: pulse 0.9s infinite; }
+.bag-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.bag-name { font-size: 15px; }
+.bag-note { font-size: 12px; color: var(--dim); }
+.foe-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.foe-pic {
+  flex: 0 0 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--accent);
+  background: var(--panel2);
+  border: 2px dashed rgba(63, 208, 245, 0.5);
+  border-radius: 14px;
+}
+.foe-info { flex: 1; }
+.foe-name { font-size: 17px; font-weight: 700; }
+.foe-tag { font-size: 12px; color: var(--dim); margin: 3px 0 6px; }
+.foe-hp { background: linear-gradient(90deg, #ff5d73, #ff8a9b) !important; }
+.foe-log {
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 8px 10px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.busy-bar { height: 14px; margin: 8px 0; }
+#busy-bar { background: linear-gradient(90deg, #3fd0f5, #7c8cff) !important; }
+.ghost-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 0, 128, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(0, 255, 200, 0.3), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255, 220, 0, 0.2), transparent 60%);
+  animation: ghostShift 2.4s infinite alternate;
+}
+.ghost-overlay.ghost-final { animation: ghostFinal 0.6s infinite; background: #ff2d55; mix-blend-mode: normal; opacity: 0.95; }
+.ghost-text {
+  position: absolute;
+  font-size: 15px;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 0 8px #ff2d55, 0 0 18px #3fd0f5;
+  transform: rotate(-6deg);
+  opacity: 0.9;
+}
+@keyframes ghostShift {
+  0% { filter: hue-rotate(0deg); opacity: 0.55; }
+  100% { filter: hue-rotate(160deg); opacity: 0.9; }
+}
+@keyframes ghostFinal {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ---------- 更新日志 ---------- */
+.tl2 { top: 14px; left: 108px; }
+.changelog-list { max-height: 56vh; overflow-y: auto; }
+.log-row {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.log-head { display: flex; justify-content: space-between; align-items: baseline; }
+.log-head b { color: var(--accent); font-size: 15px; }
+.log-time { font-size: 11px; color: var(--dim); }
+.log-text { font-size: 13px; line-height: 1.7; color: var(--text); margin-top: 4px; }
+
+/* ---------- 周边生物 ---------- */
+.map-cb {
+  position: absolute;
+  left: 10px;
+  bottom: 172px;
+  z-index: 9;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #04101a;
+  background: linear-gradient(135deg, #ffd97a, #f0b54a);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 0 16px rgba(255, 217, 122, 0.4);
+  cursor: pointer;
+}
+
+/* ---------- v0.3.4 属性栏/状态/按钮/方格地图 ---------- */
+.hud {
+  top: 8px;
+  left: 8px;
+  background: #0b1220 !important;   /* 纯色不透明,避免 WebView 渲染问题 */
+  border-color: rgba(63, 208, 245, 0.45);
+  backdrop-filter: none;
+}
+body.light .hud { background: #ffffff !important; }
+.hud .status-col {
+  position: static;
+  margin-top: 8px;
+  flex-direction: column;
+  gap: 5px;
+}
+.status-badge { font-size: 10px; padding: 4px 8px; }
+.tr4 { top: 170px; right: 12px; }
+.tr5 { top: 222px; right: 12px; }
+.foe-body {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+.foe-body .foe-pic {
+  flex: 0 0 84px;
+  height: 84px;
+  font-size: 40px;
+}
+.foe-actions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.foe-actions .act-btn { margin-bottom: 0; padding: 12px; }
+.dlg { z-index: 96; }   /* 剧情对话浮在战斗面板之上 */
+
+/* ============ UI 精修:玻璃质感 + 更克制的排版 ============ */
+.hud {
+  background: rgba(9, 15, 26, 0.86);
+  border: 1px solid rgba(63, 208, 245, 0.26);
+  border-radius: 13px;
+  padding: 8px 11px 9px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+body.light .hud {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(14, 165, 214, 0.25);
+}
+.hud-name { font-size: 15px; }
+.hud-form { font-size: 11px; }
+.hud-lv { font-size: 11px; padding: 0 6px; }
+.hud-cls, .hud-loc { font-size: 10px; margin-top: 1px; }
+.hud-loc { color: rgba(126, 143, 165, 0.9); }
+.exp-row { margin-top: 4px; gap: 5px; }
+.exp-bar { height: 6px; }
+.exp-num { font-size: 9px; min-width: 40px; }
+.stat-row { margin-top: 5px; gap: 5px; }
+.stat-name { font-size: 10px; width: 30px; }
+.stat-num { font-size: 10px; width: 34px; }
+.stat-bar { height: 7px; }
+.status-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  max-width: 40vw;
+}
+.icon-btn {
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(9, 15, 26, 0.62);
+  border: 1px solid rgba(63, 208, 245, 0.26);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.game-floor { font-size: 22px; min-width: 46px; padding: 2px 10px; border-radius: 11px; }
+.clock { font-size: 13px; }
+.map-floor { font-size: 28px; }
+.map-top .btn-back { font-size: 13px; padding: 7px 12px; }
+.map-legend { font-size: 10px; gap: 10px; padding: 6px 10px 8px; }
+.map-pos { font-size: 11px; }
+.dpad-btn { width: 48px; height: 36px; font-size: 15px; border-radius: 10px; }
+.map-act { font-size: 13px; padding: 9px 16px; }
+.dlg-text { font-size: 15px; line-height: 1.7; min-height: 48px; }
+.dlg-name { font-size: 12px; padding: 2px 10px; }
+.choice-btn { font-size: 13px; padding: 10px 13px; }
+.pill { font-size: 13px; padding: 7px 14px; }
+.set-block { padding: 12px; border-radius: 12px; margin-bottom: 10px; }
+.set-label { font-size: 12px; margin-bottom: 8px; }
+.sheet { border-radius: 18px 18px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
+.sheet-title { font-size: 16px; margin-bottom: 12px; }
+.save-title { font-size: 14px; }
+.save-sub { font-size: 11px; margin-top: 3px; }
+.save-row { padding: 11px; border-radius: 12px; }
+.game-logo { font-size: 10px; letter-spacing: 5px; margin-bottom: 10px; }
+.game-title { font-size: 34px; letter-spacing: 4px; }
+.game-subtitle { font-size: 13px; margin-bottom: 36px; }
+.btn-big { padding: 13px 38px; font-size: 18px; letter-spacing: 6px; border-radius: 12px; }
+.home-footer { font-size: 10px; }
+.foe-name { font-size: 15px; }
+.foe-log { font-size: 13px; padding: 7px 9px; }
+.chip { font-size: 10px; padding: 3px 8px; }
+.cp-title { font-size: 11px; }
+.card-label { font-size: 13px; }
+.card-input { font-size: 15px; padding: 11px; }
+.faction { font-size: 14px; padding: 12px 0; }
+.contact-line { font-size: 15px; }
+.contact-tip { font-size: 11px; }
+
+/* ---------- v0.3.5 无底色状态栏 ---------- */
+.hud {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 2px 0 0 2px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.55);
+  max-width: 60%;
+}
+.hud-name { font-size: 13px; }
+.hud-form { font-size: 10px; }
+.hud-lv { font-size: 10px; border-width: 1px; }
+.exp-row { margin-top: 3px; }
+.exp-bar { height: 5px; background: rgba(255, 255, 255, 0.22); }
+.exp-num { font-size: 8px; }
+.hud-id { font-size: 9.5px; color: rgba(200, 220, 240, 0.9); margin-top: 3px; }
+.hud-sub {
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  color: rgba(150, 180, 210, 0.85);
+  margin-top: 5px;
+}
+.stat-row { margin-top: 3px; }
+.stat-name { font-size: 9px; width: 26px; }
+.stat-num { font-size: 9px; width: 32px; }
+.stat-bar { height: 5px; background: rgba(255, 255, 255, 0.2); }
+.status-badge {
+  font-size: 9px;
+  padding: 2px 7px;
+  background: rgba(9, 15, 26, 0.55);
+  border-color: rgba(255, 217, 122, 0.4);
+}
+.status-col { margin-top: 3px; gap: 4px; }
+.stat-pop { bottom: -22px; font-size: 11px; }
+
+/* ---------- 属性栏收窄,避免挡住楼层徽章 ---------- */
+.hud { max-width: 46%; }
+.hud-id {
+  font-size: 9px;
+  line-height: 1.5;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-all;
+}
+.hud-name { font-size: 12px; }
+.exp-bar { max-width: 100%; }
+.game-floor { z-index: 6; }
+
+/* ---------- 遭遇/周边生物头像 ---------- */
+.foe-pic { overflow: hidden; }
+.foe-pic-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- 上课横幅 ---------- */
+.class-banner {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffd97a;
+  background: rgba(9, 15, 26, 0.72);
+  border: 1px solid rgba(255, 217, 122, 0.45);
+  border-radius: 12px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- 自检后 UI 打磨 ---------- */
+#btn-foe-attack {
+  background: linear-gradient(135deg, #ff7a8a, #f04a5f);
+  box-shadow: 0 0 14px rgba(240, 74, 95, 0.35);
+}
+#btn-foe-flee {
+  background: var(--panel2);
+  color: var(--text);
+  box-shadow: none;
+}
+#btn-cb-attack {
+  background: linear-gradient(135deg, #ff7a8a, #f04a5f);
+  color: #fff;
+}
+.map-legend i { border-radius: 2px; }
+.lg-pl { width: 10px; height: 10px; background: #ffe066; }
+.lg-go { width: 10px; height: 10px; background: #57e07a; }
+.lg-st { width: 10px; height: 10px; background: #7ad7ff; }
+.lg-ro { width: 10px; height: 10px; background: #4a5a6a; }
+.dpad-btn { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+.foe-actions .act-btn { width: 100%; }
+
+/* ============ v0.5 界面:参考旧前端 jstest3.0.5 的模态风格 ============ */
+.tl3 { top: 66px; left: 12px; }
+.tl4 { top: 118px; left: 12px; }
+.tl5 { top: 170px; left: 12px; }
+.home-sub-btns { display: flex; gap: 12px; margin-top: 14px; }
+.btn-sub {
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #a8c0e0;
+  background: rgba(140, 200, 255, 0.06);
+  border: 1px solid rgba(140, 200, 255, 0.2);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.modal-box {
+  background: linear-gradient(160deg, rgba(20, 36, 72, 0.97), rgba(8, 14, 28, 0.97));
+  border: 1px solid rgba(140, 200, 255, 0.3);
+  border-radius: 22px;
+  padding: 20px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 80vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+}
+.changelog-header { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; margin-bottom: 12px; }
+.changelog-title { margin: 0; font-size: 17px; font-weight: 700; color: #cfe0ff; letter-spacing: 0.08em; }
+.changelog-title2 { font-size: 12px; font-weight: 600; color: #7fa8d8; letter-spacing: 0.14em; margin: 14px 0 6px; }
+.changelog-close {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 200, 255, 0.25);
+  background: rgba(140, 200, 255, 0.08);
+  color: #a8c0e0;
+  font-size: 14px;
+  cursor: pointer;
+}
+.announce-text {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #c3d2ec;
+  background: rgba(140, 200, 255, 0.05);
+  border: 1px solid rgba(140, 200, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.qr-img { width: 100%; max-width: 300px; align-self: center; border-radius: 14px; margin-top: 14px; border: 1px solid rgba(140, 200, 255, 0.2); }
+#changelog-list { font-size: 13px; line-height: 1.75; color: #c3d2ec; overflow-y: auto; }
+
+/* 设置页:蓝玻璃卡片风 */
+#scr-settings .panel-body { padding: 12px; }
+#scr-settings .set-block {
+  background: linear-gradient(160deg, rgba(16, 32, 64, 0.82), rgba(8, 16, 36, 0.82));
+  border: 1px solid rgba(140, 200, 255, 0.15);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+#scr-settings .set-label { color: #7fa8d8; letter-spacing: 0.12em; }
+#scr-settings .pill.selected,
+#scr-settings .pill.actv {
+  background: linear-gradient(135deg, #3b9eff, #8b5cf6);
+  color: #fff;
+  border-color: transparent;
+}
+#scr-settings .btn-back {
+  background: linear-gradient(135deg, #3b9eff, #8b5cf6);
+  color: #fff;
+  border: 0;
+}
+
+/* HUD 新版 */
+.hud { max-width: 52%; }
+.hud-row { display: flex; gap: 8px; align-items: stretch; }
+.hud-pic {
+  flex: 0 0 52px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #cfe0ff;
+  background: rgba(9, 15, 26, 0.55);
+  border: 1px solid rgba(63, 208, 245, 0.4);
+  border-radius: 8px;
+  text-shadow: none;
+}
+.hud-right { flex: 1; min-width: 0; }
+.hud-right .stat-row { margin-top: 3px; }
+.hud-state { font-size: 10px; font-weight: 600; margin-top: 4px; }
+.hud-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 5px;
+  gap: 8px;
+}
+.hud-meta-l { display: flex; flex-direction: column; min-width: 0; }
+.hud-name { font-size: 12px; }
+.hud-cls { font-size: 9px; color: rgba(200, 220, 240, 0.9); }
+.hud-meta-r { display: flex; flex-direction: column; align-items: flex-end; min-width: 76px; }
+.hud-meta-r .hud-lv { font-size: 10px; }
+.exp-row { margin-top: 2px; width: 100%; }
+.exp-bar { height: 5px; }
+.exp-num { font-size: 8px; min-width: 34px; }
+.hud-anom {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 5px;
+}
+.hud-anom-t {
+  flex: 0 0 auto;
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  color: rgba(255, 217, 122, 0.9);
+  padding-top: 3px;
+}
+.hud-anom .status-col { margin-top: 0; gap: 3px; flex-direction: row; flex-wrap: wrap; }
+
+/* ---------- 二次调整 ---------- */
+.home-sub-btns { gap: 8px; margin-top: 10px; }
+.btn-sub { padding: 8px 14px; font-size: 13px; border-radius: 12px; }
+.home .tr2 { top: 66px; right: 12px; }
+.set-body { overflow-y: auto; }
+.overlay { align-items: center; }   /* 弹窗居中 */
+.dlg-avatar img,
+.foe-pic-img { object-position: center top; }   /* 头像默认显示上半部分 */
+/* 属性栏压缩,避免与时间/楼层重叠 */
+.hud { max-width: 42%; left: 5px; }
+.hud-pic { flex: 0 0 44px; min-height: 50px; font-size: 22px; }
+.hud .stat-row { margin-top: 2px; gap: 4px; }
+.hud .stat-name { font-size: 8.5px; width: 22px; }
+.hud .stat-num { font-size: 8.5px; width: 26px; }
+.hud .stat-bar { height: 4.5px; }
+.hud-state { font-size: 9px; margin-top: 2px; }
+.hud-name { font-size: 11px; }
+.hud-cls { font-size: 8.5px; }
+.hud-lv { font-size: 9px; }
+.hud-anom-t { font-size: 8px; }
+.status-badge { font-size: 8.5px; padding: 2px 6px; }
+
+/* ============ v0.5.2 全 UI 中心弹窗 + 蓝色玻璃统一 + 自绘图标 ============ */
+/* 所有弹窗居中 */
+.overlay { align-items: center; justify-content: center; padding: 18px 14px; }
+.overlay .sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: 80vh;
+  background: linear-gradient(160deg, rgba(20, 36, 72, 0.97), rgba(8, 14, 28, 0.97));
+  border: 1px solid rgba(140, 200, 255, 0.3);
+  border-radius: 22px;
+  padding: 18px 16px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  animation: dlgIn 0.28s ease both;
+}
+.sheet-title { font-size: 16px; color: #cfe0ff; letter-spacing: 0.05em; }
+/* 整页面板(存档/角色卡)也做成居中卡片 */
+.panel-page {
+  /* 注意:不能写 display:flex,否则会覆盖 .screen 的 display:none,导致存档页/角色卡永远显示 */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 14px;
+  background: rgba(4, 8, 14, 0.55) !important;
+}
+.panel-page.active { display: flex; }
+.panel-head {
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, rgba(20, 36, 72, 0.95), rgba(8, 14, 28, 0.95));
+  border: 1px solid rgba(140, 200, 255, 0.3);
+  border-radius: 20px 20px 0 0;
+  padding: 12px 16px;
+  margin-bottom: 0;
+}
+.panel-body {
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+  max-height: 62vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, rgba(16, 32, 64, 0.92), rgba(8, 16, 36, 0.92));
+  border: 1px solid rgba(140, 200, 255, 0.25);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  padding: 14px 16px 20px;
+}
+/* 其它功能在交流群下方 */
+.home-sub-btns { flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
+.btn-sub { padding: 8px 16px; font-size: 13px; min-width: 150px; text-align: center; }
+
+/* HUD 下移,避开时钟与楼层;文字防重叠 */
+.hud { top: 66px; max-width: 48%; }
+.hud-name, .hud-cls, .hud-state {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 100%;
+}
+.hud-meta-l { max-width: 60%; }
+.hud-meta-r { min-width: 70px; }
+
+/* 自绘按钮图标 */
+.ic { width: 15px; height: 15px; vertical-align: -2.5px; margin-right: 4px; }
+.btn-sub .ic { width: 14px; height: 14px; }
+
+/* ---------- v0.5.3 ---------- */
+/* 对话头像:显示图片上半部分(修复值班老师看不见头) */
+.dlg-portrait img { object-position: center 8%; }
+
+/* 主页花体(可读的书法风) */
+.game-logo, .game-title, .game-subtitle, .home-footer, .btn-big {
+  font-family: "STXingkai", "华文行楷", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "FZKai-Z03S", cursive, serif;
+}
+.game-title {
+  background: linear-gradient(120deg, #ffd97a 10%, #7ad7ff 45%, #ff9ec4 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 8px rgba(63, 208, 245, 0.35));
+}
+.game-subtitle { color: #9db6cc; font-size: 14px; letter-spacing: 2px; }
+.home-footer { color: rgba(200, 220, 240, 0.8); }
+.btn-big { color: #fff; }
+
+/* 进主页加载条:横线渐变色 */
+.load-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle at 50% 40%, #0a1420, #03060b 75%);
+}
+.load-brand {
+  font-family: "STXingkai", "华文行楷", "Kaiti SC", "STKaiti", "KaiTi", "楷体", cursive, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(120deg, #ffd97a, #7ad7ff 55%, #ff9ec4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.load-track {
+  width: 66%;
+  max-width: 300px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.load-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3b9eff, #8b5cf6, #ff7ab8);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.8);
+  transition: width 0.18s ease;
+}
+.load-pct { font-size: 11px; color: #7fa8d8; letter-spacing: 2px; }
+
+/* 上课横幅下移,避开属性栏 */
+.class-banner { top: 202px; }
+
+/* 加载条不拦截点击 */
+.load-overlay { pointer-events: none; }
+
+/* 加载条纯CSS兜底:JS失效时也能自动走完并淡出 */
+.load-fill { animation: loadcss 2.2s linear 2.8s forwards; }
+@keyframes loadcss { from { width: 0%; } to { width: 100%; } }
+.load-overlay { animation: loadfade 0.5s ease 5.2s forwards; }
+@keyframes loadfade { to { opacity: 0; visibility: hidden; } }
+
+</style>
+</head>
+<body>
+
+  <!-- ================= 主页 ================= -->
+  <div id="scr-home" class="screen active">
+    <img class="bg-img" id="home-bg" src="assets/images/home.jpg" alt="遵化益众中学">
+    <div class="bg-veil"></div>
+    <div class="scanline"></div>
+    <button class="icon-btn tl" id="btn-saves"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg>存档</button>
+    <button class="icon-btn tl2" id="btn-announce"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>公告</button>
+    <button class="icon-btn tl3" id="btn-rank"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a2 2 0 0 0 2 5"/><path d="M16 6h3a2 2 0 0 1-2 5"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M10 17h4"/></svg>排行榜</button>
+    <button class="icon-btn tl4" id="btn-ach"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>成就</button>
+    <button class="icon-btn tl5" id="btn-dex"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>图鉴</button>
+    <button class="icon-btn tr" id="btn-settings"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.9 4.9l2.1 2.1"/><path d="M17 17l2.1 2.1"/><path d="M19.1 4.9L17 7"/><path d="M7 17l-2.1 2.1"/></svg>设置</button>
+    <button class="icon-btn tr2" id="btn-changelog"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v5h4"/><path d="M9 13h7"/><path d="M9 17h7"/></svg>更新日志</button>
+    <div class="home-center">
+      <div class="game-logo">YIZHONG·ESCAPE</div>
+      <h1 class="game-title">逃离遵化益众</h1>
+      <p class="game-subtitle">—— 凌晨两点半,益众的铃声,又响了。</p>
+      <button class="btn-big" id="btn-start">开始游戏</button>
+      <div class="home-sub-btns">
+        <button class="btn-sub" id="btn-group"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8a3.2 3.2 0 1 1 0-6.4A3.2 3.2 0 0 1 9 8z"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M17 14.5a5.5 5.5 0 0 1 3.5 5.5"/></svg>交流群</button>
+        <button class="btn-sub" id="btn-more"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4z"/><path d="M13 4h7v7h-7z"/><path d="M4 13h7v7H4z"/><path d="M13 13h7v7h-7z"/></svg>其它功能</button>
+      </div>
+    </div>
+    <div class="home-footer">
+      同人小游戏 v0.5.8 · 存档保存在本机浏览器 · 建议使用手机竖屏游玩<br>
+      <span class="disclaimer">所有图片来自网络,如有侵权,请联系作者</span><br>
+      <a class="contact-link" id="btn-contact">联系作者</a>
+    </div>
+  </div>
+
+  <!-- ================= 存档 ================= -->
+  <div id="scr-saves" class="screen panel-page">
+    <div class="panel-head">
+      <button class="btn-back" id="btn-saves-back">‹ 返回</button>
+      <div class="panel-title">📁 存档</div>
+    </div>
+    <div class="panel-body" id="saves-list"></div>
+  </div>
+
+  <!-- ================= 设置(半屏) ================= -->
+  <div class="overlay hidden" id="set-box">
+    <div class="modal-box" id="scr-settings">
+      <div class="changelog-header">
+        <div class="changelog-title">⚙️ 设置</div>
+        <button class="changelog-close" id="btn-set-back">✕</button>
+      </div>
+      <div class="set-body">
+      <div class="set-block">
+        <div class="set-label">纯音乐</div>
+        <div class="pill-row">
+          <label class="pill"><input type="radio" name="setm" value="none" data-music>关闭</label>
+          <label class="pill"><input type="radio" name="setm" value="morning" data-music>晨光钢琴</label>
+          <label class="pill"><input type="radio" name="setm" value="night" data-music>夜雾氛围</label>
+          <label class="pill"><input type="radio" name="setm" value="star" data-music>星夜电钢</label>
+          <label class="pill"><input type="radio" name="setm" value="bio" data-music>生化危机·氛围</label>
+          <label class="pill"><input type="radio" name="setm" value="horror" data-music>恐怖游戏·精选</label>
+        </div>
+      </div>
+      <div class="set-block">
+        <div class="set-label">音量</div>
+        <input type="range" min="0" max="100" step="1" data-vol value="70">
+      </div>
+      <div class="set-block">
+        <div class="set-label">界面模式</div>
+        <div class="pill-row">
+          <button class="pill" data-theme="dark">深色</button>
+          <button class="pill" data-theme="light">浅色</button>
+        </div>
+      </div>
+      <div class="set-block">
+        <div class="switch-row">
+          <span>音效</span>
+          <input type="checkbox" data-sfx checked>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 角色卡 ================= -->
+  <div id="scr-card" class="screen panel-page">
+    <div class="panel-head">
+      <button class="btn-back" id="btn-card-back">‹ 返回</button>
+      <div class="panel-title">📝 创建角色</div>
+    </div>
+    <div class="panel-body">
+      <div class="card-field">
+        <div class="card-label">姓名</div>
+        <input class="card-input" id="card-name" maxlength="8" placeholder="请输入你的名字(不填则为 无名同学)">
+      </div>
+      <div class="card-field">
+        <div class="card-label">年级</div>
+        <div class="pill-row" id="card-grade">
+          <button class="pill selected" data-grade="高一">高一</button>
+          <button class="pill" data-grade="高二">高二</button>
+          <button class="pill" data-grade="高三">高三</button>
+        </div>
+      </div>
+      <div class="card-field">
+        <div class="card-label">级部 <small>每个级部 18 个班</small></div>
+        <div class="pill-row" id="card-dept">
+          <button class="pill selected" data-dept="A部">A部</button>
+          <button class="pill" data-dept="B部">B部</button>
+        </div>
+      </div>
+      <div class="card-field">
+        <div class="card-label">班级</div>
+        <select class="card-input" id="card-num">
+          <option value="1">1班</option><option value="2">2班</option><option value="3">3班</option>
+          <option value="4">4班</option><option value="5">5班</option><option value="6">6班</option>
+          <option value="7">7班</option><option value="8">8班</option><option value="9">9班</option>
+          <option value="10">10班</option><option value="11">11班</option><option value="12">12班</option>
+          <option value="13">13班</option><option value="14">14班</option><option value="15">15班</option>
+          <option value="16">16班</option><option value="17">17班</option><option value="18">18班</option>
+        </select>
+      </div>
+      <div class="card-field">
+        <div class="card-label">阵营</div>
+        <div class="faction-row" id="card-faction">
+          <div class="faction selected" data-faction="student">学生<span class="lock"></span></div>
+          <div class="faction disabled" data-faction="teacher">老师<span class="lock">未开放</span></div>
+          <div class="faction disabled" data-faction="director">主任<span class="lock">未开放</span></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-back" id="btn-card-back2">‹ 返回</button>
+        <button class="btn-big" id="btn-card-start">进入游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 游戏 ================= -->
+  <div id="scr-game" class="screen">
+    <img class="bg-img" id="game-bg" src="assets/images/corridor.jpg" alt="">
+    <div class="bg-veil"></div>
+    <div class="clock" id="game-clock">2026.10.30 06:00</div>
+    <div class="class-banner hidden" id="class-banner"></div>
+    <div class="game-floor" id="game-floor">1F</div>
+    <div class="hud">
+      <div class="hud-row">
+        <div class="hud-pic" id="hud-pic">?</div>
+        <div class="hud-right">
+          <div class="stat-row"><span class="stat-name">血量</span><div class="stat-bar"><div class="stat-fill" id="hp-fill" style="width:100%"></div></div><span class="stat-num" id="hp-num">100/100</span></div>
+          <div class="stat-row"><span class="stat-name">精力</span><div class="stat-bar"><div class="stat-fill" id="sp-fill" style="width:100%"></div></div><span class="stat-num" id="sp-num">100/100</span></div>
+          <div class="stat-row"><span class="stat-name">SAN</span><div class="stat-bar"><div class="stat-fill" id="san-fill" style="width:100%"></div></div><span class="stat-num" id="san-num">100/100</span></div>
+          <div class="hud-state" id="hud-state">正常</div>
+        </div>
+      </div>
+      <div class="hud-meta">
+        <div class="hud-meta-l">
+          <span class="hud-name" id="hud-name">—</span>
+          <span class="hud-cls" id="hud-cls">—</span>
+        </div>
+        <div class="hud-meta-r">
+          <span class="hud-lv" id="hud-lv">Lv.1</span>
+          <div class="exp-row">
+            <div class="exp-bar"><div class="exp-fill" id="exp-fill" style="width:0%"></div></div>
+            <span class="exp-num" id="exp-num">0/5</span>
+          </div>
+        </div>
+      </div>
+      <div class="hud-anom">
+        <span class="hud-anom-t">异常</span>
+        <div class="status-col" id="status-col"></div>
+      </div>
+      <div class="stat-pop" id="stat-pop"></div>
+    </div>
+    <button class="icon-btn tr" id="btn-map"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>地图</button>
+    <button class="icon-btn tr2" id="btn-act"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>行为</button>
+    <button class="icon-btn tr3" id="btn-bag"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 13H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>背包</button>
+    <button class="icon-btn tr4" id="btn-cb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><path d="M12 12a2.8 2.8 0 1 0 0-.1"/></svg>周边生物</button>
+    <button class="icon-btn tr5" id="btn-menu"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.9 4.9l2.1 2.1"/><path d="M17 17l2.1 2.1"/><path d="M19.1 4.9L17 7"/><path d="M7 17l-2.1 2.1"/></svg>设置</button>
+  </div>
+
+  <!-- ================= 地图 ================= -->
+  <div id="scr-map" class="screen">
+    <img class="bg-img" id="map-bg" src="assets/images/corridor.jpg" alt="">
+    <div class="map-veil"></div>
+    <div class="map-top">
+      <button class="btn-back" id="btn-map-back">‹ 返回</button>
+      <div class="map-floor" id="map-floor-big">1F</div>
+      <button class="btn-back" id="btn-map-view">🌐 全景</button>
+      <button class="btn-back" id="btn-map-classes">班级分布</button>
+    </div>
+    <div class="map-wrap">
+      <svg id="map-svg" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="map-pos" id="map-pos-name"></div>
+    <div class="map-actions">
+      <button class="map-act hidden" id="btn-stair-up">▲ 上楼</button>
+      <button class="map-act hidden" id="btn-stair-down">▼ 下楼</button>
+      <button class="map-act hidden" id="btn-enter-room"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h8v18h-8"/><path d="M13 3l-3 2v16l3 2"/><path d="M10 13h4"/></svg>进入教室</button>
+      <button class="map-act danger hidden" id="btn-gate-act">冲出去!</button>
+    </div>
+    <div class="dpad">
+      <button class="dpad-btn" id="btn-d-up">▲</button>
+      <div class="dpad-mid">
+        <button class="dpad-btn" id="btn-d-left">◀</button>
+        <button class="dpad-btn" id="btn-d-right">▶</button>
+      </div>
+      <button class="dpad-btn" id="btn-d-down">▼</button>
+    </div>
+    <div class="map-legend">
+      <span><i class="lg-pl"></i>你</span>
+      <span><i class="lg-go"></i>可移动</span>
+      <span><i class="lg-st"></i>楼梯</span>
+      <span><i class="lg-ro"></i>不可达</span>
+      <span>★金边=你的教室</span>
+    </div>
+    <div class="map-class-panel hidden" id="map-class-panel"></div>
+  </div>
+
+  <!-- ================= 结局 ================= -->
+  <div id="scr-end" class="screen">
+    <div class="end-box">
+      <div class="end-title" id="end-title">—</div>
+      <div class="end-text" id="end-text">—</div>
+      <button class="btn-big" id="btn-end-home">返回主页</button>
+    </div>
+  </div>
+
+  <!-- ================= 对话(全局浮层,galgame 风格) ================= -->
+  <div class="dlg hidden" id="dlg">
+    <div class="dlg-portrait" id="dlg-portrait">
+      <img id="dlg-img" alt="" draggable="false">
+      <span class="dlg-icon" id="dlg-icon">?</span>
+    </div>
+    <div class="dlg-body">
+      <div class="dlg-name" id="dlg-name">—</div>
+      <div class="dlg-text" id="dlg-text">—</div>
+      <div class="dlg-choices" id="dlg-choices"></div>
+    </div>
+    <div class="dlg-hint">▸ 点击继续</div>
+  </div>
+
+  <!-- ================= 游戏内菜单 ================= -->
+  <div class="overlay hidden" id="gmenu">
+    <div class="sheet">
+      <div class="sheet-title">⚙️ 设置</div>
+      <div class="set-block">
+        <div class="set-label">纯音乐</div>
+        <div class="pill-row">
+          <label class="pill"><input type="radio" name="gmm" value="none" data-music>关闭</label>
+          <label class="pill"><input type="radio" name="gmm" value="morning" data-music>晨光钢琴</label>
+          <label class="pill"><input type="radio" name="gmm" value="night" data-music>夜雾氛围</label>
+          <label class="pill"><input type="radio" name="gmm" value="star" data-music>星夜电钢</label>
+          <label class="pill"><input type="radio" name="gmm" value="bio" data-music>生化危机·氛围</label>
+          <label class="pill"><input type="radio" name="gmm" value="horror" data-music>恐怖游戏·精选</label>
+        </div>
+      </div>
+      <div class="set-block">
+        <div class="set-label">音量</div>
+        <input type="range" min="0" max="100" step="1" data-vol value="70">
+      </div>
+      <div class="set-block">
+        <div class="set-label">界面模式</div>
+        <div class="pill-row">
+          <button class="pill" data-theme="dark">深色</button>
+          <button class="pill" data-theme="light">浅色</button>
+        </div>
+      </div>
+      <div class="set-block">
+        <div class="switch-row">
+          <span>音效</span>
+          <input type="checkbox" data-sfx checked>
+        </div>
+      </div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-gm-exit"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h8v18h-8"/><path d="M13 3l-3 2v16l3 2"/><path d="M10 13h4"/></svg>退出游戏</button>
+        <button class="pill" id="btn-gm-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 行为面板 ================= -->
+  <div class="overlay hidden" id="act-box">
+    <div class="sheet">
+      <div class="sheet-title">⚡ 行为</div>
+      <div class="set-block">
+        <button class="act-btn" id="btn-act-rest">休息 +10精力</button>
+        <button class="act-btn" id="btn-act-med">冥想 +5SAN</button>
+      </div>
+      <div class="contact-tip">两个行为各需读条 5 秒,冷却 30 秒</div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-act-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 背包 ================= -->
+  <div class="overlay hidden" id="bag-box">
+    <div class="sheet">
+      <div class="sheet-title">🎒 背包</div>
+      <div class="bag-list" id="bag-list"></div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-bag-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 状态详情 ================= -->
+  <div class="overlay hidden" id="status-box">
+    <div class="sheet">
+      <div class="sheet-title" id="status-title">状态</div>
+      <div class="contact-line" id="status-desc">—</div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-status-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 战斗 ================= -->
+  <div class="overlay hidden" id="foe-box">
+    <div class="sheet">
+      <div class="foe-name" id="foe-name">?</div>
+      <div class="foe-tag" id="foe-tag"></div>
+      <div class="stat-row"><span class="stat-name">血量</span><div class="stat-bar"><div class="stat-fill foe-hp" id="foe-hp" style="width:100%"></div></div><span class="stat-num" id="foe-hp-num">100/100</span></div>
+      <div class="foe-body">
+        <div class="foe-pic">?</div>
+        <div class="foe-actions">
+          <button class="act-btn" id="btn-foe-attack">攻击</button>
+          <button class="act-btn hidden" id="btn-foe-flee">逃离</button>
+        </div>
+      </div>
+      <div class="foe-log" id="foe-log"></div>
+    </div>
+  </div>
+
+  <!-- ================= 行为读条 ================= -->
+  <div class="overlay hidden" id="busy-box">
+    <div class="sheet">
+      <div class="sheet-title" id="busy-label">休息中…</div>
+      <div class="stat-bar busy-bar"><div class="stat-fill" id="busy-bar" style="width:0%"></div></div>
+      <div class="contact-tip">还剩 <span id="busy-left">3.0s</span>,期间不能移动</div>
+      <div class="gm-btns">
+        <button class="pill" id="busy-cancel">中止</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 周边生物 ================= -->
+  <div class="overlay hidden" id="cb-box">
+    <div class="sheet">
+      <div class="sheet-title">👥 周边生物</div>
+      <div id="cb-list"></div>
+      <div class="contact-tip">它就在你身边。攻击它,或者离开(移动后消失)。</div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-cb-attack">攻击</button>
+        <button class="pill" id="btn-cb-close">离开</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 诡化画面 ================= -->
+  <div class="ghost-overlay hidden" id="ghost-overlay"></div>
+
+  <!-- ================= 联系作者 ================= -->
+  <div class="overlay hidden" id="contact-box">
+    <div class="sheet">
+      <div class="sheet-title">📮 联系作者</div>
+      <div class="contact-line">QQ群:<b id="contact-qq">1132666296</b></div>
+      <div class="contact-tip">复制群号,在 QQ 里搜索群号即可加入</div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-copy-qq">复制群号</button>
+        <button class="pill" id="btn-open-qq">打开QQ</button>
+        <button class="pill" id="btn-contact-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 加载条 ================= -->
+  <div class="load-overlay" id="load-overlay">
+    <div class="load-brand">逃离遵化益众1.0.0</div>
+    <div class="load-track"><div class="load-fill" id="load-fill"></div></div>
+    <div class="load-pct" id="load-pct">0%</div>
+  </div>
+
+  <!-- ================= 公告 ================= -->
+  <div class="overlay hidden" id="announce-box">
+    <div class="modal-box">
+      <div class="changelog-header">
+        <div class="changelog-title">📢 更新公告</div>
+        <button class="changelog-close" id="btn-announce-close">✕</button>
+      </div>
+      <div class="announce-text" id="announce-text">下个版本预计在11.28日凌晨更新完成 大家可以进交流群交流一下,不要举报!宣传有度!不要传给老师,发朋友圈发抖音请记得屏蔽老师和某些人,你们难道想看到这么神圣一个游戏完蛋吗😭</div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-announce-close2">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 更新日志 ================= -->
+  <div class="overlay hidden" id="changelog-box">
+    <div class="modal-box">
+      <div class="changelog-header">
+        <div class="changelog-title">📜 更新日志</div>
+        <button class="changelog-close" id="btn-changelog-close">✕</button>
+      </div>
+      <div class="changelog-list" id="changelog-list"></div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-changelog-close2">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 交流群 ================= -->
+  <div class="overlay hidden" id="group-box">
+    <div class="modal-box">
+      <div class="changelog-header">
+        <div class="changelog-title">👥 交流群</div>
+        <button class="changelog-close" id="btn-group-close">✕</button>
+      </div>
+      <div class="announce-text">大家可以进群交流,预计今天(2026.11.27)晚上至次日凌晨会更新下一个版本,更新排行榜,图鉴,成就等功能,进群可以联系作者</div>
+      <img class="qr-img" src="assets/images/qr-group.jpg" alt="交流群二维码">
+    </div>
+  </div>
+
+  <!-- ================= 提示 ================= -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+/* ============================================================
+ * 逃离遵化益众 - 地图布局 / 班级分布 / 剧情配置
+ * SVG 地图坐标系:viewBox 0 0 400 760(上北下南,手机竖屏比例)
+ * ============================================================ */
+'use strict';
+
+const CFG = {
+  version: '0.1.0',
+  title: '逃离遵化益众',
+
+  /* ---------- 建筑几何 ---------- */
+  eight: {           // 8字形教学楼(左下)
+    x0: 40, y0: 300, x1: 200, y1: 740,
+    courts: [[75, 335, 165, 470], [75, 545, 165, 680]],   // 两个天井
+    label: '8字形教学楼'
+  },
+  hbld: { x0: 230, y0: 560, x1: 390, y1: 700, label: '横段教学楼' },
+
+  /* ---------- 楼层 ---------- */
+  floors: [1, 2, 3, 4, 5],
+  floorNames: { 1: '1F', 2: '2F', 3: '3F', 4: '4F', 5: '5F' },
+  floorColors: { 1: '#6ea8fe', 2: '#86e08a', 3: '#f0c05a', 4: '#ff9a5a', 5: '#f76d8a' },
+
+  /* ---------- 8字楼节点(每层相同) ---------- */
+  eightNodes: [
+    { id: 'L315', x: 55, y: 315 }, { id: 'L380', x: 55, y: 380 }, { id: 'L440', x: 55, y: 440 },
+    { id: 'L525', x: 55, y: 525 }, { id: 'L600', x: 55, y: 600 }, { id: 'L660', x: 55, y: 660 },
+    { id: 'L730', x: 55, y: 730 },
+    { id: 'R315', x: 185, y: 315 }, { id: 'R380', x: 185, y: 380 }, { id: 'R440', x: 185, y: 440 },
+    { id: 'R525', x: 185, y: 525 }, { id: 'R600', x: 185, y: 600 }, { id: 'R660', x: 185, y: 660 },
+    { id: 'R730', x: 185, y: 730 },
+    { id: 'T90', x: 90, y: 315 }, { id: 'T130', x: 130, y: 315 }, { id: 'T170', x: 170, y: 315 },
+    { id: 'M90', x: 90, y: 525 }, { id: 'M130', x: 130, y: 525 }, { id: 'M170', x: 170, y: 525 },
+    { id: 'B90', x: 90, y: 730 }, { id: 'B130', x: 130, y: 730 }, { id: 'B170', x: 170, y: 730 }
+  ],
+
+  /* ---------- 8字内 6 个楼梯(位于转角,同 id 各层垂直连通) ---------- */
+  stairs: [
+    { id: 'L315', name: '楼梯①' }, { id: 'R315', name: '楼梯②' },
+    { id: 'L525', name: '楼梯③' }, { id: 'R525', name: '楼梯④' },
+    { id: 'L730', name: '楼梯⑤' }, { id: 'R730', name: '楼梯⑥' }
+  ],
+
+  /* ---------- 横段楼节点(每层相同,走廊 y=630) ---------- */
+  hNodes: [
+    { id: 'H250', x: 250, y: 630 }, { id: 'H290', x: 290, y: 630 },
+    { id: 'H330', x: 330, y: 630 }, { id: 'H370', x: 370, y: 630 },
+    { id: 'H385', x: 383, y: 630 }   // 横段楼东侧消防楼梯(各层连通)
+  ],
+  gateNode: { id: 'GATE', x: 310, y: 690 },
+
+  /* 操场九宫格点位(仅 1F 可达):上两排=上部图,下一排=下部图 */
+  pgGrid: [
+    { id: 'PG11', x: 258, y: 210, up: true, row: 0, bg: 'top' }, { id: 'PG12', x: 308, y: 210, up: true, row: 0, bg: 'top' }, { id: 'PG13', x: 358, y: 210, up: true, row: 0, bg: 'top' },
+    { id: 'PG21', x: 258, y: 300, up: true, row: 1, bg: 'mid' }, { id: 'PG22', x: 308, y: 300, up: true, row: 1, bg: 'mid' }, { id: 'PG23', x: 358, y: 300, up: true, row: 1, bg: 'up' },
+    { id: 'PG31', x: 258, y: 470, up: false, row: 2, bg: 'down2' }, { id: 'PG32', x: 308, y: 470, up: false, row: 2, bg: 'down' }, { id: 'PG33', x: 358, y: 470, up: false, row: 2, bg: 'down' }
+  ],
+  pgLinks: [
+    ['PG11', 'PG12'], ['PG12', 'PG13'], ['PG21', 'PG22'], ['PG22', 'PG23'], ['PG31', 'PG32'], ['PG32', 'PG33'],
+    ['PG11', 'PG21'], ['PG21', 'PG31'], ['PG12', 'PG22'], ['PG22', 'PG32'], ['PG13', 'PG23'], ['PG23', 'PG33']
+  ],
+
+  /* ---------- 同层走廊邻接 ---------- */
+  eightLinks: [
+    ['L315', 'L380'], ['L380', 'L440'], ['L440', 'L525'], ['L525', 'L600'], ['L600', 'L660'], ['L660', 'L730'],
+    ['R315', 'R380'], ['R380', 'R440'], ['R440', 'R525'], ['R525', 'R600'], ['R600', 'R660'], ['R660', 'R730'],
+    ['L315', 'T90'], ['T90', 'T130'], ['T130', 'T170'], ['T170', 'R315'],
+    ['L525', 'M90'], ['M90', 'M130'], ['M130', 'M170'], ['M170', 'R525'],
+    ['L730', 'B90'], ['B90', 'B130'], ['B130', 'B170'], ['B170', 'R730']
+  ],
+  hLinks: [['H250', 'H290'], ['H290', 'H330'], ['H330', 'H370'], ['H370', 'H385']],
+  f1Links: [
+    ['R730', 'H250'],                        // 8字右下角 → 横段楼最左节点(连廊)
+    ['GATE', 'H290'], ['GATE', 'H330'],
+    /* 8字右侧的门只能通到操场左侧(左列点位),不能直接到操场右侧 */
+    ['R380', 'PG11'], ['R440', 'PG21'], ['R525', 'PG31'],
+    ['PG32', 'H330']                         // 操场下方中心 → 横段楼
+  ],
+
+  /* ---------- 8字楼教室槽位:每层 L列6 + R列6 + 上横3 + 中横3 + 下横3 = 21 ---------- */
+  mainSlots: function () {
+    const ys = [347, 410, 482, 562, 630, 695];
+    const s = [];
+    for (let i = 0; i < 6; i++) {
+      s.push({ key: 'L' + (i + 1), x: 55, y: ys[i], rx: 41, ry: ys[i] - 8, rw: 13, rh: 16 });
+      s.push({ key: 'R' + (i + 1), x: 185, y: ys[i], rx: 186, ry: ys[i] - 8, rw: 13, rh: 16 });
+    }
+    const xs = [95, 135, 175];
+    for (let i = 0; i < 3; i++) {
+      s.push({ key: 'T' + (i + 1), x: xs[i], y: 315, rx: xs[i] - 8, ry: 301, rw: 16, rh: 12 });
+      // 中横杠班级在南侧(走廊下方)
+      s.push({ key: 'M' + (i + 1), x: xs[i], y: 525, rx: xs[i] - 9, ry: 529, rw: 18, rh: 15 });
+      s.push({ key: 'B' + (i + 1), x: xs[i], y: 730, rx: xs[i] - 8, ry: 697, rw: 16, rh: 18 });
+    }
+    return s;
+  },
+
+  /* ---------- 横段楼教室槽位:每层 9 间(走廊两侧交替) ---------- */
+  hSlots: function () {
+    const xs = [234, 250, 266, 282, 298, 314, 330, 346, 362];
+    return xs.map(function (x, i) {
+      const above = i % 2 === 0;
+      return {
+        key: 'H' + (i + 1), x: x, y: above ? 605 : 655,
+        rx: x - 8, ry: above ? 597 : 647, rw: 16, rh: 15
+      };
+    });
+  },
+
+  /* ---------- 班级分布 ----------
+   * 8字楼:1F-2F 高一 / 3F 高二A部 / 4F-5F 高三(每层18班+3空)
+   * 横段楼:2F-3F 备用(空) / 4F-5F 高二B部(各9班)
+   * 合计 18*5 + 9*2 = 108 个班,全部有教室
+   * 班级在各自楼层内的具体教室位置:每局随机洗牌生成 ---------- */
+  DIST: {
+    1: { main: { tag: '高一A部', classes: mkClasses('高一', 'A', 1, 18) }, h: { tag: '横段1F·大门,无教室', classes: [] } },
+    2: { main: { tag: '高一B部', classes: mkClasses('高一', 'B', 1, 18) }, h: { tag: '横段2F·高一备用教室', classes: [] } },
+    3: { main: { tag: '高二A部', classes: mkClasses('高二', 'A', 1, 18) }, h: { tag: '横段3F·高一备用教室', classes: [] } },
+    4: { main: { tag: '高三A部', classes: mkClasses('高三', 'A', 1, 18) }, h: { tag: '横段4F·高二B1-B9', classes: mkClasses('高二', 'B', 1, 9) } },
+    5: { main: { tag: '高三B部', classes: mkClasses('高三', 'B', 1, 18) }, h: { tag: '横段5F·高二B10-B18', classes: mkClasses('高二', 'B', 10, 18) } }
+  },
+
+  /* ---------- 出场人物 ---------- */
+  SPEAKERS: {
+    n: { name: '旁白', color: '#667488', icon: '···', img: null },
+    x: { name: '同桌·小雨', color: '#e0709e', icon: '👧', img: 'assets/images/portraits/xiaoyu.jpg' },
+    d: { name: '张云祥·张老师', color: '#c9934f', icon: '🧑‍🏫', img: 'assets/images/portraits/zhangyunxiang.jpg' },
+    g: { name: '门卫·老赵', color: '#6fae7f', icon: '🧢', img: 'assets/images/portraits/menwei.jpg' },
+    z: { name: '值周生', color: '#c7a05a', icon: '🦺', img: 'assets/images/portraits/zhizhou.jpg' },
+    m: { name: '神秘同学', color: '#9c7fd0', icon: '👤', img: 'assets/images/portraits/shenmi.jpg' },
+    w: { name: '食堂·王阿姨', color: '#d0a05a', icon: '🍞', img: null },
+    l: { name: '学霸·小林', color: '#5aa0d0', icon: '🧑‍🎓', img: null },
+    j: { name: '张子健', color: '#d07a5a', icon: '🧑‍🏫', img: 'assets/images/portraits/zhangzijian.jpg' }
+  },
+
+  /* ---------- 等级与攻防 ---------- */
+  LEVELS: [
+    { atk: 1, def: 0, color: '#8b98a9' },
+    { atk: 3, def: 2, color: '#57e07a' },
+    { atk: 5, def: 5, color: '#3fd0f5' },
+    { atk: 10, def: 8, color: '#7c8cff' },
+    { atk: 20, def: 12, color: '#b39ddb' },
+    { atk: 30, def: 17, color: '#f0c05a' },
+    { atk: 40, def: 25, color: '#ff9a5a' },
+    { atk: 50, def: 35, color: '#ff7a7a' },
+    { atk: 70, def: 50, color: '#ff4d6d' },
+    { atk: 100, def: 65, color: '#ff2d55' }
+  ],
+
+  /* ---------- 遭遇生物(血量下调,防御统一为 0,等级 0-3,邪恶更高) ---------- */
+  ENEMIES: {
+    play: [
+      { name: '跑步的同学', hp: 40, atk: [3, 8], def: 0, align: 'neutral', weird: false },
+      { name: '踢球的同学', hp: 40, atk: [5, 12], def: 0, align: 'neutral', weird: false },
+      { name: '看台上的同学', hp: 50, atk: [2, 6], def: 0, align: 'kind', weird: false },
+      { name: '打雪仗的同学', hp: 40, atk: [4, 10], def: 0, align: 'neutral', weird: false },
+      { name: '背单词的同学', hp: 40, atk: [2, 7], def: 0, align: 'kind', weird: false }
+    ],
+    hall: [
+      { name: '值周生', hp: 40, atk: [3, 8], def: 0, align: 'neutral', weird: false },
+      { name: '赶路的同学', hp: 40, atk: [2, 6], def: 0, align: 'kind', weird: false },
+      { name: '巡视的老师', hp: 40, atk: [6, 15], def: 0, align: 'neutral', weird: false, pic: 'assets/images/portraits/teacher.jpg' },
+      { name: '拖堂的老师', hp: 50, atk: [8, 15], def: 0, align: 'neutral', weird: false }
+    ],
+    weird: [
+      { name: '倒着走的同学', hp: 40, atk: [5, 12], def: 0, align: 'evil', weird: true },
+      { name: '没有影子的老师', hp: 50, atk: [8, 15], def: 0, align: 'evil', weird: true },
+      { name: '微笑着的学生', hp: 40, atk: [4, 9], def: 0, align: 'kind', weird: true },
+      { name: '反复擦黑板的同学', hp: 40, atk: [3, 7], def: 0, align: 'neutral', weird: true }
+    ],
+    zhang: { name: '张云祥老师', hp: 120, atk: 18, def: 0, align: 'neutral', weird: false, boss: true, pic: 'assets/images/portraits/zhangyunxiang.jpg' },
+    zijian: { name: '张子健', hp: 125, atk: 20, def: 10, align: 'neutral', weird: false, boss: true, pic: 'assets/images/portraits/zhangzijian.jpg', speaker: 'j', openLine: '快回教室,你要迟到了你知道不?!' }
+  },
+
+  /* ---------- 物品 ---------- */
+  ITEMS: {
+    energyPotion: { name: '精力药剂', icon: '🧪' },
+    hpPotion: { name: '血量药剂', icon: '❤️' },
+    paper: { name: '试卷', icon: '📄' },
+    pen: { name: '笔', icon: '🖊️' },
+    bing: { name: '食堂的烧饼', icon: '🍞' },
+    pass: { name: '出门证', icon: '🎫' }
+  },
+
+  /* ---------- 上课老师 ---------- */
+  TEACHER_NAMES: ['王老师', '李老师', '赵老师', '孙老师', '刘老师', '周老师', '陈老师'],
+
+  /* ---------- 诡化幻觉 ---------- */
+  GHOST_TEXTS: [
+    '有人在你身后轻声念着你的名字。',
+    '走廊的尽头站满了人影,却看不清脸。',
+    '墙上的时钟开始倒着走。',
+    '你听见下课铃,从很远很远的地方传来。',
+    '所有的门都在同一时刻打开了。',
+    '他们的眼睛,全都转向了你。',
+    '黑板上写满了你的名字。',
+    '你看见另一个自己,站在楼梯口。'
+  ],
+  GHOST_ENDING: '迷失:你精神紊乱在了益众之中,成了其中的一员',
+
+  /* ---------- 剧情事件 ---------- */
+  EVENTS: {
+    spawn: {
+      id: 'spawn', flag: 'spawn',
+      lines: [
+        { s: 'n', t: '你睁开眼。晚自习早就下课了,教室里只剩你一个人,日光灯嗡嗡作响。' },
+        { s: 'x', t: '醒啦?你趴桌上睡了好久,我叫了你半天。' },
+        { s: 'n', t: '小雨把你的书包递了过来。' },
+        { s: 'x', t: '快走吧,今晚领导要查寝。别在楼里瞎转,直接回家。' }
+      ],
+      choices: [
+        { t: '“谢谢,我这就走。”', fx: { sp: 5, san: 2 }, reply: { s: 'x', t: '路上小心。还有……出门之前,别回头。' } },
+        { t: '“都下课了,你怎么还没走?”', fx: { san: -4 }, reply: { s: 'x', t: '我?我一直都在这里呀。……从很久以前,就在了。' } }
+      ]
+    },
+    random: [
+      {
+        id: 'r1', enemy: 'zhang',
+        lines: [
+          { s: 'n', t: '走廊尽头,一道身影拦住了去路——是张云祥老师。' },
+          { s: 'd', t: '站住。今晚谁都不许离开教学楼,回教室去。' }
+        ],
+        choices: [
+          {
+            t: '“老师,我家里有急事……”', fx: {}, rand: [
+              { p: 0.5, fx: { sp: -6, san: -2 }, reply: { s: 'd', t: '什么急事也不行!今晚楼里只进不出,别让我说第二遍。' } },
+              { p: 0.5, fx: {}, reply: { s: 'd', t: '……下不为例。快走,别让我再看见你。' } }
+            ]
+          },
+          { t: '转身就跑', fx: { sp: -10, hp: -5, san: -4 }, reply: { s: 'n', t: '他追了几步没有追上,你躲进了楼梯间的阴影里。' } }
+        ]
+      },
+      {
+        id: 'r2',
+        lines: [
+          { s: 'n', t: '你正走着,头顶的灯管突然闪了两下。' },
+          { s: 'n', t: '身后似乎有脚步声。你回头——一个人也没有。' }
+        ],
+        choices: [
+          { t: '加快脚步', fx: { sp: -3, san: -2 }, reply: { s: 'n', t: '脚步声消失了,但你总觉得有人盯着你的后背。' } },
+          { t: '站在原地大喊「谁?!」', fx: { san: -5 }, reply: { s: 'n', t: '只有回音。你嗓子发干,手心全是汗。' } }
+        ]
+      },
+      {
+        id: 'r3',
+        lines: [
+          { s: 'm', t: '……你也想出去吗?' },
+          { s: 'n', t: '一个穿着同款校服的人从阴影里走出来,你看不清他的脸。' }
+        ],
+        choices: [
+          { t: '“你什么意思?”', fx: { san: -5 }, reply: { s: 'm', t: '出不去的。这里的人……都出不去。' } },
+          { t: '“别装神弄鬼的。”', fx: { san: 3 }, reply: { s: 'm', t: '哈……你不信我。没关系,你会信的。' } }
+        ]
+      },
+      {
+        id: 'r4',
+        lines: [
+          { s: 'n', t: '口袋里的手机突然震动。' },
+          { s: 'n', t: '没有信号的屏幕上,亮起一行字:「别回头。」' }
+        ],
+        choices: [
+          { t: '回头看一眼', fx: { san: -8 }, reply: { s: 'n', t: '身后什么都没有。真的……什么都没有。' } },
+          { t: '把手机塞回口袋,继续走', fx: { san: -3 }, reply: { s: 'n', t: '屏幕灭了。风从窗缝里挤进来,凉得吓人。' } }
+        ]
+      },
+      {
+        id: 'r5',
+        lines: [
+          { s: 'n', t: '楼梯间里,你听见楼上传来拖拽桌椅的声音。' },
+          { s: 'n', t: '现在都快十一点了,还有人在搬桌子?' }
+        ],
+        choices: [
+          { t: '上去看看', fx: { san: -6, sp: -4 }, reply: { s: 'n', t: '上到半层,声音戛然而止。上面一个人也没有。' } },
+          { t: '加快脚步离开', fx: { san: -2 }, reply: { s: 'n', t: '那声音追了你两层楼,才终于消失。' } }
+        ]
+      },
+      {
+        id: 'r6', enemy: 'zhixi',
+        lines: [
+          { s: 'z', t: '站住!哪个班的?叫什么名字?' },
+          { s: 'n', t: '一个值周生挡住了你的去路。' }
+        ],
+        choices: [
+          { t: '老实报上姓名班级', fx: { sp: 2 }, reply: { s: 'z', t: '……嗯,行吧。快走,别让我再看见你。' } },
+          {
+            t: '报了个假名字', fx: {}, rand: [
+              { p: 0.5, fx: { sp: -8, san: -6, hp: -10 }, reply: { s: 'z', t: '骗谁呢!你们班名单我背得滚瓜烂熟!站住!' } },
+              { p: 0.5, fx: { san: -2 }, reply: { s: 'n', t: '他半信半疑地让开了路。' } }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'r7',
+        lines: [
+          { s: 'n', t: '食堂的灯还亮着。王阿姨从窗口探出头来。' },
+          { s: 'w', t: '哎哟,这么晚还没走?来,阿姨给你个烧饼,揣着,热乎。' },
+          { s: 'n', t: '她把一个还冒着热气的烧饼塞进你手里。' }
+        ],
+        choices: [
+          { t: '“谢谢阿姨!”', fx: { item: 'bing' }, reply: { s: 'w', t: '路上小心点。这楼晚上……不太平。' } },
+          { t: '“阿姨,您还没休息?”', fx: { item: 'bing', san: -2 }, reply: { s: 'w', t: '休息?这楼里的人都还没休息呢。' } }
+        ]
+      },
+      {
+        id: 'r9',
+        lines: [
+          { s: 'n', t: '楼梯转角,一个同学叫住了你。' },
+          { s: 'l', t: '等等——你是不是想出去?这个给你。' },
+          { s: 'n', t: '小林塞来一张盖着章、还带着体温的出门证。' }
+        ],
+        choices: [
+          { t: '收下出门证', fx: { pass: true }, reply: { s: 'l', t: '门卫认章不认人。出去以后……就当没见过我。' } },
+          { t: '“你自己为什么不用?”', fx: { pass: true, san: -3 }, reply: { s: 'l', t: '我的这张章……已经过期了。' } }
+        ]
+      },
+      {
+        id: 'r8',
+        lines: [
+          { s: 'n', t: '走廊拐角,一个抱着资料的男生差点撞到你。' },
+          { s: 'l', t: '抱歉抱歉……你是那个还没走的同学吧?这个给你,我整理的错题。' },
+          { s: 'n', t: '小林把一张卷子塞进你手里,上面密密麻麻全是红笔批注。' }
+        ],
+        choices: [
+          { t: '收下卷子', fx: { item: 'paper' }, reply: { s: 'l', t: '看得懂就多看两眼,看不懂……就快跑吧。' } },
+          { t: '问他为什么还在', fx: { item: 'paper', san: -3 }, reply: { s: 'l', t: '我?我得把这张卷子送到它该去的地方。' } }
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 场景背景图 ---------- */
+  bgs: {
+    classroom: 'assets/images/classroom.jpg',
+    classroomOther: 'assets/images/classroom.jpg',
+    corridor: 'assets/images/corridor.jpg',
+    corridor2: 'assets/images/corridor2.jpg',
+    stair: 'assets/images/stair.jpg',
+    hCorridor: 'assets/images/hbld-corridor.jpg',
+    hStair: 'assets/images/hbld-stair.jpg',
+    gate: 'assets/images/gate.jpg',
+    home: 'assets/images/gate.jpg',
+    playgroundTop: 'assets/images/playground-top.jpg',
+    playgroundMid: 'assets/images/playground-mid.jpg',
+    playgroundUp: 'assets/images/playground-up.jpg',
+    playgroundDown: 'assets/images/playground-down.jpg',
+    playgroundDown2: 'assets/images/playground-down2.jpg'
+  },
+
+  /* ---------- 教室剧情(进入其他教室触发) ---------- */
+  roomEvents: [
+    {
+      id: 'c1',
+      lines: [
+        { s: 'n', t: '你推开门。教室里空无一人,只有窗外的风轻轻吹动窗帘。' },
+        { s: 'n', t: '黑板上写着几行字:「第7节:逃课的艺术」。下面是密密麻麻的笔记。' },
+        { s: 'n', t: '你打了个寒战,轻轻关上了门。' }
+      ],
+      choices: [
+        { t: '继续看', fx: { san: -3, sp: 2 }, reply: { s: 'n', t: '你总觉得那笔记里,有人在教你快点离开这所学校。' } },
+        { t: '立刻离开', fx: { sp: -2 }, reply: { s: 'n', t: '门在身后合上,发出很轻的一声响。' } }
+      ]
+    },
+    {
+      id: 'c2',
+      lines: [
+        { s: 'n', t: '这间教室的窗户开着,晚风把讲台上的试卷吹得沙沙响。' },
+        { s: 'n', t: '讲台上压着一张皱巴巴的纸条,像是被谁反复揉过。' }
+      ],
+      choices: [
+        { t: '打开看看', fx: { san: -4 }, reply: { s: 'n', t: '纸条上写着:「今晚十二点,天台见。」署名……是你的名字。' } },
+        { t: '不碰它', fx: { sp: 1 }, reply: { s: 'n', t: '你把手缩了回来。有些东西,不看为妙。' } }
+      ]
+    },
+    {
+      id: 'c3',
+      lines: [
+        { s: 'n', t: '最后一排的座位下面,滚出一支红色水笔,停在你脚边。' },
+        { s: 'n', t: '周围没有风,也没有人。' }
+      ],
+      choices: [
+        { t: '捡起来放回讲台', fx: { san: -2, sp: 3 }, reply: { s: 'n', t: '笔杆上有一行小字:「找到你了。」' } },
+        { t: '一脚踢开', fx: { sp: -3 }, reply: { s: 'n', t: '红笔滚进黑暗里,不见了。' } }
+      ]
+    },
+    {
+      id: 'c4',
+      lines: [
+        { s: 'n', t: '你走到窗边,操场上雾蒙蒙的。' },
+        { s: 'n', t: '一群学生正在雾里做广播体操,动作整齐划一。可现在是凌晨。' }
+      ],
+      choices: [
+        { t: '揉揉眼睛再看', fx: { san: -6 }, reply: { s: 'n', t: '再抬头时,操场上空空荡荡,连雾都散了。' } },
+        { t: '拉上窗帘', fx: { san: -2 }, reply: { s: 'n', t: '你拉上窗帘,把那一幕挡在外面。' } }
+      ]
+    },
+    {
+      id: 'c5',
+      lines: [
+        { s: 'n', t: '墙上的值日表已经泛黄,你的名字被红笔圈了起来。' },
+        { s: 'n', t: '圈旁边写着一行小字:「今晚你值日。」' }
+      ],
+      choices: [
+        { t: '把纸撕下来', fx: { san: -3, sp: -3 }, reply: { s: 'n', t: '纸撕到一半,你发现背面还有字:「你跑不掉的。」' } },
+        { t: '装作没看见', fx: { san: -4 }, reply: { s: 'n', t: '那行字像是长了眼睛,一直在看着你。' } }
+      ]
+    },
+    {
+      id: 'c6',
+      lines: [
+        { s: 'n', t: '黑板角落的高考倒计时还在。' },
+        { s: 'n', t: '上面写着:「距离高考还有 0 天」。' }
+      ],
+      choices: [
+        { t: '盯着看', fx: { san: -3 }, reply: { s: 'n', t: '“0天”两个字,像是刚刚写上去的,粉笔灰还是湿的。' } },
+        { t: '转身就走', fx: { sp: 1 }, reply: { s: 'n', t: '你不想知道是谁改的数字。' } }
+      ]
+    }
+  ],
+  roomRepeat: {
+    id: 'crep',
+    lines: [
+      { s: 'n', t: '你再次推开门。教室里空荡荡的,只有日光灯嗡嗡作响。' },
+      { s: 'n', t: '课桌摆放得整整齐齐,仿佛从来没有人来过。' }
+    ],
+    choices: [
+      { t: '看一圈后离开', fx: { sp: 2 }, reply: { s: 'n', t: '这里和普通教室没什么两样。或许只是你想多了。' } },
+      { t: '马上离开', fx: {}, reply: { s: 'n', t: '你关上门,回到走廊里。' } }
+    ]
+  },
+  ownRoom: {
+    id: 'cown', flag: 'ownRoom',
+    lines: [
+      { s: 'n', t: '你回到自己的教室。你的座位还保持着离开时的样子。' },
+      { s: 'n', t: '小雨的座位空着。桌洞里塞着一张照片——是你们课间拍的合影。' },
+      { s: 'n', t: '照片背面有一行字:「别把我一个人留在这里。」' }
+    ],
+    choices: [
+      { t: '把照片收进书包', fx: { san: 4, hp: 5 }, reply: { s: 'n', t: '你把它放好。也许有一天,你会回来接她。' } },
+      { t: '放回原处', fx: { san: -3 }, reply: { s: 'n', t: '照片静静地躺在桌洞里,像在等它的主人。' } }
+    ]
+  }
+};
+
+function mkClasses(grade, dept, from, to) {
+  const arr = [];
+  for (let i = from; i <= to; i++) arr.push(grade + dept + i);
+  return arr;
+}
+
+/* ---------- 更新日志 ---------- */
+CFG.CHANGELOG = [
+  { v: 'v0.1', t: '2026-11-14 16:30', c: '初版:主页/角色卡/8字楼·横段楼地图/存档/设置/合成音乐/对话系统' },
+  { v: 'v0.2', t: '2026-11-14 18:40', c: '换成真实照片;地图改为楼内+全景双视图;教室剧情;游戏时钟(1:12);纯音乐;科技感UI' },
+  { v: 'v0.2.1', t: '2026-11-14 23:20', c: '操场可进入;横段楼专属走廊/楼梯图;行为面板(休息冥想);连廊修正;清理无用文件' },
+  { v: 'v0.2.2', t: '2026-11-15 00:10', c: '连廊直连横段楼;操场九宫格(上两排/下排不同图);方向键移动' },
+  { v: 'v0.3', t: '2026-11-15 00:30', c: '战斗系统:攻击/防御/等级1-10/经验条;背包与掉落(药剂/试卷/笔/烧饼);烧饼buff;SAN混乱状态与上限;诡化与"迷失"结局;新剧情(王阿姨/小林)' },
+  { v: 'v0.3.1', t: '2026-11-15 00:45', c: '右下角连廊改通横段楼最左节点;8字右侧五个节点各通一个操场点位(右上/右下角除外)' },
+  { v: 'v0.3.2', t: '2026-11-15 01:00', c: '方向键走廊优先(右侧各门需按"右"通过);修复走廊误显示教室背景;师生血量下调·防御归零·随机0-3级(邪恶更高级);主页新增更新日志' },
+  { v: 'v0.3.3', t: '2026-11-15 01:20', c: '地图左侧新增「周边生物」:剧情人物(张云祥/值周生)出现后留在原地,可查看身份等级并决定是否攻击,离开当前点位后才消失;战斗逃跑后对方也会留在周边' },
+  { v: 'v0.5.8', t: '2026-11-27 21:00', c: '真正的病根:居中卡片样式的display:flex覆盖了屏幕切换的display:none,导致存档页与创建角色页永远显示在主页面后;已修复并在手机上实测通过' },
+  { v: 'v0.5.7', t: '2026-11-27 20:40', c: '根治缓存/加载问题:把CSS与全部JS内联进index.html单文件(子资源不再单独缓存,也不会加载失败);此前手机端样式丢失、进度条卡0%均源于浏览器未加载到style.css' },
+  { v: 'v0.5.6', t: '2026-11-27 20:20', c: '缓存/旧页面状态兜底:bfcache恢复强制刷新;加载条加纯CSS自动走完兜底(JS异常时也不卡0%);主页版本号v0.5.6便于确认是否新版' },
+  { v: 'v0.5.5', t: '2026-11-27 20:05', c: '根因修复:回主页/加载条/首次弹窗被误放进pointerdown监听里,导致进入时加载条卡住、首次点击才会触发流程、连点后误入创建角色;现已移回初始化流程,加载条不再拦截点击' },
+  { v: 'v0.5.4', t: '2026-11-27 19:50', c: '修复进入即显示创建角色且无法返回:全部按钮改为防御式绑定(单个元素缺失不再导致整体失效)+强制回主页+pageshow修复;即使浏览器缓存了旧版也不会再卡死' },
+  { v: 'v0.5.3', t: '2026-11-27 19:30', c: '修复进入游戏直接显示角色卡(强制回主页+pageshow);对话头像改为顶部裁切(值班老师可见头);主页文字改花体书法风;新增进入加载条(渐变横线+逃离遵化益众1.0.0);更新日志按时间排序;上课横幅下移防重叠' },
+  { v: 'v0.5.2', t: '2026-11-27 19:10', c: '全部弹窗统一居中半屏蓝玻璃设计(设置/存档/角色卡/背包/行为/战斗等);其它功能移到交流群正下方;所有按钮图标改为自绘线条图标(去emoji);人物属性栏下移不再遮挡时间楼层,文字防重叠;修复设置面板打不开(旧缓存)问题' },
+  { v: 'v0.5.1', t: '2026-11-27 18:45', c: '主页换新图;公告与更新日志分开展示(更新日志在设置下方);首次进入改弹交流群;设置改为半屏弹窗;弹窗居中;人物头像默认显示上半部分(修复值班老师看不见头);人物属性栏左移压缩不再遮挡时间与楼层' },
+  { v: 'v0.5.0', t: '2026-11-27 18:00', c: '主页重排:公告(存档旁)/排行榜/成就/图鉴(暂未开放)/交流群(二维码)/其它功能;首次进入弹半屏公告(11.28更新预告);存档只保留最近5次;人物面板重构(头像块+三条状态+ID班级等级经验+异常栏);公告与设置UI改为蓝玻璃卡片风;音乐新增生化危机·氛围与恐怖游戏·精选' },
+  { v: 'v0.4.0', t: '2026-11-15 11:20', c: '新增Boss张子健(125血/攻20/防10,台词"快回教室,你要迟到了你知道不?!");张子健与张云祥为Boss,击败+20经验;生物每3分钟增强一次(血攻+15%/防+1),掉落经验随难度上涨;邪恶生物逃跑仍受其50%攻击伤害;部分教室刷新上课老师:"此教室正在上课"+"我听不懂"状态,每7秒SAN-5;修复大门口"冲出去"按钮不消失;全量自检并优化UI' },
+  { v: 'v0.3.8', t: '2026-11-15 10:55', c: '图片更新:随机老师/张云祥周边生物栏头像、校门大图、操场1排/2排左两/3排第一个独立新图、部分走廊新旧两图混合使用' },
+  { v: 'v0.3.7', t: '2026-11-15 02:40', c: '属性栏收窄不再挡楼层;周边生物按钮常驻显示(无人时提示);出门证会进入背包 🎫' },
+  { v: 'v0.3.6', t: '2026-11-15 02:25', c: '校门机制重做:冲出去只能试一次(成功率20%明确标注),失败会被门卫抓回楼里且从此不能再冲;可在剧情中收下同学赠送的出门证,在大门出示即可离开' },
+  { v: 'v0.3.5', t: '2026-11-15 02:05', c: 'UI:左上角无底色小字属性(名称等级/经验条/身份/属性/状态,状态显示剩余时间);休息冥想改3秒且可中止;生物剧情升级(多段+选项);张云祥合并为一人;生物血量再下调' },
+  { v: 'v0.3.4', t: '2026-11-15 01:45', c: 'UI精修:玻璃质感半透明面板、字号与间距统一;地图位点改方格、走廊连线改淡虚线;8字楼右侧的门只能通往操场左侧;普通生物也会触发剧情,战斗面板上方显示血量属性、右侧攻击/逃离(剧情结束后才出现逃离);属性栏移到左上角,状态显示在其下方;右上按钮顺序:地图/行为/背包/周边生物/设置' }
+];
+
+/* ---------- 普通生物遭遇剧情(更丰富) ---------- */
+CFG.ENCOUNTER_STORIES = {
+  kind: [
+    { lines: ['你遇到了「{name}」。', '它站在走廊的灯下,看到你之后先是一愣,然后冲你点了点头。', '「这么晚还没走?」它小声问,把手里的东西往身后藏了藏。'], choices: [{ t: '“你呢?这么晚在做什么?”', fx: { san: -2 }, reply: '它笑了笑,没有回答,只是说:「快回家吧。」' }, { t: '点头,继续走', fx: {}, reply: '它让开了半步,看着你走过去。' }] },
+    { lines: ['「{name}」在你前面慢慢走着,听见脚步回过头。', '它犹豫了一下,把手里的半块面包递过来。', '「吃吗?我晚上没吃完。」'], choices: [{ t: '接过来吃了', fx: { hp: 5, san: 2 }, reply: '面包是甜的,你突然觉得没那么冷了。' }, { t: '摆摆手说不用', fx: { san: -1 }, reply: '它把面包收回去,小声说:「那你路上小心。」' }] }
+  ],
+  neutral: [
+    { lines: ['你迎面撞上了「{name}」。', '它上下打量了你一眼,往旁边让了半步,却又停住。', '「你这么晚在楼里晃什么?」', '它的语气听不出是在关心还是质疑。'], choices: [{ t: '如实说想离开学校', fx: { san: -3 }, reply: '「离开?」它重复了一遍,眼神变得奇怪,「你确定你还走得出去吗?」' }, { t: '说在找东西', fx: {}, reply: '它盯着你看了几秒,让开了路。' }] },
+    { lines: ['「{name}」靠在墙边,像是在等谁。', '看到你靠近,它直起身子,挡住了半条走廊。', '「借过。」你说。它没有动。'], choices: [{ t: '从它身边挤过去', fx: { sp: -3 }, reply: '擦肩而过的一瞬间,你感觉它的手很凉。' }, { t: '问它能不能让一下', fx: { san: -2 }, reply: '它慢慢退开,嘴里嘟囔着你听不清的话。' }] }
+  ],
+  evil: [
+    { lines: ['那个人影没有影子。', '「{name}」缓缓转向你,脖子扭动的幅度大得不正常。', '它的嘴一张一合,却没有发出声音。', '空气冷了下来,你听见自己心跳的声音。'], choices: [{ t: '后退一步', fx: { san: -4 }, reply: '它没有追上来,只是歪着头,目送你离开。' }, { t: '大喊“你是谁!”', fx: { san: -6, sp: -2 }, reply: '它突然停住动作,整条走廊的灯“啪”地灭了一盏。' }] },
+    { lines: ['走廊尽头的灯又闪了一下。', '「{name}」就站在灯的下面,可每一次灯亮,它都离你更近一点。', '最后一次闪灭之后,它已经贴到了你面前。'], choices: [{ t: '屏住呼吸不动', fx: { san: -5 }, reply: '过了很久,它才慢慢离开,留下一股腐烂的味道。' }, { t: '撞开它就跑', fx: { sp: -8, san: -3 }, reply: '你冲出好几米才敢回头——它已经不见了。' }] }
+  ],
+  weird: [
+    { lines: ['不太对劲。', '「{name}」背对着你,可它的后脑勺上,好像长着一张脸。', '你一动,它也动了——但慢了半拍。', '墙壁上的影子比它多了一个。'], choices: [{ t: '盯着它看', fx: { san: -7 }, reply: '你确定自己看见那张脸对你笑了一下。' }, { t: '闭上眼睛走过去', fx: { san: -4, sp: -3 }, reply: '你再睁开眼时,走廊上只剩下你一个人。' }] }
+  ]
+};
+
+</script>
+  <script>
+/* ============================================================
+ * 逃离遵化益众 - WebAudio 纯音乐合成(无外部音频文件)
+ * 类型:morning 晨光钢琴 / night 夜雾氛围 / star 星夜电钢 / bio 生化危机 / horror 恐怖游戏 / none 关闭
+ * ============================================================ */
+'use strict';
+
+const AudioMgr = (function () {
+  let ctx = null;
+  let master = null;
+  let musicGain = null;
+  let timer = null;
+  let timer2 = null;
+  let nextT = 0;
+  let step = 0;
+  let cur = 'none';
+  let vol = 0.7;
+  let sfxOn = true;
+  let started = false;
+  let pads = [];
+
+  function midi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = vol;
+      master.connect(ctx.destination);
+      musicGain = ctx.createGain();
+      musicGain.gain.value = 0.8;
+      musicGain.connect(master);
+    }
+    if (ctx.state === 'suspended') { ctx.resume(); }
+    return ctx;
+  }
+
+  function note(freq, t0, dur, type, gain, dest) {
+    const c = ensure();
+    if (!c) return;
+    const o = c.createOscillator();
+    o.type = type;
+    o.frequency.value = freq;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(gain, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g);
+    g.connect(dest || master);
+    o.start(t0);
+    o.stop(t0 + dur + 0.05);
+  }
+
+  /* 钢琴音色:基音+两个泛音 */
+  function piano(m, t0, dur, gain, dest) {
+    const f = midi(m);
+    note(f, t0, dur, 'sine', gain, dest);
+    note(f * 2, t0, dur * 0.65, 'sine', gain * 0.35, dest);
+    note(f * 3, t0, dur * 0.35, 'sine', gain * 0.12, dest);
+  }
+
+  /* ---------- 音效 ---------- */
+  function sfx(kind) {
+    if (!sfxOn) return;
+    const c = ensure();
+    if (!c) return;
+    const t = c.currentTime + 0.01;
+    if (kind === 'tap') { note(midi(84), t, 0.06, 'square', 0.035, master); }
+    else if (kind === 'open') { note(midi(76), t, 0.07, 'sine', 0.05, master); note(midi(81), t + 0.07, 0.09, 'sine', 0.05, master); }
+    else if (kind === 'move') { note(midi(72), t, 0.08, 'triangle', 0.06, master); note(midi(67), t + 0.07, 0.09, 'triangle', 0.05, master); }
+    else if (kind === 'event') { piano(62, t, 0.6, 0.07, master); piano(58, t + 0.12, 0.8, 0.06, master); }
+    else if (kind === 'win') {
+      [72, 76, 79, 84, 88].forEach(function (n, i) { piano(n, t + i * 0.13, 0.4, 0.06, master); });
+    }
+    else if (kind === 'lose') {
+      [64, 60, 57, 52].forEach(function (n, i) { note(midi(n), t + i * 0.18, 0.5, 'sawtooth', 0.04, master); });
+    }
+  }
+
+  /* ---------- 纯音乐曲库 ---------- */
+  const SONGS = {
+    morning: {
+      bpm: 84, gain: 0.15, bassGain: 0.09,
+      melody: [60, 64, 67, 72, 67, 64, 60, 64, 67, 72, 76, 72, 67, 64, 62, 60, 57, 60, 64, 67, 72, 76, 79, 76],
+      bass: [36, 36, 41, 41, 33, 33, 38, 38, 36, 36, 41, 41, 45, 45, 43, 43]
+    },
+    night: { gain: 0.05, hits: [69, 72, 76, 81] },
+    star: {
+      bpm: 72, gain: 0.09, bassGain: 0.06,
+      melody: [64, 67, 71, 76, 74, 71, 67, 64, 62, 66, 69, 74, 71, 69, 66, 62, 60, 64, 67, 72, 71, 67, 64, 60],
+      bass: [40, 40, 43, 43, 45, 45, 38, 38, 40, 40, 45, 45, 47, 47, 43, 43]
+    },
+    /* 生化危机·氛围:半音悬疑动机 + 低音脉冲 */
+    bio: {
+      bpm: 96, gain: 0.085, bassGain: 0.09,
+      melody: [57, 56, 57, 60, 59, 57, 52, 53, 57, 56, 57, 62, 57, 56, 57, 60, 59, 57, 52, 53, 55, 56, 57, 56],
+      bass: [45, 45, 46, 46, 45, 45, 46, 46, 45, 45, 46, 46]
+    },
+    /* 恐怖游戏·精选:三全音/小二度不和谐氛围 */
+    horror: {
+      bpm: 66, gain: 0.075, bassGain: 0.1,
+      melody: [55, 56, 61, 62, 58, 57, 54, 55, 60, 61, 57, 56, 55, 56, 61, 62, 58, 57, 54, 55, 53, 54, 55, 56],
+      bass: [43, 43, 42, 42, 43, 43, 42, 42, 43, 43, 42, 42]
+    }
+  };
+
+  function startMusic(type) {
+    stopMusic();
+    cur = type || 'none';
+    if (cur === 'none') return;
+    const c = ensure();
+    if (!c) return;
+    if (cur === 'night') {
+      // 双振荡器低频铺底
+      const freqs = [55, 55.6, 82.4];   // A1 微失谐 + E2
+      pads = [];
+      freqs.forEach(function (f) {
+        const o = c.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = f;
+        const g = c.createGain();
+        g.gain.value = SONGS.night.gain;
+        o.connect(g);
+        g.connect(musicGain);
+        o.start();
+        pads.push({ o: o, g: g });
+      });
+      // 稀疏高音
+      timer2 = setInterval(function () {
+        if (Math.random() < 0.55) {
+          const n = SONGS.night.hits[Math.floor(Math.random() * SONGS.night.hits.length)];
+          piano(n, ctx.currentTime + 0.05, 2.4, 0.045, musicGain);
+        }
+      }, 2400);
+    } else {
+      const s = SONGS[cur];
+      const spb = 60 / s.bpm / 2;
+      nextT = ctx.currentTime + 0.1;
+      step = 0;
+      timer = setInterval(function () {
+        if (!ctx) return;
+        while (nextT < ctx.currentTime + 0.45) {
+          const mi = step % s.melody.length;
+          piano(s.melody[mi], nextT, spb * 2.6, s.gain, musicGain);
+          if (step % 2 === 0) {
+            const bi = Math.floor(step / 2) % s.bass.length;
+            note(midi(s.bass[bi] - 12), nextT, spb * 5, 'sine', s.bassGain, musicGain);
+          }
+          nextT += spb;
+          step++;
+        }
+      }, 220);
+    }
+  }
+
+  function stopMusic() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (timer2) { clearInterval(timer2); timer2 = null; }
+    for (let i = 0; i < pads.length; i++) {
+      try { pads[i].o.stop(); } catch (e) {}
+    }
+    pads = [];
+    cur = 'none';
+  }
+
+  function setVolume(v) {
+    vol = Math.max(0, Math.min(1, v));
+    if (master) master.gain.value = vol;
+  }
+
+  function setSfx(on) { sfxOn = on; }
+
+  function boot() {
+    if (started) return;
+    started = true;
+    ensure();
+  }
+
+  return { boot: boot, sfx: sfx, startMusic: startMusic, stopMusic: stopMusic, setVolume: setVolume, setSfx: setSfx };
+})();
+
+</script>
+  <script>
+/* ============================================================
+ * 逃离遵化益众 - 本地存档与设置(localStorage)
+ * ============================================================ */
+'use strict';
+
+const Store = (function () {
+  const SKEY = 'yz_saves_v1';
+  const CKEY = 'yz_settings_v1';
+  let mem = {};
+
+  function get(key, def) {
+    try {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : def;
+    } catch (e) {
+      return mem[key] !== undefined ? mem[key] : def;
+    }
+  }
+  function set(key, val) {
+    mem[key] = val;
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* 空间不足等,忽略 */ }
+  }
+
+  return {
+    saves: function () { return get(SKEY, []); },
+    saveAll: function (arr) { set(SKEY, arr); },
+    upsert: function (s) {
+      s.updatedAt = Date.now();
+      const arr = get(SKEY, []);
+      const i = arr.findIndex(function (x) { return x.id === s.id; });
+      if (i >= 0) arr[i] = s; else arr.push(s);
+      if (arr.length > 5) {   // 只保留最近五次:删除更新时间最久的一条
+        let mi = 0;
+        for (let k = 1; k < arr.length; k++) {
+          if ((arr[k].updatedAt || 0) < (arr[mi].updatedAt || 0)) mi = k;
+        }
+        arr.splice(mi, 1);
+      }
+      set(SKEY, arr);
+    },
+    remove: function (id) {
+      set(SKEY, get(SKEY, []).filter(function (x) { return x.id !== id; }));
+    },
+    settings: function () {
+      return get(CKEY, { music: 'morning', vol: 70, theme: 'dark', sfx: true });
+    },
+    setSettings: function (s) { set(CKEY, s); }
+  };
+})();
+
+</script>
+  <script>
+/* ============================================================
+ * 逃离遵化益众 - 主逻辑 v0.2
+ * 新增:楼内/全景双视图地图、楼梯按钮、进入教室剧情、游戏时钟、
+ *       galgame 打字机对话+角色头像、科技感 UI
+ * ============================================================ */
+'use strict';
+
+/* ---------- 小工具 ---------- */
+const $ = function (id) { return document.getElementById(id); };
+const GT0 = new Date(2026, 9, 30, 6, 0, 0).getTime();   // 初始游戏时间 2026-10-30 06:00
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2000);
+}
+
+/* ---------- 全局状态 ---------- */
+let G = null;
+let mapOpen = false;
+let mapMode = 'building';   // building 楼内 | all 全景
+let dlgBusy = false;
+let typeTimer = null;
+let typing = false;
+
+const FORM_STYLE = {
+  '清醒': '#57e07a', '恍惚': '#f0c05a', '恐慌': '#ff9a5a', '濒临崩溃': '#f25d5d'
+};
+
+/* ---------- 屏幕切换 ---------- */
+function show(id) {
+  const screens = document.querySelectorAll('.screen');
+  for (let i = 0; i < screens.length; i++) screens[i].classList.remove('active');
+  $(id).classList.add('active');
+  if (id !== 'scr-map') {
+    ['btn-gate-act', 'btn-stair-up', 'btn-stair-down', 'btn-enter-room'].forEach(function (hid) {
+      const el = $(hid);
+      if (el) el.classList.add('hidden');
+    });
+  }
+}
+
+/* ---------- 设置 ---------- */
+function applySettings() {
+  const s = Store.settings();
+  document.body.classList.toggle('light', s.theme === 'light');
+  AudioMgr.setVolume(s.vol / 100);
+  AudioMgr.setSfx(s.sfx);
+  AudioMgr.startMusic(s.music);
+}
+
+function syncSettingsUI(box) {
+  const s = Store.settings();
+  const musicInputs = box.querySelectorAll('input[data-music]');
+  for (let i = 0; i < musicInputs.length; i++) {
+    musicInputs[i].checked = (musicInputs[i].value === s.music);
+    const lb = musicInputs[i].closest('.pill');
+    if (lb) lb.classList.toggle('selected', musicInputs[i].checked);
+  }
+  const vol = box.querySelector('input[data-vol]');
+  if (vol) vol.value = s.vol;
+  const themeBtns = box.querySelectorAll('button[data-theme]');
+  for (let i = 0; i < themeBtns.length; i++) themeBtns[i].classList.toggle('selected', themeBtns[i].getAttribute('data-theme') === s.theme);
+  const sfx = box.querySelector('input[data-sfx]');
+  if (sfx) sfx.checked = s.sfx;
+}
+
+function collectSettings(box, old) {
+  const s = clone(old);
+  const mi = box.querySelector('input[data-music]:checked');
+  if (mi) s.music = mi.value;
+  const vol = box.querySelector('input[data-vol]');
+  if (vol) s.vol = parseInt(vol.value, 10) || 0;
+  const tb = box.querySelector('button[data-theme].selected');
+  if (tb) s.theme = tb.getAttribute('data-theme');
+  const sfx = box.querySelector('input[data-sfx]');
+  if (sfx) s.sfx = sfx.checked;
+  return s;
+}
+
+function saveSettingsFrom(box) {
+  Store.setSettings(collectSettings(box, Store.settings()));
+  applySettings();
+}
+
+/* ---------- 游戏时钟(1:12) ---------- */
+function gameNow() {
+  if (!G) return GT0;
+  if (G.rt === undefined || G.gt === undefined) return GT0;
+  return G.gt + (Date.now() - G.rt) * 12;
+}
+function fmtGameTime(ms) {
+  const d = new Date(ms);
+  return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' +
+    pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function persist() {
+  if (!G) return;
+  G.gt = gameNow();
+  G.rt = Date.now();
+  Store.upsert(G);
+}
+
+/* ---------- 班级分布生成 ---------- */
+function genClassMap() {
+  const map = {};
+  for (let f = 1; f <= 5; f++) {
+    const d = CFG.DIST[f];
+    const mSlots = CFG.mainSlots();
+    const mCls = shuffle(d.main.classes);
+    for (let i = 0; i < mCls.length && i < mSlots.length; i++) {
+      map[mCls[i]] = { floor: f, slot: mSlots[i].key, x: mSlots[i].x, y: mSlots[i].y };
+    }
+    const hSlots = CFG.hSlots();
+    const hCls = shuffle(d.h.classes);
+    for (let i = 0; i < hCls.length && i < hSlots.length; i++) {
+      map[hCls[i]] = { floor: f, slot: hSlots[i].key, x: hSlots[i].x, y: hSlots[i].y };
+    }
+  }
+  return map;
+}
+
+function nodeXY(floor, id) {
+  let i;
+  for (i = 0; i < CFG.eightNodes.length; i++) if (CFG.eightNodes[i].id === id) return CFG.eightNodes[i];
+  for (i = 0; i < CFG.hNodes.length; i++) if (CFG.hNodes[i].id === id) return CFG.hNodes[i];
+  if (id === 'GATE') return CFG.gateNode;
+  for (i = 0; i < CFG.pgGrid.length; i++) if (CFG.pgGrid[i].id === id) return CFG.pgGrid[i];
+  return null;
+}
+
+function nearestNode(floor, x, y) {
+  let best = null, bd = 1e9;
+  const cands = CFG.eightNodes.concat(CFG.hNodes);
+  for (let i = 0; i < cands.length; i++) {
+    const d = Math.hypot(cands[i].x - x, cands[i].y - y);
+    if (d < bd) { bd = d; best = cands[i]; }
+  }
+  return best;
+}
+
+function stairName(id) {
+  for (let i = 0; i < CFG.stairs.length; i++) if (CFG.stairs[i].id === id) return CFG.stairs[i].name;
+  if (id === 'H385') return '横段楼楼梯';
+  return null;
+}
+
+function isInEight(nodeId) {
+  if (nodeId === 'GATE' || nodeId === 'CONN') return false;
+  for (let i = 0; i < CFG.eightNodes.length; i++) if (CFG.eightNodes[i].id === nodeId) return true;
+  return false;
+}
+
+function occOf(floor) {
+  const occ = {};
+  if (!G || !G.classMap) return occ;
+  for (const cls in G.classMap) {
+    const p = G.classMap[cls];
+    if (p.floor === floor) occ[p.slot] = cls;
+  }
+  return occ;
+}
+
+/* 当前节点位置信息(自家班级门口 > 教室门口 > 楼梯 > 走廊) */
+function locInfo(floor, nodeId) {
+  if (nodeId === 'GATE') return { type: 'gate', name: '大门口' };
+  for (let i = 0; i < CFG.pgGrid.length; i++) {
+    if (CFG.pgGrid[i].id === nodeId) {
+      const bg = CFG.pgGrid[i].bg;
+      if (bg === 'top') return { type: 'playground-top', name: '操场 · 1排' };
+      if (bg === 'mid') return { type: 'playground-mid', name: '操场 · 2排' };
+      if (bg === 'up') return { type: 'playground-up', name: '操场 · 2排' };
+      if (bg === 'down2') return { type: 'playground-down2', name: '操场 · 3排' };
+      return { type: 'playground-down', name: '操场 · 3排' };
+    }
+  }
+  const nd = nodeXY(floor, nodeId);
+  if (!nd) return { type: 'corridor', name: '走廊' };
+  if (G && G.classMap) {
+    const own = G.classMap[G.cls];
+    if (own && own.floor === floor && Math.hypot(nd.x - own.x, nd.y - own.y) < 46) {
+      return { type: 'corridor', name: G.cls + '班 门口' };
+    }
+    const nr = nearRoom(floor, nodeId);
+    if (nr) return { type: 'corridor', name: (nr.cls ? nr.cls + '班' : '空教室') + ' 前' };
+  }
+  const st = stairName(nodeId);
+  if (st) return { type: 'corridor', name: st };
+  return { type: 'corridor', name: '走廊' };
+}
+
+/* 距离当前节点最近的教室槽位(优先自己的班级) */
+function nearRoom(floor, nodeId) {
+  const nd = nodeXY(floor, nodeId);
+  if (!nd) return null;
+  const occ = occOf(floor);
+  if (G && G.classMap) {
+    const own = G.classMap[G.cls];
+    if (own && own.floor === floor && Math.hypot(nd.x - own.x, nd.y - own.y) < 46) {
+      return { slot: own.slot, cls: G.cls };
+    }
+  }
+  let best = null, bd = 45;
+  const all = CFG.mainSlots().concat(floor >= 2 ? CFG.hSlots() : []);   // 横段楼 1F 无教室
+  for (let i = 0; i < all.length; i++) {
+    const sl = all[i];
+    const d = Math.hypot(nd.x - sl.x, nd.y - sl.y);
+    if (d < bd) { bd = d; best = { slot: sl.key, cls: occ[sl.key] || null }; }
+  }
+  return best;
+}
+
+/* ---------- 邻居计算 ---------- */
+function neighborsOf(floor, nodeId) {
+  const out = [];
+  const pairs = [];
+  let i;
+  for (i = 0; i < CFG.eightLinks.length; i++) pairs.push(CFG.eightLinks[i]);
+  for (i = 0; i < CFG.hLinks.length; i++) pairs.push(CFG.hLinks[i]);
+  if (floor === 1) {
+    for (i = 0; i < CFG.f1Links.length; i++) pairs.push(CFG.f1Links[i]);
+    for (i = 0; i < CFG.pgLinks.length; i++) pairs.push(CFG.pgLinks[i]);
+  }
+
+  for (i = 0; i < CFG.stairs.length; i++) {
+    if (nodeId === CFG.stairs[i].id) {
+      if (floor > 1) out.push({ id: nodeId, floor: floor - 1, via: 'down' });
+      if (floor < 5) out.push({ id: nodeId, floor: floor + 1, via: 'up' });
+    }
+  }
+  if (nodeId === 'H385') {
+    if (floor > 1) out.push({ id: 'H385', floor: floor - 1, via: 'down' });
+    if (floor < 5) out.push({ id: 'H385', floor: floor + 1, via: 'up' });
+  }
+  for (i = 0; i < pairs.length; i++) {
+    if (pairs[i][0] === nodeId) out.push({ id: pairs[i][1], floor: floor });
+    if (pairs[i][1] === nodeId) out.push({ id: pairs[i][0], floor: floor });
+  }
+  return out;
+}
+
+/* ---------- HUD / 背景 ---------- */
+function calcForm() {
+  if (!G) return '清醒';
+  if (G.san >= 80) return '清醒';
+  if (G.san >= 55) return '恍惚';
+  if (G.san >= 30) return '恐慌';
+  return '濒临崩溃';
+}
+
+function barFill(kind, v, max) {
+  const m = max || 100;
+  $(kind + '-fill').style.width = clamp(v / m * 100, 0, 100) + '%';
+  $(kind + '-num').textContent = Math.round(v) + '/' + m;
+}
+
+/* ---------- 等级 / 上限 / 状态 ---------- */
+function lvlData() {
+  return CFG.LEVELS[Math.min(9, Math.max(0, (G && G.lv ? G.lv : 1) - 1))];
+}
+function maxFromSan() {
+  if (!G) return { hp: 100, sp: 100 };
+  if (G.ghost) return { hp: 99999, sp: 99999 };
+  if (G.san >= 40) return { hp: 100, sp: 100 };
+  if (G.san >= 20) return { hp: 80, sp: 80 };
+  if (G.san >= 10) return { hp: 60, sp: 60 };
+  return { hp: 30, sp: 30 };
+}
+function clampStats() {
+  if (!G) return;
+  const m = maxFromSan();
+  G.hp = Math.min(G.hp, m.hp);
+  G.sp = Math.min(G.sp, m.sp);
+}
+function expNeed() { return 5 * (G.lv || 1); }
+function addExp(n) {
+  if (!G) return;
+  G.exp = (G.exp || 0) + n;
+  while (G.lv < 10 && G.exp >= expNeed()) {
+    G.exp -= expNeed();
+    G.lv++;
+    AudioMgr.sfx('win');
+    toast('升级!Lv.' + G.lv + ' 攻击 ' + lvlData().atk + ' 防御 ' + lvlData().def);
+  }
+  if (G.lv >= 10 && G.exp >= expNeed()) G.exp = expNeed() - 1;
+  updateHUD();
+}
+function statusList() {
+  const arr = [];
+  if (!G) return arr;
+  if (G.ghost) {
+    arr.push({ k: 'ghost', n: '诡化', d: '你的精神已经崩断。血量与精力暴涨至 99999,世界开始扭曲变形——你再也不是原来的自己了。' });
+    return arr;
+  }
+  if (G.san < 10) arr.push({ k: 's3', n: '精神极度混乱', d: '血量与精力上限降为 30。视野里全是重影,耳边全是杂音。' });
+  else if (G.san < 20) arr.push({ k: 's2', n: '精神中度混乱', d: '血量与精力上限降为 60。耳边总有窃窃私语,分不清是谁在说话。' });
+  else if (G.san < 40) arr.push({ k: 's1', n: '精神轻微混乱', d: '血量与精力上限降为 80。手脚发凉,总觉得身后有人。' });
+  if (G.buffUntil && G.buffUntil > Date.now()) arr.push({ k: 'bing', n: '烧饼效果', left: Math.ceil((G.buffUntil - Date.now()) / 1000), d: '每 7 秒回复 5 点血量与精力。内心仍然不安。' });
+  if (G.inRoom && G.roomTeacher) arr.push({ k: 'class', n: '我听不懂', d: G.roomTeacher + '正在上课,你完全听不懂。每 7 秒 SAN-5。' });
+  return arr;
+}
+
+function updateHUD() {
+  if (!G) return;
+  const lv = lvlData();
+  const max = maxFromSan();
+  $('hud-name').textContent = G.name;
+  $('hud-lv').textContent = 'Lv.' + G.lv;
+  $('hud-lv').style.color = lv.color;
+  $('hud-lv').style.borderColor = lv.color;
+  $('exp-fill').style.width = Math.min(100, (G.exp || 0) / expNeed() * 100) + '%';
+  $('exp-num').textContent = (G.exp || 0) + ' / ' + expNeed();
+  const stName = { '清醒': '正常', '恍惚': '疲惫', '恐慌': '精神异常' }[G.form] || G.form;
+  $('hud-state').textContent = stName;
+  $('hud-state').style.color = FORM_STYLE[G.form] || '#e6edf3';
+  $('hud-cls').textContent = G.cls + '班 · 攻' + lv.atk + ' 防' + lv.def;
+  $('hud-pic').textContent = G.pic || '?';
+  barFill('hp', G.hp, max.hp); barFill('sp', G.sp, max.sp); barFill('san', G.san, 100);
+  $('game-floor').textContent = CFG.floorNames[G.floor];
+  $('game-clock').textContent = fmtGameTime(gameNow());
+  renderStatuses();
+}
+
+/* 左侧状态列 */
+function renderStatuses() {
+  const col = $('status-col');
+  const list = statusList();
+  col.innerHTML = '';
+  for (let i = 0; i < list.length; i++) {
+    const b = document.createElement('div');
+    b.className = 'status-badge' + (list[i].k === 'ghost' ? ' ghost' : '');
+    b.textContent = list[i].n + (list[i].left ? ' 剩' + list[i].left + 's' : ' 持续中');
+    b.addEventListener('click', (function (st) {
+      return function () {
+        $('status-title').textContent = st.n;
+        $('status-desc').textContent = st.d;
+        $('status-box').classList.remove('hidden');
+        AudioMgr.sfx('tap');
+      };
+    })(list[i]));
+    col.appendChild(b);
+  }
+  if (!list.length) col.innerHTML = '';
+}
+
+/* 属性变化浮字(显示在属性下方) */
+let popTimer = null;
+function pop(text) {
+  const el = $('stat-pop');
+  el.textContent = text;
+  el.classList.add('show');
+  if (popTimer) clearTimeout(popTimer);
+  popTimer = setTimeout(function () { el.classList.remove('show'); }, 1800);
+}
+
+/* 走廊图片按位置确定性混合新旧两版 */
+function corrVariant(nodeId, floor, a, b) {
+  let h = 0;
+  const key = nodeId + '@' + floor;
+  for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 997;
+  return h % 2 === 0 ? a : b;
+}
+
+function updateBg() {
+  if (!G) return;
+  const bg = $('game-bg');
+  let src = CFG.bgs.corridor;
+  if (G.inRoom) {
+    const nr = nearRoom(G.floor, G.nodeId);
+    src = (nr && nr.cls === G.cls) ? CFG.bgs.classroom : CFG.bgs.classroomOther;
+  } else if (G.loc === 'classroom') src = CFG.bgs.classroom;
+  else if (stairName(G.nodeId)) src = isInEight(G.nodeId) ? CFG.bgs.stair : CFG.bgs.hStair;
+  else if (G.loc === 'gate') src = CFG.bgs.gate;
+  else if (G.loc === 'playground-top') src = CFG.bgs.playgroundTop;
+  else if (G.loc === 'playground-mid') src = CFG.bgs.playgroundMid;
+  else if (G.loc === 'playground-up') src = CFG.bgs.playgroundUp;
+  else if (G.loc === 'playground-down2') src = CFG.bgs.playgroundDown2;
+  else if (G.loc === 'playground-down') src = CFG.bgs.playgroundDown;
+  else if (isInEight(G.nodeId)) src = corrVariant(G.nodeId, G.floor, CFG.bgs.corridor, CFG.bgs.corridor2);
+  else src = corrVariant(G.nodeId, G.floor, CFG.bgs.hCorridor, CFG.bgs.corridor2);
+  if (bg.getAttribute('src') !== src) bg.setAttribute('src', src);
+  /* 地图背景与场景背景联动 */
+  const mb = $('map-bg');
+  if (mb && mb.getAttribute('src') !== src) mb.setAttribute('src', src);
+}
+
+/* ============================================================
+ * 地图渲染
+ * ============================================================ */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+
+function svgPathRoundedRect(x, y, w, h, r) {
+  return 'M' + (x + r) + ',' + y + ' L' + (x + w - r) + ',' + y +
+    ' Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) +
+    ' L' + (x + w) + ',' + (y + h - r) +
+    ' Q' + (x + w) + ',' + (y + h) + ' ' + (x + w - r) + ',' + (y + h) +
+    ' L' + (x + r) + ',' + (y + h) +
+    ' Q' + x + ',' + (y + h) + ' ' + x + ',' + (y + h - r) +
+    ' L' + x + ',' + (y + r) +
+    ' Q' + x + ',' + y + ' ' + (x + r) + ',' + y + ' Z';
+}
+
+function eightPath() {
+  return svgPathRoundedRect(40, 300, 160, 440, 18) +
+    svgPathRoundedRect(75, 335, 90, 135, 14) +
+    svgPathRoundedRect(75, 545, 90, 135, 14);
+}
+
+/* 横段楼轮廓:1F 中间断开(大门开口) */
+function hbldPath(open) {
+  if (!open) return svgPathRoundedRect(230, 560, 160, 140, 10);
+  return 'M240,560 L380,560 Q390,560 390,570 L390,690 Q390,700 380,700 L330,700 ' +
+    'L324,676 L296,676 L250,700 L240,700 Q230,700 230,690 L230,570 Q230,560 240,560 Z';
+}
+
+/* 教室槽位绘制 */
+function drawRooms(g, f, roomList) {
+  const occ = occOf(f);
+  const own = G.classMap[G.cls] || {};
+  for (let i = 0; i < roomList.length; i++) {
+    const sl = roomList[i];
+    const cls = occ[sl.key];
+    const isOwn = (own.floor === f && own.slot === sl.key);
+    const rg = S('g', { cursor: isOwn ? 'pointer' : 'default' }, g);
+    S('rect', {
+      x: sl.rx, y: sl.ry, width: sl.rw, height: sl.rh,
+      fill: isOwn ? '#4d4020' : (cls ? '#36434f' : '#232c38'),
+      stroke: isOwn ? '#ffe066' : (cls ? '#55687c' : '#3d4a5a'),
+      'stroke-width': isOwn ? 2 : 1,
+      'stroke-dasharray': cls ? 'none' : '3 2'
+    }, rg);
+    if (cls) {
+      const short = cls.charAt(1) + cls.slice(2);
+      S('text', {
+        x: sl.rx + sl.rw / 2, y: sl.ry + sl.rh / 2 + 2.5,
+        'text-anchor': 'middle', fill: isOwn ? '#ffe066' : '#cfd8e0',
+        'font-size': 7, 'font-weight': isOwn ? 'bold' : 'normal'
+      }, rg).textContent = short;
+    }
+    if (isOwn) {
+      S('text', {
+        x: sl.rx + sl.rw / 2, y: sl.ry - 3, 'text-anchor': 'middle',
+        fill: '#ffe066', 'font-size': 8
+      }, rg).textContent = '★';
+      rg.addEventListener('click', function () { toast('你的教室:' + G.cls + '班'); });
+    }
+  }
+}
+
+/* 节点绘制(含楼梯编号) */
+function drawNodes(g, f, nodeList, withStairNums) {
+  const cur = { id: G.nodeId, floor: G.floor };
+  const nbs = neighborsOf(f, cur.id);
+  const nbKeys = {};
+  for (let i = 0; i < nbs.length; i++) nbKeys[nbs[i].id + '@' + nbs[i].floor] = nbs[i];
+
+  for (let i = 0; i < nodeList.length; i++) {
+    const n = nodeList[i];
+    const isCur = (n.id === cur.id);
+    const isStair = stairName(n.id) !== null;
+    let nb = nbKeys[n.id + '@' + f];
+    if (!nb && isStair) {
+      for (let k = 0; k < nbs.length; k++) {
+        if (nbs[k].id === n.id && nbs[k].floor !== f) { nb = nbs[k]; break; }
+      }
+    }
+    const ng = S('g', {}, g);
+    if (nb) {
+      S('rect', {
+        x: n.x - 16, y: n.y - 16, width: 32, height: 32,
+        fill: 'transparent', cursor: 'pointer', 'data-nid': n.id
+      }, ng).addEventListener('click', (function (nid, nf) {
+        return function () { onNodeTap(nid, nf); };
+      })(n.id, f));
+    }
+    /* 位点改为方格 */
+    if (isCur) {
+      S('rect', { x: n.x - 8, y: n.y - 8, width: 16, height: 16, rx: 3, fill: '#ffe066', stroke: '#fff', 'stroke-width': 1.5, class: 'pl-pulse' }, ng);
+    } else if (nb) {
+      S('rect', { x: n.x - 6, y: n.y - 6, width: 12, height: 12, rx: 2, fill: '#57e07a', stroke: '#1a2c20', 'stroke-width': 1 }, ng);
+    } else {
+      S('rect', { x: n.x - 5, y: n.y - 5, width: 10, height: 10, rx: 2, fill: '#4a5a6a', opacity: 0.75 }, ng);
+    }
+    if (isStair && !isCur) {
+      S('rect', { x: n.x - 2, y: n.y - 2, width: 4, height: 4, rx: 1, fill: '#1a2c33', opacity: 0.9 }, ng);
+    }
+    if (n.id === 'GATE') {
+      S('text', { x: n.x, y: n.y - 12, 'text-anchor': 'middle', fill: '#ffd97a', 'font-size': 8 }, ng).textContent = '大门';
+    }
+  }
+  if (withStairNums) {
+    for (let i = 0; i < CFG.stairs.length; i++) {
+      const st = CFG.stairs[i];
+      S('text', { x: st.x + 9, y: st.y - 8, 'text-anchor': 'middle', fill: '#7ad7ff', 'font-size': 7 }, g)
+        .textContent = String.fromCharCode(0x2460 + i);
+    }
+  }
+}
+
+/* 走廊线 */
+function drawCorridors(g, f) {
+  const fc = CFG.floorColors[f];
+  const segs = [
+    'M55 315 L55 730', 'M185 315 L185 730',
+    'M55 315 L185 315', 'M55 525 L185 525', 'M55 730 L185 730',
+    'M250 630 L383 630'
+  ];
+  for (let i = 0; i < segs.length; i++) {
+    S('path', { d: segs[i], stroke: fc, 'stroke-width': 8, 'stroke-dasharray': '8 6', 'stroke-linecap': 'round', opacity: 0.55 }, g);
+  }
+  if (f === 1) {
+    /* 连廊:8字右下角 → 横段楼最左节点 */
+    S('path', { d: 'M185 730 L250 630', stroke: fc, 'stroke-width': 7, 'stroke-dasharray': '7 6', 'stroke-linecap': 'round', opacity: 0.6, fill: 'none' }, g);
+    /* 8字右侧各节点 → 操场不同点位(细线) */
+    const pgLinks = [
+      'M185 380 L258 210', 'M185 440 L258 300', 'M185 525 L258 470'
+    ];
+    for (let i = 0; i < pgLinks.length; i++) {
+      S('path', { d: pgLinks[i], stroke: fc, 'stroke-width': 4, 'stroke-dasharray': '5 5', 'stroke-linecap': 'round', opacity: 0.5, fill: 'none' }, g);
+    }
+  }
+}
+
+/* 全景图(整个学校) */
+function drawAll(g, f) {
+  const fc = CFG.floorColors[f];
+  S('rect', { x: 0, y: 0, width: 400, height: 760, fill: 'rgba(4,8,14,0.8)' }, g);
+
+  /* 操场 / 宿舍 / 公寓 */
+  S('rect', { x: 226, y: 150, width: 164, height: 390, rx: 8, fill: '#16281f', stroke: '#35523f', 'stroke-width': 2 }, g);
+  S('rect', { x: 252, y: 176, width: 112, height: 338, rx: 56, fill: 'none', stroke: '#35523f', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, g);
+  S('text', { x: 308, y: 352, 'text-anchor': 'middle', fill: '#5f7a6a', 'font-size': 10 }, g).textContent = '操场(可进入)';
+  S('rect', { x: 282, y: 28, width: 88, height: 92, rx: 6, fill: '#22303f', stroke: '#47617a', 'stroke-width': 1.5 }, g);
+  S('text', { x: 326, y: 78, 'text-anchor': 'middle', fill: '#9db6cc', 'font-size': 10 }, g).textContent = '教师公寓';
+  S('rect', { x: 28, y: 28, width: 92, height: 92, rx: 6, fill: '#22303f', stroke: '#47617a', 'stroke-width': 1.5 }, g);
+  S('text', { x: 74, y: 78, 'text-anchor': 'middle', fill: '#9db6cc', 'font-size': 10 }, g).textContent = '男生宿舍';
+  S('rect', { x: 28, y: 150, width: 92, height: 82, rx: 6, fill: '#22303f', stroke: '#47617a', 'stroke-width': 1.5 }, g);
+  S('text', { x: 74, y: 195, 'text-anchor': 'middle', fill: '#9db6cc', 'font-size': 10 }, g).textContent = '女生宿舍';
+
+  S('polygon', { points: '200,6 195,14 205,14', fill: '#8a97a8' }, g);
+  S('text', { x: 200, y: 26, 'text-anchor': 'middle', fill: '#8a97a8', 'font-size': 9 }, g).textContent = '北';
+
+  /* 8字形教学楼 */
+  S('path', { d: eightPath(), fill: '#22303f', stroke: '#47617a', 'stroke-width': 2, 'fill-rule': 'evenodd' }, g);
+  S('text', { x: 120, y: 292, 'text-anchor': 'middle', fill: '#9db6cc', 'font-size': 10 }, g).textContent = '8字形教学楼';
+
+  /* 横段教学楼(1F 中间断开=大门) */
+  S('path', { d: hbldPath(f === 1), fill: '#22303f', stroke: '#47617a', 'stroke-width': 2 }, g);
+  S('text', { x: 310, y: 552, 'text-anchor': 'middle', fill: '#9db6cc', 'font-size': 10 }, g).textContent = '横段教学楼';
+  if (f === 1) {
+    S('rect', { x: 298, y: 676, width: 10, height: 24, fill: '#0e1a2a', stroke: '#47617a', 'stroke-width': 1 }, g);
+    S('rect', { x: 312, y: 676, width: 10, height: 24, fill: '#0e1a2a', stroke: '#47617a', 'stroke-width': 1 }, g);
+    S('rect', { x: 306, y: 700, width: 8, height: 34, fill: '#1a2c42' }, g);
+    S('text', { x: 310, y: 746, 'text-anchor': 'middle', fill: '#ffd97a', 'font-size': 8 }, g).textContent = '大门口 → 校外';
+    S('text', { x: 214, y: 700, 'text-anchor': 'middle', fill: '#7ad7ff', 'font-size': 7 }, g).textContent = '连廊';
+  }
+
+  if (f === 1) {
+    S('path', { d: 'M185 525 L258 470', stroke: fc, 'stroke-width': 7, 'stroke-dasharray': '7 6', 'stroke-linecap': 'round', opacity: 0.6, fill: 'none' }, g);
+    S('text', { x: 205, y: 508, 'text-anchor': 'middle', fill: '#7ad7ff', 'font-size': 7 }, g).textContent = '侧门';
+    S('path', { d: 'M308 470 L330 630', stroke: fc, 'stroke-width': 7, 'stroke-dasharray': '7 6', 'stroke-linecap': 'round', opacity: 0.6, fill: 'none' }, g);
+    S('text', { x: 334, y: 555, 'text-anchor': 'start', fill: '#7ad7ff', 'font-size': 7 }, g).textContent = '横段楼入口';
+  }
+
+  drawCorridors(g, f);
+  drawRooms(g, f, CFG.mainSlots().concat(CFG.hSlots()));
+
+  const nodes = CFG.eightNodes.concat(CFG.hNodes);
+  if (f === 1) nodes.push(CFG.gateNode);
+  for (let i = 0; i < CFG.pgGrid.length; i++) nodes.push(CFG.pgGrid[i]);
+  drawNodes(g, f, nodes, true);
+
+  if (f === 1) {
+    S('text', { x: 308, y: 134, 'text-anchor': 'middle', fill: '#cfe0f2', 'font-size': 8 }, g).textContent = '1排';
+    S('text', { x: 308, y: 392, 'text-anchor': 'middle', fill: '#cfe0f2', 'font-size': 8 }, g).textContent = '2排';
+    S('text', { x: 308, y: 452, 'text-anchor': 'middle', fill: '#cfe0f2', 'font-size': 8 }, g).textContent = '3排';
+  }
+}
+
+/* 楼内视图(当前建筑,放大居中) */
+function drawBuilding(g, f, which) {
+  const fc = CFG.floorColors[f];
+  S('rect', { x: 0, y: 0, width: 400, height: 760, fill: 'rgba(4,8,14,0.8)' }, g);
+  const d = CFG.DIST[f];
+
+  if (which === 'eight') {
+    S('path', { d: eightPath(), fill: '#22303f', stroke: '#47617a', 'stroke-width': 2.5, 'fill-rule': 'evenodd' }, g);
+    S('text', { x: 120, y: 268, 'text-anchor': 'middle', fill: '#9db6cc', 'font-size': 16, 'font-weight': 'bold' }, g).textContent = '8字形教学楼';
+    S('text', { x: 120, y: 288, 'text-anchor': 'middle', fill: fc, 'font-size': 12 }, g).textContent = CFG.floorNames[f] + ' · ' + d.main.tag;
+    const segs = ['M55 315 L55 730', 'M185 315 L185 730', 'M55 315 L185 315', 'M55 525 L185 525', 'M55 730 L185 730'];
+    for (let i = 0; i < segs.length; i++) {
+      S('path', { d: segs[i], stroke: fc, 'stroke-width': 10, 'stroke-dasharray': '9 7', 'stroke-linecap': 'round', opacity: 0.6 }, g);
+    }
+    if (f === 1) {
+      S('path', { d: 'M185 730 L240 645', stroke: fc, 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.85, fill: 'none' }, g);
+      S('text', { x: 206, y: 660, 'text-anchor': 'middle', fill: '#7ad7ff', 'font-size': 10 }, g).textContent = '连廊→横段楼';
+      /* 右侧各节点 → 操场(短引出线) */
+      const stubs = ['M185 380 L240 252', 'M185 440 L240 335', 'M185 525 L240 484'];
+      for (let i = 0; i < stubs.length; i++) {
+        S('path', { d: stubs[i], stroke: fc, 'stroke-width': 6, 'stroke-dasharray': '6 5', 'stroke-linecap': 'round', opacity: 0.5, fill: 'none' }, g);
+      }
+      S('text', { x: 208, y: 510, 'text-anchor': 'middle', fill: '#7ad7ff', 'font-size': 10 }, g).textContent = '操场侧门→';
+    }
+    drawRooms(g, f, CFG.mainSlots());
+    drawNodes(g, f, CFG.eightNodes, true);
+  } else if (which === 'hbld') {
+    S('path', { d: hbldPath(f === 1), fill: '#22303f', stroke: '#47617a', 'stroke-width': 3 }, g);
+    S('text', { x: 310, y: 545, 'text-anchor': 'middle', fill: '#9db6cc', 'font-size': 18, 'font-weight': 'bold' }, g).textContent = '横段教学楼';
+    S('text', { x: 310, y: 565, 'text-anchor': 'middle', fill: fc, 'font-size': 12 }, g).textContent = CFG.floorNames[f] + ' · ' + d.h.tag;
+    S('path', { d: 'M250 630 L383 630', stroke: fc, 'stroke-width': 12, 'stroke-dasharray': '10 7', 'stroke-linecap': 'round', opacity: 0.6 }, g);
+    if (f === 1) {
+      S('path', { d: 'M250 630 L185 730', stroke: fc, 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.85, fill: 'none' }, g);
+      S('text', { x: 236, y: 700, 'text-anchor': 'middle', fill: '#7ad7ff', 'font-size': 10 }, g).textContent = '←连廊·8字楼';
+      S('path', { d: 'M308 470 L330 630', stroke: fc, 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.85, fill: 'none' }, g);
+      S('text', { x: 292, y: 540, 'text-anchor': 'end', fill: '#7ad7ff', 'font-size': 10 }, g).textContent = '操场入口↑';
+      S('rect', { x: 298, y: 676, width: 10, height: 24, fill: '#0e1a2a', stroke: '#47617a', 'stroke-width': 1.2 }, g);
+      S('rect', { x: 312, y: 676, width: 10, height: 24, fill: '#0e1a2a', stroke: '#47617a', 'stroke-width': 1.2 }, g);
+      S('rect', { x: 306, y: 700, width: 8, height: 34, fill: '#1a2c42' }, g);
+      S('text', { x: 310, y: 746, 'text-anchor': 'middle', fill: '#ffd97a', 'font-size': 9 }, g).textContent = '大门口 → 校外';
+    }
+    S('text', { x: 383, y: 610, 'text-anchor': 'middle', fill: '#7ad7ff', 'font-size': 9 }, g).textContent = '楼梯';
+    drawRooms(g, f, CFG.hSlots());
+    const nodes = CFG.hNodes.slice();
+    if (f === 1) nodes.push(CFG.gateNode);
+    drawNodes(g, f, nodes, false);
+  } else {
+    /* 操场(放大视图,九宫格) */
+    S('rect', { x: 226, y: 150, width: 164, height: 390, rx: 8, fill: '#16281f', stroke: '#35523f', 'stroke-width': 3 }, g);
+    S('rect', { x: 252, y: 176, width: 112, height: 338, rx: 56, fill: 'none', stroke: '#3f5f4a', 'stroke-width': 3, 'stroke-dasharray': '8 5' }, g);
+    S('text', { x: 308, y: 192, 'text-anchor': 'middle', fill: '#9db6cc', 'font-size': 20, 'font-weight': 'bold' }, g).textContent = '操场';
+    S('text', { x: 308, y: 214, 'text-anchor': 'middle', fill: fc, 'font-size': 13 }, g).textContent = '1F · 九宫格活动点';
+    /* 网格连线 */
+    for (let i = 0; i < CFG.pgLinks.length; i++) {
+      const a = nodeXY(f, CFG.pgLinks[i][0]), b = nodeXY(f, CFG.pgLinks[i][1]);
+      if (a && b) S('path', { d: 'M' + a.x + ' ' + a.y + ' L' + b.x + ' ' + b.y, stroke: fc, 'stroke-width': 4, 'stroke-dasharray': '5 5', 'stroke-linecap': 'round', opacity: 0.45, fill: 'none' }, g);
+    }
+    S('text', { x: 308, y: 128, 'text-anchor': 'middle', fill: '#cfe0f2', 'font-size': 11 }, g).textContent = '1排';
+    S('text', { x: 308, y: 392, 'text-anchor': 'middle', fill: '#cfe0f2', 'font-size': 11 }, g).textContent = '2排';
+    S('text', { x: 308, y: 448, 'text-anchor': 'middle', fill: '#cfe0f2', 'font-size': 11 }, g).textContent = '3排';
+    S('path', { d: 'M185 525 L258 470', stroke: fc, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0.85, fill: 'none' }, g);
+    S('text', { x: 210, y: 508, 'text-anchor': 'middle', fill: '#7ad7ff', 'font-size': 11 }, g).textContent = '←8字楼侧门';
+    S('path', { d: 'M308 470 L330 630', stroke: fc, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0.85, fill: 'none' }, g);
+    S('text', { x: 330, y: 560, 'text-anchor': 'start', fill: '#7ad7ff', 'font-size': 11 }, g).textContent = '横段楼入口↓';
+    drawNodes(g, f, CFG.pgGrid, false);
+  }
+}
+
+function renderMap() {
+  if (!G) return;
+  const svg = $('map-svg');
+  svg.innerHTML = '';
+  const f = G.floor;
+  const which = (G.nodeId.indexOf('PG') === 0) ? 'pg' : (isInEight(G.nodeId) ? 'eight' : 'hbld');
+
+  /* 楼内视图:放大居中当前建筑;操场点位放大操场;全景:整校 */
+  let tx = 0, ty = 0, sc = 1;
+  if (mapMode === 'building') {
+    if (which === 'eight') { sc = 1.7; tx = -4; ty = -504; }
+    else if (which === 'hbld') { sc = 2.2; tx = -482; ty = -900; }
+    else { sc = 1.8; tx = -354; ty = -241; }
+  }
+  const g = S('g', { transform: 'translate(' + tx + ',' + ty + ') scale(' + sc + ')' }, svg);
+  if (mapMode === 'building') drawBuilding(g, f, which);
+  else drawAll(g, f);
+
+  $('map-floor-big').textContent = CFG.floorNames[f];
+  $('map-floor-big').style.color = CFG.floorColors[f];
+  $('btn-map-view').textContent = mapMode === 'building' ? '🌐 全景' : '🏫 楼内';
+  const info = locInfo(f, G.nodeId);
+  const bldName = which === 'eight' ? '8字楼' : (which === 'hbld' ? '横段楼' : '操场');
+  $('map-pos-name').textContent = '你在:' + bldName + ' · ' + info.name;
+
+  renderClassPanel(f, occOf(f));
+  updateMapActions();
+  updateCbBtn();
+}
+
+function renderClassPanel(f, occ) {
+  const panel = $('map-class-panel');
+  const d = CFG.DIST[f];
+  let html = '<div class="cp-title">' + CFG.floorNames[f] + ' · 8字楼 ' + d.main.tag + ' / 横段楼 ' + d.h.tag + '</div><div class="cp-chips">';
+  const order = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6',
+    'T1', 'T2', 'T3', 'M1', 'M2', 'M3', 'B1', 'B2', 'B3', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9'];
+  for (let i = 0; i < order.length; i++) {
+    const k = order[i];
+    const cls = occ[k];
+    const isOwn = (G.classMap[G.cls] && G.classMap[G.cls].slot === k);
+    if (cls) {
+      html += '<span class="chip' + (isOwn ? ' own' : '') + '">' + (isOwn ? '★' : '') + k + ' ' + cls + '班</span>';
+    }
+  }
+  html += '</div>';
+  panel.innerHTML = html;
+}
+
+/* ---------- 方向按钮移动 ---------- */
+/* 节点所属建筑组:eight / hbld / pg / gate / other */
+function groupOf(nodeId) {
+  if (nodeId === 'GATE') return 'gate';
+  let i;
+  for (i = 0; i < CFG.eightNodes.length; i++) if (CFG.eightNodes[i].id === nodeId) return 'eight';
+  for (i = 0; i < CFG.hNodes.length; i++) if (CFG.hNodes[i].id === nodeId) return 'hbld';
+  for (i = 0; i < CFG.pgGrid.length; i++) if (CFG.pgGrid[i].id === nodeId) return 'pg';
+  return 'other';
+}
+function dirCand(dxDir, dyDir) {
+  const nbs = neighborsOf(G.floor, G.nodeId).filter(function (n) { return n.floor === G.floor; });
+  const nd = nodeXY(G.floor, G.nodeId);
+  const curGroup = groupOf(G.nodeId);
+  /* 优先走同一栋楼内的走廊,没有同楼方向的邻居时才走"侧门"(操场入口等) */
+  const passes = [true, false];
+  for (let pass = 0; pass < passes.length; pass++) {
+    const sameOnly = passes[pass];
+    let best = null, bestVal = 0;
+    for (let i = 0; i < nbs.length; i++) {
+      if (sameOnly && groupOf(nbs[i].id) !== curGroup) continue;
+      const p = nodeXY(G.floor, nbs[i].id);
+      if (!p) continue;
+      const dx = p.x - nd.x, dy = p.y - nd.y;
+      let ok = false;
+      if (sameOnly) {
+        if (dxDir < 0 && dx < -8 && Math.abs(dx) > Math.abs(dy)) ok = true;
+        else if (dxDir > 0 && dx > 8 && Math.abs(dx) > Math.abs(dy)) ok = true;
+        else if (dyDir < 0 && dy < -8 && Math.abs(dy) >= Math.abs(dx)) ok = true;
+        else if (dyDir > 0 && dy > 8 && Math.abs(dy) >= Math.abs(dx)) ok = true;
+      } else {
+        /* 侧门方向放宽:只要大致朝向该方向即可(右侧各门) */
+        if (dxDir < 0 && dx < -8) ok = true;
+        else if (dxDir > 0 && dx > 8) ok = true;
+        else if (dyDir < 0 && dy < -8) ok = true;
+        else if (dyDir > 0 && dy > 8) ok = true;
+      }
+      if (!ok) continue;
+      const val = dxDir !== 0 ? Math.abs(dx) : Math.abs(dy);
+      if (val > bestVal) { bestVal = val; best = nbs[i]; }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+/* ---------- 行为面板(休息/冥想,30s冷却) ---------- */
+function cdLeft(key) {
+  if (!G) return 0;
+  return Math.max(0, (G[key] || 0) - Date.now());
+}
+function syncActUI() {
+  const busy = busyLeft() > 0;
+  const rest = cdLeft('cdRest'), med = cdLeft('cdMed');
+  const br = $('btn-act-rest'), bm = $('btn-act-med');
+  if (!br || !bm) return;
+  br.disabled = busy || rest > 0;
+  bm.disabled = busy || med > 0;
+  br.textContent = busy && G && G.busyKind === 'rest' ? '进行中…' : (rest > 0 ? '休息 ' + Math.ceil(rest / 1000) + 's' : '休息 +10精力');
+  bm.textContent = busy && G && G.busyKind === 'med' ? '进行中…' : (med > 0 ? '冥想 ' + Math.ceil(med / 1000) + 's' : '冥想 +5SAN');
+}
+function openAct() {
+  syncActUI();
+  $('act-box').classList.remove('hidden');
+  AudioMgr.sfx('open');
+}
+
+/* ---------- 休息 / 冥想:5 秒读条 ---------- */
+let busyTimer = null;
+let busyTimeout = null;
+function busyLeft() {
+  return G ? Math.max(0, (G.busyUntil || 0) - Date.now()) : 0;
+}
+function busyKindName() {
+  return G && G.busyKind === 'med' ? '冥想' : '休息';
+}
+function busyTick() {
+  const total = 3000, left = busyLeft();
+  $('busy-bar').style.width = Math.min(100, (total - left) / total * 100) + '%';
+  $('busy-left').textContent = (Math.max(0, left) / 1000).toFixed(1) + 's';
+}
+function doAct(kind) {
+  if (!G) return;
+  if (F) { toast('先处理眼前的遭遇'); return; }
+  if (busyLeft() > 0) { toast('你正在' + busyKindName() + '中,不能动'); return; }
+  if (dlgBusy) return;
+  const cdKey = kind === 'rest' ? 'cdRest' : 'cdMed';
+  if (cdLeft(cdKey) > 0) return;
+  G.busyUntil = Date.now() + 3000;
+  G.busyKind = kind;
+  $('busy-label').textContent = kind === 'rest' ? '休息中…' : '冥想中…';
+  $('busy-box').classList.remove('hidden');
+  $('busy-cancel').classList.remove('hidden');
+  busyTick();
+  busyTimer = setInterval(busyTick, 100);
+  persist();
+  busyTimeout = setTimeout(function () {
+    clearInterval(busyTimer);
+    busyTimer = null;
+    busyTimeout = null;
+    $('busy-box').classList.add('hidden');
+    if (!G) return;
+    G.busyUntil = 0;
+    if (kind === 'rest') {
+      G.sp = Math.min(G.sp + 10, maxFromSan().sp);
+      G.cdRest = Date.now() + 30000;
+      pop('精力 +10');
+    } else {
+      G.san = Math.min(100, G.san + 5);
+      G.cdMed = Date.now() + 30000;
+      pop('SAN +5');
+    }
+    addExp(1);
+    updateHUD();
+    persist();
+    syncActUI();
+    checkGhost();
+  }, 3000);
+}
+
+/* 中途终止休息/冥想 */
+function cancelBusy() {
+  if (!G || busyLeft() <= 0) return;
+  if (busyTimer) { clearInterval(busyTimer); busyTimer = null; }
+  if (busyTimeout) { clearTimeout(busyTimeout); busyTimeout = null; }
+  G.busyUntil = 0;
+  G.busyKind = '';
+  $('busy-box').classList.add('hidden');
+  toast('已中止');
+  syncActUI();
+  persist();
+}
+
+/* ---------- 背包 ---------- */
+function addItem(kind, n) {
+  if (!G) return;
+  G.inv = G.inv || {};
+  G.inv[kind] = (G.inv[kind] || 0) + (n || 1);
+  toast('获得:' + (CFG.ITEMS[kind] ? CFG.ITEMS[kind].name : kind) + ' ×' + (n || 1));
+  renderBag();
+}
+function renderBag() {
+  const box = $('bag-list');
+  if (!box) return;
+  const inv = (G && G.inv) || {};
+  let html = '';
+  const keys = Object.keys(inv).filter(function (k) { return inv[k] > 0; });
+  if (!keys.length) {
+    html = '<div class="contact-tip">背包里空空如也。遇到别人时,也许能捡到点什么。</div>';
+  } else {
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      const item = CFG.ITEMS[k] || { name: k, icon: '?' };
+      const usable = (k === 'hpPotion' || k === 'energyPotion' || k === 'bing');
+      html += '<div class="bag-row">' +
+        '<span class="bag-name">' + item.icon + ' ' + item.name + ' ×' + inv[k] + '</span>' +
+        (usable ? '<button class="btn-mini ok" data-use="' + k + '">使用</button>' : '<span class="bag-note">收藏</span>') +
+        '</div>';
+    }
+  }
+  box.innerHTML = html;
+  const btns = box.querySelectorAll('button[data-use]');
+  for (let i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      useItem(btns[i].getAttribute('data-use'));
+    });
+  }
+}
+function useItem(kind) {
+  if (!G || !G.inv || !G.inv[kind]) return;
+  if (busyLeft() > 0) { toast('正在' + busyKindName() + '中'); return; }
+  if (ghostAction()) return;
+  const max = maxFromSan();
+  if (kind === 'hpPotion') {
+    const heal = 1 + Math.floor(Math.random() * 20);
+    G.hp = Math.min(G.hp + heal, max.hp);
+    pop('血量 +' + heal);
+  } else if (kind === 'energyPotion') {
+    const heal = 1 + Math.floor(Math.random() * 20);
+    G.sp = Math.min(G.sp + heal, max.sp);
+    pop('精力 +' + heal);
+  } else if (kind === 'bing') {
+    G.buffUntil = Date.now() + 120000;
+    G.buffNext = Date.now() + 7000;
+    G.san = Math.max(0, G.san - 20);
+    pop('烧饼生效 2 分钟 · SAN-20');
+    checkGhost();
+  } else {
+    toast('这个物品现在用不上');
+    return;
+  }
+  G.inv[kind]--;
+  if (G.inv[kind] <= 0) delete G.inv[kind];
+  clampStats();
+  renderBag();
+  updateHUD();
+  persist();
+}
+
+/* ---------- 遭遇与战斗 ---------- */
+let F = null;
+function rollEnemy(base) {
+  const e = clone(base);
+  /* 等级:普通 0-3,邪恶 2-3;防御统一 0;血量随之小幅提升 */
+  e.lv = base.align === 'evil' ? (2 + Math.floor(Math.random() * 2)) : Math.floor(Math.random() * 4);
+  e.maxHp = base.hp + e.lv * 4;
+  e.hp = e.maxHp;
+  if (Array.isArray(base.atk)) {
+    const a0 = base.atk[0], a1 = base.atk[1];
+    e.atk = Math.min(15, a0 + Math.floor(Math.random() * (a1 - a0 + 1)) + e.lv);
+  } else {
+    e.atk = base.atk;
+  }
+  e.def = base.def || 0;
+  e.diff = diffLevel();
+  if (e.diff > 0) {
+    e.maxHp = Math.round(e.maxHp * (1 + 0.15 * e.diff));
+    e.hp = e.maxHp;
+    e.atk = Math.round(e.atk * (1 + 0.15 * e.diff));
+    e.def = e.def + e.diff;
+  }
+  return e;
+}
+function startBattle(e) {
+  if (!G || dlgBusy) return;
+  if (G.ghost) { toast('那些影子已经不需要战斗了'); return; }
+  if (busyLeft() > 0) { toast('正在' + busyKindName() + '中'); return; }
+  F = e;
+  F.attacked = false;
+  F.log = e.align === 'evil' ? '它的动作很不自然……' : '你们对视着。';
+  if (e.weird) {
+    G.san = Math.max(0, G.san - 5);
+    toast('遇到诡异,失去 5 点 SAN');
+  }
+  $('btn-foe-flee').classList.add('hidden');   // 剧情过完之前没有"逃离"
+  $('foe-box').classList.remove('hidden');
+  AudioMgr.sfx('event');
+  renderFoe();
+  updateHUD();
+  if (!e.storyDone) {
+    e.storyDone = true;
+    runEvent(encounterStory(e));               // 攻击与剧情同时触发
+  } else {
+    $('btn-foe-flee').classList.remove('hidden');
+  }
+  if (e.align === 'evil') {
+    // 邪恶生物先手攻击
+    setTimeout(function () { if (F && !dlgBusy) { foeHit(); renderFoe(); updateHUD(); } }, 1200);
+  }
+}
+
+/* 普通生物的遭遇剧情(模板来自 config,较复杂) */
+function encounterStory(e) {
+  let pool;
+  if (e.weird) pool = CFG.ENCOUNTER_STORIES.weird;
+  else if (e.align === 'evil') pool = CFG.ENCOUNTER_STORIES.evil;
+  else if (e.align === 'kind') pool = CFG.ENCOUNTER_STORIES.kind;
+  else pool = CFG.ENCOUNTER_STORIES.neutral;
+  const tpl = pool[Math.floor(Math.random() * pool.length)];
+  const lines = [];
+  if (e.openLine) {
+    lines.push({ s: e.speaker || 'n', t: e.openLine });
+    lines.push({ s: 'n', t: '你撞上了' + e.name + '。' });
+  }
+  for (let i = 0; i < tpl.lines.length; i++) {
+    lines.push({ s: 'n', t: tpl.lines[i].replace('{name}', e.name) });
+  }
+  const choices = [];
+  for (let i = 0; i < tpl.choices.length; i++) {
+    choices.push({
+      t: tpl.choices[i].t,
+      fx: tpl.choices[i].fx || {},
+      reply: { s: 'n', t: String(tpl.choices[i].reply).replace('{name}', e.name) }
+    });
+  }
+  return { id: 'enc', lines: lines, choices: choices };
+}
+function renderFoe() {
+  if (!F) return;
+  const picEl = $('foe-box').querySelector('.foe-pic');
+  if (picEl) picEl.innerHTML = F.pic ? '<img class="foe-pic-img" src="' + F.pic + '" alt="">' : '?';
+  const an = F.align === 'evil' ? '邪恶' : (F.align === 'kind' ? '善良' : '中立');
+  $('foe-name').textContent = F.name;
+  $('foe-tag').textContent = 'Lv.' + F.lv + ' · ' + (F.weird ? '诡异 · ' : '') + an + ' · 攻' + F.atk + ' 防' + F.def;
+  $('foe-hp').style.width = Math.max(0, F.hp / F.maxHp * 100) + '%';
+  $('foe-hp-num').textContent = Math.max(0, Math.round(F.hp)) + '/' + F.maxHp;
+  $('foe-log').textContent = F.log;
+}
+function foeHit() {
+  if (!F || !G) return;
+  const lv = lvlData();
+  const dmg = Math.max(0, F.atk - lv.def);
+  G.hp = Math.max(0, G.hp - dmg);
+  F.log += ' 它反击,造成 ' + dmg + ' 点伤害。';
+  pop('血量 -' + dmg);
+  clampStats();
+  updateHUD();
+  if (G.hp <= 0) { endBattle('lose'); }
+}
+function attackFoe() {
+  if (!F || !G || dlgBusy) return;
+  if (busyLeft() > 0) { toast('正在' + busyKindName() + '中'); return; }
+  if (ghostAction()) return;
+  const lv = lvlData();
+  const dmg = Math.max(0, lv.atk - F.def);
+  F.hp -= dmg;
+  F.attacked = true;
+  F.log = '你造成 ' + dmg + ' 点伤害' + (dmg === 0 ? '(全部被防御住了)' : '') + '。';
+  AudioMgr.sfx('tap');
+  if (F.hp <= 0) { endBattle('win'); return; }
+  if (F.align === 'evil' || F.align === 'neutral') {
+    setTimeout(function () { if (F) { foeHit(); renderFoe(); updateHUD(); } }, 450);
+  } else {
+    F.log += ' 它没有还手。';
+    renderFoe();
+  }
+  updateHUD();
+}
+function fleeBattle() {
+  if (!F) return;
+  let dmg = 0;
+  if (F.align === 'evil') {
+    dmg = Math.max(0, Math.floor(F.atk * 0.5) - lvlData().def);
+    G.hp = Math.max(0, G.hp - dmg);
+    pop('逃跑时被它攻击,血量 -' + dmg);
+  }
+  registerNearby(clone(F));
+  F = null;
+  $('foe-box').classList.add('hidden');
+  clampStats();
+  updateHUD();
+  if (G.hp <= 0) { G.dead = true; G.deadReason = 'hp'; persist(); showEnd(false); return; }
+  toast('对方退到一旁,还在原地看着你。');
+}function endBattle(kind) {
+  if (!F) return;
+  const name = F.name;
+  if (kind === 'win') {
+    const diff = F ? (F.diff || 0) : 0;
+    const boss = F ? F.boss : false;
+    F = null;
+    $('foe-box').classList.add('hidden');
+    clearNearby();
+    addExp(boss ? 20 + 5 * diff : 5 + 2 * diff);
+    let drop;
+    const r = Math.random();
+    if (r < 0.30) drop = 'energyPotion';
+    else if (r < 0.60) drop = 'hpPotion';
+    else if (r < 0.78) drop = 'paper';
+    else if (r < 0.90) drop = 'pen';
+    else drop = 'bing';
+    toast('「' + name + '」逃走了,丢下了' + CFG.ITEMS[drop].name);
+    addItem(drop);
+    updateHUD();
+    persist();
+  } else {
+    F = null;
+    $('foe-box').classList.add('hidden');
+    G.hp = 0;
+    G.dead = true;
+    G.deadReason = 'hp';
+    persist();
+    showEnd(false);
+  }
+}
+/* 难度:每3分钟增强一次 */
+function diffLevel() {
+  if (!G) return 0;
+  if (!G.diffStart) G.diffStart = Date.now();
+  return Math.floor((Date.now() - G.diffStart) / 180000);
+}
+
+/* 移动/教室后有一定概率遭遇 */
+function maybeEncounter(area) {
+  if (!G || G.ghost || dlgBusy) return;
+  if (window.__testNoEnc) return;
+  if (F) return;
+  if (busyLeft() > 0) return;
+  if (Math.random() > 0.3) return;
+  let pool;
+  if (area === 'play') {
+    pool = CFG.ENEMIES.play;
+  } else if (Math.random() < 0.06) {
+    startBattle(rollEnemy(CFG.ENEMIES.zhang));
+    return;
+  } else if (Math.random() < 0.05) {
+    startBattle(rollEnemy(CFG.ENEMIES.zijian));
+    return;
+  } else if (Math.random() < 0.25) {
+    pool = CFG.ENEMIES.weird;
+  } else {
+    pool = CFG.ENEMIES.hall;
+  }
+  startBattle(rollEnemy(pool[Math.floor(Math.random() * pool.length)]));
+}
+
+/* 上课状态:每7秒掉5点SAN */
+function classTick() {
+  if (!G || !G.inRoom || !G.roomTeacher || G.ghost) return;
+  const now = Date.now();
+  if (!G.roomTick || now >= G.roomTick) {
+    G.roomTick = now + 7000;
+    G.san = Math.max(0, G.san - 5);
+    pop('听不懂:SAN -5');
+    updateHUD();
+    checkGhost();
+    persist();
+  }
+}
+
+/* ---------- 诡化 ---------- */
+let ghostTimer = null;
+function ghostAction() {
+  if (!G || !G.ghost) return false;
+  G.ghostLeft = (G.ghostLeft || 0) - 1;
+  persist();
+  if (G.ghostLeft <= 0) {
+    endGhost();
+    return true;
+  }
+  return false;
+}
+function checkGhost() {
+  if (!G || G.ghost) return;
+  if (G.san > 0) return;
+  G.ghost = true;
+  G.ghostLeft = 3;
+  G.hp = 99999;
+  G.sp = 99999;
+  $('ghost-overlay').classList.remove('hidden');
+  ghostTick();
+  ghostTimer = setInterval(ghostTick, 1600);
+  toast('你的精神崩断了……');
+  AudioMgr.sfx('lose');
+  updateHUD();
+  persist();
+}
+function ghostTick() {
+  if (!G || !G.ghost) return;
+  const ov = $('ghost-overlay');
+  const t = CFG.GHOST_TEXTS[Math.floor(Math.random() * CFG.GHOST_TEXTS.length)];
+  const el = document.createElement('div');
+  el.className = 'ghost-text';
+  el.style.left = (5 + Math.random() * 60) + '%';
+  el.style.top = (8 + Math.random() * 80) + '%';
+  el.textContent = t;
+  ov.appendChild(el);
+  if (ov.children.length > 14) ov.removeChild(ov.firstChild);
+}
+function endGhost() {
+  if (ghostTimer) { clearInterval(ghostTimer); ghostTimer = null; }
+  const ov = $('ghost-overlay');
+  ov.classList.add('ghost-final');
+  G.dead = true;
+  G.deadReason = 'ghost';
+  persist();
+  setTimeout(function () {
+    $('end-title').textContent = '迷失';
+    $('end-text').textContent = CFG.GHOST_ENDING + '。';
+    $('end-title').style.color = '#ff2d55';
+    show('scr-end');
+  }, 900);
+}
+
+function moveDir(dxDir, dyDir) {
+  if (dlgBusy || !G || G.inRoom) return;
+  const c = dirCand(dxDir, dyDir);
+  if (c) moveTo(c.id, G.floor);
+  else { toast('这个方向走不了'); AudioMgr.sfx('tap'); }
+}
+
+/* 地图悬浮操作按钮 */
+function updateMapActions() {
+  if (!G) return;
+  const f = G.floor, id = G.nodeId;
+  const st = stairName(id);
+  $('btn-stair-up').classList.toggle('hidden', !st || f >= 5);
+  $('btn-stair-down').classList.toggle('hidden', !st || f <= 1);
+  const nr = nearRoom(f, id);
+  $('btn-enter-room').classList.toggle('hidden', !nr || !!G.inRoom);
+  if (nr && !G.inRoom) $('btn-enter-room').textContent = '🚪 进入' + (nr.cls ? nr.cls + '班' : '空教室');
+  $('btn-gate-act').classList.toggle('hidden', !(id === 'GATE' && f === 1));
+  $('btn-d-up').disabled = !dirCand(0, -1);
+  $('btn-d-down').disabled = !dirCand(0, 1);
+  $('btn-d-left').disabled = !dirCand(-1, 0);
+  $('btn-d-right').disabled = !dirCand(1, 0);
+}
+
+/* ---------- 节点点击 / 移动 ---------- */
+function onNodeTap(id, floor) {
+  if (dlgBusy) return;
+  if (id === G.nodeId && floor === G.floor) {
+    const nbs = neighborsOf(G.floor, G.nodeId);
+    let hop = null;
+    for (let i = 0; i < nbs.length; i++) {
+      if (nbs[i].id === id && nbs[i].floor === G.floor - 1) { hop = nbs[i]; break; }
+    }
+    if (!hop) {
+      for (let i = 0; i < nbs.length; i++) {
+        if (nbs[i].id === id && nbs[i].floor === G.floor + 1) { hop = nbs[i]; break; }
+      }
+    }
+    if (hop) { moveTo(id, hop.floor, hop.via); return; }
+    toast('你就在这里');
+    return;
+  }
+  const nbs = neighborsOf(G.floor, G.nodeId);
+  let hit = null;
+  for (let i = 0; i < nbs.length; i++) {
+    if (nbs[i].id === id && nbs[i].floor === floor) { hit = nbs[i]; break; }
+  }
+  if (!hit) { toast('太远了,只能移动到相邻的点位'); AudioMgr.sfx('tap'); return; }
+  moveTo(id, floor, hit.via);
+}
+
+function moveTo(id, floor, via) {
+  if (dlgBusy || G.inRoom) return;
+  if (F) { toast('先处理眼前的遭遇'); return; }
+  if (busyLeft() > 0) { toast('你正在' + busyKindName() + '中,不能动'); return; }
+  if (G.sp <= 0) { toast('精力耗尽,走不动了。点右上角「行为」休息一下'); return; }
+  if (ghostAction()) return;
+  const oldFloor = G.floor;
+  G.sp = Math.max(0, G.sp - 2);
+  G.floor = floor;
+  G.nodeId = id;
+  G.steps = (G.steps || 0) + 1;
+  G.loc = locInfo(floor, id).type;
+  G.form = calcForm();
+  AudioMgr.sfx('move');
+  if (mapOpen) renderMap();
+  updateHUD();
+  updateBg();
+  persist();
+
+  if (floor !== oldFloor) {
+    const st = stairName(id);
+    toast('到达 ' + CFG.floorNames[floor] + (st ? '(' + st + (via === 'up' ? '·上楼' : '·下楼') + ')' : ''));
+  }
+
+  if (G.nearby) clearNearby();   // 离开点位后周边生物消失
+
+  if (id === 'GATE') {
+    if (G.won) { toast('你已经通关了!点右下角「冲出去」即可离开'); }
+    else if (!dlgBusy) runEvent(buildGateEvent());
+    return;
+  }
+  if (G.flags.spawn && !dlgBusy && !window.__testNoEvt && Math.random() < 0.22) {
+    runEvent(CFG.EVENTS.random[Math.floor(Math.random() * CFG.EVENTS.random.length)]);
+    return;
+  }
+  if (!dlgBusy) {
+    const area = G.nodeId.indexOf('PG') === 0 ? 'play' : 'hall';
+    maybeEncounter(area);
+  }
+}
+
+/* ---------- 进入教室 ---------- */
+function enterRoom() {
+  if (dlgBusy || !G || G.inRoom) return;
+  if (F) { toast('先处理眼前的遭遇'); return; }
+  if (busyLeft() > 0) { toast('你正在' + busyKindName() + '中,不能动'); return; }
+  const nr = nearRoom(G.floor, G.nodeId);
+  if (!nr) return;
+  if (G.sp <= 0) { toast('精力耗尽,先休息一下吧'); return; }
+  if (ghostAction()) return;
+  G.sp = Math.max(0, G.sp - 2);
+  const isOwn = nr.cls === G.cls;
+  const key = 'room:' + G.floor + ':' + nr.slot;
+  const visited = !!G.flags[key];
+  G.flags[key] = true;
+  G.inRoom = true;
+  const hasTeacher = !isOwn && Math.random() < 0.4;
+  G.roomTeacher = hasTeacher ? CFG.TEACHER_NAMES[Math.floor(Math.random() * CFG.TEACHER_NAMES.length)] : null;
+  if (G.roomTeacher) {
+    const bn = $('class-banner');
+    bn.textContent = '此教室正在上课 — ' + G.roomTeacher;
+    bn.classList.remove('hidden');
+  } else {
+    $('class-banner').classList.add('hidden');
+  }
+  mapOpen = false;
+  AudioMgr.sfx('open');
+  show('scr-game');
+  updateBg();
+  updateHUD();
+  persist();
+  let evt;
+  if (G.roomTeacher) evt = buildClassEvent(G.roomTeacher);
+  else if (isOwn && !G.flags.ownRoom) evt = CFG.ownRoom;
+  else if (!visited) evt = CFG.roomEvents[Math.floor(Math.random() * CFG.roomEvents.length)];
+  else evt = CFG.roomRepeat;
+  runEvent(evt);
+}
+
+/* 教室在上课 */
+function buildClassEvent(name) {
+  return {
+    id: 'class',
+    lines: [
+      { s: 'n', t: '教室里灯亮着,' + name + '正站在讲台上讲课,黑板上写满了板书。' },
+      { s: 'n', t: '此教室正在上课。你一个字也听不懂。' }
+    ],
+    choices: [
+      { t: '在后排坐下听一会', fx: {}, reply: { s: 'n', t: '十分钟过去了,你什么都没听进去,只觉得头越来越疼。' } },
+      { t: '悄悄退出去', fx: {}, reply: { s: 'n', t: '你关上门,' + name + '的声音被隔断在里面。' } }
+    ]
+  };
+}
+
+/* ---------- 剧情效果 ---------- */
+function applyFx(fx) {
+  if (!fx) return;
+  const max = maxFromSan();
+  if (fx.hp) G.hp = clamp(G.hp + fx.hp, 0, max.hp);
+  if (fx.sp) G.sp = clamp(G.sp + fx.sp, 0, max.sp);
+  if (fx.san) G.san = clamp(G.san + fx.san, 0, 100);
+  if (fx.flag) G.flags[fx.flag] = true;
+  if (fx.next === 'win') G.won = true;
+  if (fx.pass) { G.flags.pass = true; addItem('pass'); }
+  if (fx.next === 'caught') {
+    G.flags.rushed = true;
+    G.floor = 1; G.nodeId = 'H330'; G.loc = 'corridor';
+    updateBg();
+    if (mapOpen) renderMap();
+    toast('你被门卫老赵抓了回来……再想冲出去,他不会给机会了');
+  }
+  if (fx.item) addItem(fx.item);
+  clampStats();
+  G.form = calcForm();
+  updateHUD();
+  checkGhost();
+}
+
+function resolveChoice(c) {
+  if (c.rand) {
+    let r = Math.random(), acc = 0;
+    for (let i = 0; i < c.rand.length; i++) {
+      acc += c.rand[i].p;
+      if (r <= acc) return { fx: c.rand[i].fx, reply: c.rand[i].reply };
+    }
+    return { fx: {}, reply: c.rand[c.rand.length - 1].reply };
+  }
+  return { fx: c.fx, reply: c.reply };
+}
+
+/* ---------- 对话(galgame 打字机 + 头像) ---------- */
+let dlgImgFallback = false;
+function setDlgImg(img) {
+  const im = $('dlg-img');
+  const ic = $('dlg-icon');
+  if (img) {
+    im.style.display = 'block';
+    ic.style.display = 'none';
+    if (im.getAttribute('src') !== img) im.setAttribute('src', img);
+  } else {
+    im.style.display = 'none';
+    ic.style.display = 'block';
+  }
+}
+/* ---------- 校门事件(一次性冲刺 20% / 出门证) ---------- */
+function buildGateEvent() {
+  const lines = [
+    { s: 'n', t: '大门口的电动门紧闭着,门卫室亮着昏黄的灯。' },
+    { s: 'g', t: '站住!都十点半了,哪个班的?出门条呢?' }
+  ];
+  const choices = [];
+  if (G.flags.pass) {
+    lines.push({ s: 'n', t: '你摸出那张盖了章的出门证。' });
+    choices.push({ t: '出示出门证', fx: { next: 'win' }, reply: { s: 'g', t: '嗯……章是真的。走吧,路上小心点。' } });
+    choices.push({ t: '把出门证收回去', fx: {}, reply: { s: 'g', t: '磨蹭什么呢?要不走,要不回去。' } });
+  } else if (G.flags.rushed) {
+    lines.push({ s: 'n', t: '老赵盯着你,眼神比刚才更硬了。' });
+    lines.push({ s: 'g', t: '又是你?刚才那一下我可是记住你了。今晚你别想再从这道门出去。' });
+    choices.push({ t: '“……我回去。”', fx: {}, reply: { s: 'n', t: '你只能转身走回楼里。' } });
+  } else {
+    lines.push({ s: 'n', t: '出门条你是没有的。冲出去的话,大概只有两成把握。' });
+    choices.push({
+      t: '冲出去!(成功率 20%)', fx: {},
+      rand: [
+        { p: 0.2, fx: { next: 'win' }, reply: { s: 'n', t: '你趁他低头的一瞬间撞开侧门,冲进了夜色里!' } },
+        { p: 0.8, fx: { next: 'caught' }, reply: { s: 'g', t: '跑?!给我回来!' } }
+      ]
+    });
+    choices.push({ t: '“……我回去拿。”', fx: {}, reply: { s: 'g', t: '快点!再磨蹭宿舍楼都锁门了。' } });
+  }
+  return { id: 'gatex', lines: lines, choices: choices };
+}
+
+/* ---------- 周边生物(剧情生物留在原地,离开点位才消失) ---------- */
+function enemyFor(key) {
+  if (key === 'zhang') return CFG.ENEMIES.zhang;
+  if (key === 'zhixi') return CFG.ENEMIES.hall[0];
+  return null;
+}
+function registerNearby(e) {
+  if (!G || !e) return;
+  G.nearby = e;
+  updateCbBtn();
+}
+function clearNearby() {
+  if (G) G.nearby = null;
+  updateCbBtn();
+}
+function updateCbBtn() {
+  const b = $('btn-cb');
+  if (!b) return;
+  b.classList.remove('hidden');   // 周边生物按钮常驻显示
+}
+function openCb() {
+  if (!G) return;
+  renderCb();
+  $('cb-box').classList.remove('hidden');
+  AudioMgr.sfx('open');
+}
+function renderCb() {
+  const box = $('cb-list');
+  if (!box || !G) return;
+  if (!G.nearby) {
+    box.innerHTML = '<div class="contact-tip">这附近没有别人。换个地方转转,也许会遇到谁。</div>';
+    return;
+  }
+  const e = G.nearby;
+  const an = e.align === 'evil' ? '邪恶' : (e.align === 'kind' ? '善良' : '中立');
+  box.innerHTML = '<div class="foe-head">' +
+    '<div class="foe-pic">' + (e.pic ? '<img class="foe-pic-img" src="' + e.pic + '" alt="">' : '?') + '</div>' +
+    '<div class="foe-info">' +
+    '<div class="foe-name">' + e.name + '</div>' +
+    '<div class="foe-tag">Lv.' + e.lv + ' · ' + (e.weird ? '诡异 · ' : '') + an + ' · 攻' + e.atk + ' 防' + e.def + '</div>' +
+    '<div class="stat-row"><span class="stat-name">血量</span><div class="stat-bar"><div class="stat-fill foe-hp" style="width:' + Math.max(0, e.hp / e.maxHp * 100) + '%"></div></div><span class="stat-num">' + Math.max(0, Math.round(e.hp)) + '/' + e.maxHp + '</span></div>' +
+    '</div></div>';
+}
+function attackNearby() {
+  if (!G || !G.nearby) return;
+  const e = clone(G.nearby);
+  $('cb-box').classList.add('hidden');
+  startBattle(e);
+}
+
+function runEvent(evt) {
+  if (dlgBusy || !G) return;
+  if (evt.flag && G.flags[evt.flag]) return;
+  if (evt.enemy && !G.ghost) registerNearby(rollEnemy(enemyFor(evt.enemy)));
+  dlgBusy = true;
+  AudioMgr.sfx('event');
+  const dlg = $('dlg');
+  dlg.classList.remove('hidden');
+  dlg.classList.add('dlg-in');
+  let li = 0;
+  let stage = 'lines';
+  let reply = null;
+
+  function setFace(sp) {
+    $('dlg-name').textContent = sp.name;
+    $('dlg-portrait').style.background = sp.color;
+    setDlgImg(sp.img);
+    if (!sp.img) $('dlg-icon').textContent = sp.icon;
+  }
+  function startTyping(text) {
+    clearTimeout(typeTimer);
+    typing = true;
+    const el = $('dlg-text');
+    el.textContent = '';
+    let i = 0;
+    const tick = function () {
+      i += 1;
+      el.textContent = text.slice(0, i);
+      if (i >= text.length) { typing = false; return; }
+      typeTimer = setTimeout(tick, 24);
+    };
+    tick();
+  }
+  function finishTyping() {
+    clearTimeout(typeTimer);
+    typing = false;
+    $('dlg-text').textContent = $('dlg-text').textContent;   // 保持
+    // 直接补全当前文本
+    const full = curFullText;
+    if (full !== undefined) $('dlg-text').textContent = full;
+  }
+  let curFullText = '';
+  function render() {
+    const box = $('dlg-choices');
+    box.innerHTML = '';
+    if (stage === 'lines') {
+      const ln = evt.lines[li];
+      const sp = CFG.SPEAKERS[ln.s] || CFG.SPEAKERS.n;
+      setFace(sp);
+      curFullText = ln.t;
+      startTyping(curFullText);
+    } else if (stage === 'choices') {
+      setFace(CFG.SPEAKERS.n);
+      curFullText = '你要怎么做?';
+      startTyping(curFullText);
+      for (let i = 0; i < evt.choices.length; i++) {
+        (function (c) {
+          const b = document.createElement('button');
+          b.className = 'choice-btn';
+          b.textContent = c.t;
+          b.addEventListener('click', function (e) { e.stopPropagation(); pick(c); });
+          box.appendChild(b);
+        })(evt.choices[i]);
+      }
+    } else if (stage === 'reply') {
+      const sp = CFG.SPEAKERS[reply.s] || CFG.SPEAKERS.n;
+      setFace(sp);
+      curFullText = reply.t;
+      startTyping(curFullText);
+    }
+  }
+  function pick(c) {
+    const r = resolveChoice(c);
+    applyFx(r.fx);
+    reply = r.reply;
+    if (reply) { stage = 'reply'; render(); }
+    else closeDlg();
+  }
+  function closeDlg() {
+    dlg.classList.add('hidden');
+    dlg.classList.remove('dlg-in');
+    dlgBusy = false;
+    typing = false;
+    clearTimeout(typeTimer);
+    if (evt.flag) G.flags[evt.flag] = true;
+    if (G.inRoom) {
+      G.inRoom = false;
+      G.roomTeacher = null;
+      $('class-banner').classList.add('hidden');
+      updateBg();
+      updateHUD();
+      if (mapOpen) { renderMap(); }
+      if (Math.random() < 0.2) { maybeEncounter('hall'); }
+    }
+    if (F) $('btn-foe-flee').classList.remove('hidden');
+    persist();
+    checkEnd();
+  }
+  dlg.onclick = function () {
+    AudioMgr.sfx('tap');
+    if (typing) { clearTimeout(typeTimer); typing = false; $('dlg-text').textContent = curFullText; return; }
+    if (stage === 'lines') {
+      li++;
+      if (li >= evt.lines.length) stage = 'choices';
+      render();
+    } else if (stage === 'reply') {
+      closeDlg();
+    }
+  };
+  render();
+}
+
+function checkEnd() {
+  if (!G) return;
+  if (G.won) { showEnd(true); return; }
+  if (G.hp <= 0) { G.dead = true; G.deadReason = 'hp'; persist(); showEnd(false); return; }
+  if (G.san <= 0) { checkGhost(); return; }
+}
+
+/* ---------- 结局 ---------- */
+function showEnd(win) {
+  if (win) {
+    $('end-title').textContent = '逃离成功!';
+    $('end-text').textContent = '你撞开校门,冲进了夜色里。身后的益众中学渐渐远去,只有路灯一路送你回家。……通关存档已保存。';
+    $('end-title').style.color = '#ffe066';
+    AudioMgr.sfx('win');
+  } else {
+    $('end-title').style.color = '#f25d5d';
+    AudioMgr.sfx('lose');
+    if (G && G.deadReason === 'san') {
+      $('end-title').textContent = '你疯了……';
+      $('end-text').textContent = '当最后的理智崩断,你转身走回教学楼深处,和那些走不出去的人一样,再也没出来。';
+    } else {
+      $('end-title').textContent = '你倒下了……';
+      $('end-text').textContent = '体力耗尽,你靠着墙滑坐下去。迷迷糊糊中,似乎有人在喊你的名字。';
+    }
+  }
+  show('scr-end');
+}
+
+/* 强制关闭残留对话(退出/读档/开新局时清理) */
+function cancelDlg() {
+  const dlg = $('dlg');
+  dlg.classList.add('hidden');
+  dlg.classList.remove('dlg-in');
+  dlgBusy = false;
+  typing = false;
+  clearTimeout(typeTimer);
+}
+
+/* ---------- 新游戏 / 读档 ---------- */
+function newGame(name, grade, dept, num) {
+  const cls = grade + dept.charAt(0) + num;
+  const classMap = genClassMap();
+  const pos = classMap[cls];
+  if (!pos) { toast('班级生成失败,请重试'); return; }
+  const node = nearestNode(pos.floor, pos.x, pos.y);
+  const now = Date.now();
+  G = {
+    id: now.toString(36) + Math.random().toString(36).slice(2, 6),
+    name: name || '无名同学',
+    grade: grade, dept: dept, num: num, cls: cls,
+    floor: pos.floor, nodeId: node.id, loc: 'classroom',
+    hp: 100, sp: 100, san: 100,
+    lv: 1, exp: 0, inv: {}, nearby: null,
+    ghost: false, ghostLeft: 0,
+    buffUntil: 0, buffNext: 0,
+    cdRest: 0, cdMed: 0, busyUntil: 0, busyKind: '',
+    form: '清醒', steps: 0,
+    flags: {}, classMap: classMap,
+    won: false, dead: false, deadReason: null,
+    inRoom: false,
+    gt: GT0, rt: now,
+    updatedAt: now
+  };
+  persist();
+  mapOpen = false;
+  showGame();
+  toast('你出生在' + cls + '班(' + CFG.floorNames[pos.floor] + ')');
+  runEvent(CFG.EVENTS.spawn);
+}
+
+function showGame() {
+  show('scr-game');
+  updateHUD();
+  updateBg();
+}
+
+function loadSave(id) {
+  const s = Store.saves().find(function (x) { return x.id === id; });
+  if (!s) return;
+  cancelDlg();
+  G = clone(s);
+  if (G.gt === undefined) { G.gt = GT0; G.rt = Date.now(); }
+  if (G.lv === undefined) G.lv = 1;
+  if (G.exp === undefined) G.exp = 0;
+  if (!G.inv) G.inv = {};
+  if (G.ghost === undefined) G.ghost = false;
+  if (G.buffUntil === undefined) G.buffUntil = 0;
+  if (G.cdRest === undefined) G.cdRest = 0;
+  if (G.cdMed === undefined) G.cdMed = 0;
+  G.busyUntil = 0;
+  G.inRoom = false;
+  G.nearby = null;
+  mapOpen = false;
+  $('ghost-overlay').classList.add('hidden');
+  $('foe-box').classList.add('hidden');
+  $('busy-box').classList.add('hidden');
+  $('cb-box').classList.add('hidden');
+  updateCbBtn();
+  F = null;
+  clampStats();
+  if (G.won) {
+    G.floor = 1; G.nodeId = 'GATE'; G.loc = 'gate';
+    persist();
+    showGame();
+    toast('该存档已通关:已传送到大门口,点「冲出去」离开');
+    return;
+  }
+  if (G.dead) {
+    const pos = G.classMap[G.cls];
+    const node = nearestNode(pos.floor, pos.x, pos.y);
+    G.floor = pos.floor; G.nodeId = node.id; G.loc = 'classroom';
+    G.hp = 100; G.sp = 100; G.san = 100;
+    G.dead = false; G.deadReason = null;
+    G.ghost = false; G.ghostLeft = 0;
+    G.buffUntil = 0;
+    G.form = '清醒';
+    persist();
+    showGame();
+    toast('你从教室里醒来,仿佛做了一场噩梦……');
+    return;
+  }
+  showGame();
+}
+
+/* ---------- 存档列表 ---------- */
+function renderSaves() {
+  const box = $('saves-list');
+  const arr = Store.saves();
+  box.innerHTML = '';
+  if (!arr.length) {
+    box.innerHTML = '<div class="empty-tip">暂无存档<br>点击主页「开始游戏」创建第一个存档</div>';
+    return;
+  }
+  arr.sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+  for (let i = 0; i < arr.length; i++) {
+    (function (s) {
+      const row = document.createElement('div');
+      row.className = 'save-row';
+      const info = locInfo(s.floor, s.nodeId);
+      let badge = '进行中', bcls = 'badge-run';
+      if (s.won) { badge = '已通关'; bcls = 'badge-win'; }
+      else if (s.dead) { badge = '已失败'; bcls = 'badge-dead'; }
+      const when = new Date(s.updatedAt);
+      const timeStr = (when.getMonth() + 1) + '/' + when.getDate() + ' ' +
+        String(when.getHours()).padStart(2, '0') + ':' + String(when.getMinutes()).padStart(2, '0');
+      const gtime = (s.gt !== undefined) ? fmtGameTime(s.gt) : '';
+      row.innerHTML =
+        '<div class="save-main">' +
+          '<div class="save-title">' + escapeHtml(s.name) + ' · ' + escapeHtml(s.cls) + '班 <span class="badge ' + bcls + '">' + badge + '</span></div>' +
+          '<div class="save-sub">位置:' + CFG.floorNames[s.floor] + ' · ' + escapeHtml(info.name) + ' | 血量' + Math.round(s.hp) + ' 精力' + Math.round(s.sp) + ' SAN' + Math.round(s.san) + '</div>' +
+          '<div class="save-sub">' + (gtime ? '游戏时间 ' + gtime + ' · ' : '') + '保存于 ' + timeStr + '</div>' +
+        '</div>' +
+        '<div class="save-btns">' +
+          '<button class="btn-mini ok">继续</button>' +
+          '<button class="btn-mini danger">删除</button>' +
+        '</div>';
+      row.querySelector('.ok').addEventListener('click', function () {
+        AudioMgr.sfx('open');
+        loadSave(s.id);
+      });
+      row.querySelector('.danger').addEventListener('click', function () {
+        if (window.confirm('确定删除该存档吗?此操作不可恢复。')) {
+          Store.remove(s.id);
+          renderSaves();
+        }
+      });
+      box.appendChild(row);
+    })(arr[i]);
+  }
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+/* ---------- 复制文本 ---------- */
+function fallbackCopy(t) {
+  const ta = document.createElement('textarea');
+  ta.value = t;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function copyText(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).catch(function () { fallbackCopy(t); });
+  } else {
+    fallbackCopy(t);
+  }
+}
+
+/* ---------- 游戏内菜单 ---------- */
+function openGmenu() {
+  syncSettingsUI($('gmenu'));
+  $('gmenu').classList.remove('hidden');
+  AudioMgr.sfx('open');
+}
+function closeGmenu() {
+  $('gmenu').classList.add('hidden');
+}
+
+/* ---------- 角色卡 ---------- */
+let cardState = { grade: '高一', dept: 'A部' };
+
+function renderCard() {
+  const grades = document.querySelectorAll('#card-grade button');
+  for (let i = 0; i < grades.length; i++) {
+    grades[i].classList.toggle('selected', grades[i].getAttribute('data-grade') === cardState.grade);
+  }
+  const depts = document.querySelectorAll('#card-dept button');
+  for (let i = 0; i < depts.length; i++) {
+    depts[i].classList.toggle('selected', depts[i].getAttribute('data-dept') === cardState.dept);
+  }
+}
+
+/* ---------- 初始化 ---------- */
+function init() {
+  if (window.__initDone) return;   // 防止 DOMContentLoaded 重复触发导致事件重复绑定
+  window.__initDone = true;
+  /* 防御式绑定:某个元素缺失(如缓存混杂)也不至于让所有按钮失效 */
+  function on(id, fn) {
+    const el = $(id);
+    if (el) el.addEventListener('click', fn);
+    else console.warn('缺失元素:', id);
+  }
+  document.addEventListener('pointerdown', function () {
+    AudioMgr.boot();
+    AudioMgr.startMusic(Store.settings().music);
+  }, { once: true });
+
+  /* 启动流程:回主页 → 加载条 → 首次弹交流群(不在pointerdown内!) */
+  show('scr-home');
+  runLoadBar();
+  if (!window.__testNoAnn) showGroupOnce();   // 测试跳过首次弹窗
+
+  /* 游戏时钟每秒刷新 */
+  setInterval(function () {
+    if (G && $('scr-game').classList.contains('active')) {
+      $('game-clock').textContent = fmtGameTime(gameNow());
+    }
+    if (!$('act-box').classList.contains('hidden')) syncActUI();
+    classTick();
+    /* 烧饼 buff:每 7 秒回复 */
+    if (G && !G.ghost && G.buffUntil && G.buffUntil > Date.now()) {
+      if (!G.buffNext || Date.now() >= G.buffNext) {
+        G.buffNext = Date.now() + 7000;
+        const m = maxFromSan();
+        G.hp = Math.min(G.hp + 5, m.hp);
+        G.sp = Math.min(G.sp + 5, m.sp);
+        pop('烧饼:血量+5 精力+5');
+        updateHUD();
+      }
+    }
+  }, 1000);
+
+  /* 对话头像加载失败回退 */
+  $('dlg-img').addEventListener('error', function () {
+    $('dlg-img').style.display = 'none';
+    $('dlg-icon').style.display = 'block';
+  });
+
+  /* 主页 */
+  on('btn-start', function () {
+    AudioMgr.sfx('open');
+    renderCard();
+    show('scr-card');
+  });
+  on('btn-saves', function () {
+    AudioMgr.sfx('open');
+    renderSaves();
+    show('scr-saves');
+  });
+  on('btn-settings', function () {
+    AudioMgr.sfx('open');
+    syncSettingsUI($('scr-settings'));
+    $('set-box').classList.remove('hidden');
+  });
+  on('btn-announce', function () {
+    AudioMgr.sfx('open');
+    $('announce-box').classList.remove('hidden');
+  });
+  on('btn-announce-close', function () { $('announce-box').classList.add('hidden'); });
+  on('btn-announce-close2', function () { $('announce-box').classList.add('hidden'); });
+  on('btn-changelog', function () {
+    AudioMgr.sfx('open');
+    renderChangelog();
+    $('changelog-box').classList.remove('hidden');
+  });
+  $('btn-changelog-close').addEventListener('click', closeChangelog);
+  $('btn-changelog-close2').addEventListener('click', closeChangelog);
+  on('btn-group', function () {
+    AudioMgr.sfx('open');
+    $('group-box').classList.remove('hidden');
+  });
+  on('btn-group-close', function () {
+    AudioMgr.sfx('tap');
+    $('group-box').classList.add('hidden');
+  });
+  ['btn-rank', 'btn-ach', 'btn-dex', 'btn-more'].forEach(function (id) {
+    $(id).addEventListener('click', function () {
+      AudioMgr.sfx('tap');
+      toast('暂未开放');
+    });
+  });
+
+  /* 存档页 */
+  on('btn-saves-back', function () { show('scr-home'); });
+
+  /* 设置页 */
+  const setBox = $('scr-settings');
+  setBox.querySelectorAll('input[data-music]').forEach(function (el) {
+    el.addEventListener('change', function () { saveSettingsFrom(setBox); syncSettingsUI(setBox); });
+  });
+  setBox.querySelector('input[data-vol]').addEventListener('input', function () { saveSettingsFrom(setBox); });
+  setBox.querySelectorAll('button[data-theme]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      setBox.querySelectorAll('button[data-theme]').forEach(function (b) { b.classList.remove('selected'); });
+      el.classList.add('selected');
+      saveSettingsFrom(setBox);
+    });
+  });
+  setBox.querySelector('input[data-sfx]').addEventListener('change', function () { saveSettingsFrom(setBox); });
+  on('btn-set-back', function () {
+    AudioMgr.sfx('tap');
+    $('set-box').classList.add('hidden');
+    if (!G) show('scr-home');
+  });
+
+  /* 角色卡 */
+  document.querySelectorAll('#card-grade button').forEach(function (el) {
+    el.addEventListener('click', function () {
+      cardState.grade = el.getAttribute('data-grade');
+      renderCard();
+      AudioMgr.sfx('tap');
+    });
+  });
+  document.querySelectorAll('#card-dept button').forEach(function (el) {
+    el.addEventListener('click', function () {
+      cardState.dept = el.getAttribute('data-dept');
+      renderCard();
+      AudioMgr.sfx('tap');
+    });
+  });
+  on('btn-card-back', function () { show('scr-home'); });
+  on('btn-card-back2', function () { show('scr-home'); });
+  document.querySelectorAll('#card-faction .faction').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (el.classList.contains('disabled')) {
+        AudioMgr.sfx('tap');
+        toast(el.getAttribute('data-faction') === 'teacher' ? '「老师」阵营暂未开放' : '「主任」阵营暂未开放');
+      }
+    });
+  });
+  on('btn-card-start', function () {
+    const name = ($('card-name').value || '').trim();
+    const num = $('card-num').value;
+    AudioMgr.sfx('open');
+    newGame(name || '无名同学', cardState.grade, cardState.dept, num);
+  });
+
+  /* 游戏内 */
+  on('btn-map', function () {
+    mapOpen = true;
+    mapMode = 'building';
+    AudioMgr.sfx('open');
+    $('map-class-panel').classList.add('hidden');
+    show('scr-map');
+    renderMap();
+  });
+  $('btn-menu').addEventListener('click', openGmenu);
+  $('btn-act').addEventListener('click', openAct);
+  $('btn-cb').addEventListener('click', openCb);
+  $('btn-cb-attack').addEventListener('click', attackNearby);
+  on('btn-cb-close', function () {
+    AudioMgr.sfx('tap');
+    $('cb-box').classList.add('hidden');
+  });
+
+  /* 背包 */
+  on('btn-bag', function () {
+    AudioMgr.sfx('open');
+    renderBag();
+    $('bag-box').classList.remove('hidden');
+  });
+  on('btn-bag-close', function () {
+    AudioMgr.sfx('tap');
+    $('bag-box').classList.add('hidden');
+  });
+
+  /* 状态详情 */
+  on('btn-status-close', function () {
+    AudioMgr.sfx('tap');
+    $('status-box').classList.add('hidden');
+  });
+
+  /* 行为面板 */
+  on('btn-act-close', function () {
+    AudioMgr.sfx('tap');
+    $('act-box').classList.add('hidden');
+  });
+  on('btn-act-rest', function () { doAct('rest'); });
+  $('busy-cancel').addEventListener('click', cancelBusy);
+  on('btn-act-med', function () { doAct('med'); });
+
+  /* 战斗 */
+  $('btn-foe-attack').addEventListener('click', attackFoe);
+  $('btn-foe-flee').addEventListener('click', fleeBattle);
+
+  /* 地图 */
+  on('btn-map-back', function () {
+    mapOpen = false;
+    AudioMgr.sfx('tap');
+    show('scr-game');
+  });
+  on('btn-map-view', function () {
+    AudioMgr.sfx('tap');
+    mapMode = mapMode === 'building' ? 'all' : 'building';
+    renderMap();
+  });
+  on('btn-map-classes', function () {
+    AudioMgr.sfx('tap');
+    $('map-class-panel').classList.toggle('hidden');
+  });
+  on('btn-stair-up', function () {
+    if (dlgBusy || !G) return;
+    if (G.floor < 5) moveTo(G.nodeId, G.floor + 1, 'up');
+  });
+  on('btn-stair-down', function () {
+    if (dlgBusy || !G) return;
+    if (G.floor > 1) moveTo(G.nodeId, G.floor - 1, 'down');
+  });
+  $('btn-enter-room').addEventListener('click', enterRoom);
+  on('btn-gate-act', function () {
+    if (dlgBusy || !G) return;
+    if (G.won) { showEnd(true); return; }
+    runEvent(buildGateEvent());
+  });
+  on('btn-d-up', function () { moveDir(0, -1); });
+  on('btn-d-down', function () { moveDir(0, 1); });
+  on('btn-d-left', function () { moveDir(-1, 0); });
+  on('btn-d-right', function () { moveDir(1, 0); });
+
+  /* 联系作者 */
+  on('btn-contact', function () {
+    AudioMgr.sfx('open');
+    $('contact-box').classList.remove('hidden');
+  });
+  on('btn-contact-close', function () {
+    AudioMgr.sfx('tap');
+    $('contact-box').classList.add('hidden');
+  });
+  on('btn-copy-qq', function () {
+    AudioMgr.sfx('tap');
+    copyText('1132666296');
+    toast('QQ群号已复制:1132666296');
+  });
+  on('btn-open-qq', function () {
+    AudioMgr.sfx('tap');
+    try {
+      window.location.href = 'mqqwpa://im/chat?chat_type=group&uin=1132666296&version=1&src_type=web';
+    } catch (e) {}
+    setTimeout(function () { toast('若未跳转,请复制群号到 QQ 搜索加入'); }, 1300);
+  });
+
+  /* 游戏内菜单 */
+  const gmBox = $('gmenu');
+  gmBox.querySelectorAll('input[data-music]').forEach(function (el) {
+    el.addEventListener('change', function () { saveSettingsFrom(gmBox); syncSettingsUI(gmBox); });
+  });
+  gmBox.querySelector('input[data-vol]').addEventListener('input', function () { saveSettingsFrom(gmBox); });
+  gmBox.querySelectorAll('button[data-theme]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      gmBox.querySelectorAll('button[data-theme]').forEach(function (b) { b.classList.remove('selected'); });
+      el.classList.add('selected');
+      saveSettingsFrom(gmBox);
+    });
+  });
+  gmBox.querySelector('input[data-sfx]').addEventListener('change', function () { saveSettingsFrom(gmBox); });
+  on('btn-gm-exit', function () {
+    if (G) {
+      persist();
+      G = null;
+    }
+    cancelDlg();
+    closeGmenu();
+    AudioMgr.sfx('tap');
+    toast('已保存,欢迎再回来');
+    show('scr-home');
+  });
+  on('btn-gm-close', function () { closeGmenu(); });
+
+  /* 结局 */
+  on('btn-end-home', function () {
+    G = null;
+    cancelDlg();
+    show('scr-home');
+  });
+
+  applySettings();
+  show('scr-home');
+}
+
+window.addEventListener('DOMContentLoaded', init);
+window.addEventListener('pageshow', function (e) {
+  if (e.persisted) { location.reload(); return; }   // bfcache 恢复旧页面状态:强制刷新
+  if (!G) show('scr-home');
+});
+
+/* ---------- 更新日志 ---------- */
+function runLoadBar() {
+  const ov = $('load-overlay');
+  const fill = $('load-fill');
+  const pct = $('load-pct');
+  if (!ov) return;
+  let p = 0;
+  const t = setInterval(function () {
+    p += 7 + Math.random() * 13;
+    if (p >= 100) {
+      p = 100;
+      clearInterval(t);
+      setTimeout(function () {
+        ov.style.opacity = '0';
+        ov.style.transition = 'opacity 0.4s ease';
+        setTimeout(function () { ov.style.display = 'none'; }, 420);
+      }, 220);
+    }
+    fill.style.width = Math.min(100, p) + '%';
+    pct.textContent = Math.min(100, Math.round(p)) + '%';
+  }, 90);
+}
+
+function closeChangelog() {
+  $('changelog-box').classList.add('hidden');
+}
+function showGroupOnce() {
+  const cfg = Store.settings();
+  if (cfg.groupSeen) return;
+  cfg.groupSeen = true;
+  Store.setSettings(cfg);
+  $('group-box').classList.remove('hidden');
+}
+function renderChangelog() {
+  const box = $('changelog-list');
+  if (!box) return;
+  let html = '';
+  const list = (CFG.CHANGELOG || []).slice().sort(function (a, b) {
+    return String(b.t).localeCompare(String(a.t));
+  });
+  for (let i = 0; i < list.length; i++) {
+    html += '<div class="log-row">' +
+      '<div class="log-head"><b>' + list[i].v + '</b><span class="log-time">' + list[i].t + '</span></div>' +
+      '<div class="log-text">' + list[i].c + '</div>' +
+      '</div>';
+  }
+  box.innerHTML = html;
+}
+
+</script>
+</body>
+</html>
