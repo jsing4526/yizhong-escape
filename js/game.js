@@ -325,10 +325,11 @@ function updateHUD() {
   $('hud-lv').style.borderColor = lv.color;
   $('exp-fill').style.width = Math.min(100, (G.exp || 0) / expNeed() * 100) + '%';
   $('exp-num').textContent = (G.exp || 0) + ' / ' + expNeed();
-  $('hud-form').textContent = G.form;
-  $('hud-form').style.color = FORM_STYLE[G.form] || '#e6edf3';
-  const info = locInfo(G.floor, G.nodeId);
-  $('hud-id').textContent = '身份:' + G.cls + '班 · ' + CFG.floorNames[G.floor] + ' ' + info.name + ' · 攻' + lv.atk + ' 防' + lv.def;
+  const stName = { '清醒': '正常', '恍惚': '疲惫', '恐慌': '精神异常' }[G.form] || G.form;
+  $('hud-state').textContent = stName;
+  $('hud-state').style.color = FORM_STYLE[G.form] || '#e6edf3';
+  $('hud-cls').textContent = G.cls + '班 · 攻' + lv.atk + ' 防' + lv.def;
+  $('hud-pic').textContent = G.pic || '?';
   barFill('hp', G.hp, max.hp); barFill('sp', G.sp, max.sp); barFill('san', G.san, 100);
   $('game-floor').textContent = CFG.floorNames[G.floor];
   $('game-clock').textContent = fmtGameTime(gameNow());
@@ -1788,6 +1789,8 @@ function init() {
   document.addEventListener('pointerdown', function () {
     AudioMgr.boot();
     AudioMgr.startMusic(Store.settings().music);
+  if (window.__testNoAnn) return;   // 测试跳过首次公告
+  showAnnounceOnce();
   }, { once: true });
 
   /* 游戏时钟每秒刷新 */
@@ -1837,9 +1840,21 @@ function init() {
     renderChangelog();
     $('changelog-box').classList.remove('hidden');
   });
-  $('btn-changelog-close').addEventListener('click', function () {
+  $('btn-changelog-close').addEventListener('click', closeChangelog);
+  $('btn-changelog-close2').addEventListener('click', closeChangelog);
+  $('btn-group').addEventListener('click', function () {
+    AudioMgr.sfx('open');
+    $('group-box').classList.remove('hidden');
+  });
+  $('btn-group-close').addEventListener('click', function () {
     AudioMgr.sfx('tap');
-    $('changelog-box').classList.add('hidden');
+    $('group-box').classList.add('hidden');
+  });
+  ['btn-rank', 'btn-ach', 'btn-dex', 'btn-more'].forEach(function (id) {
+    $(id).addEventListener('click', function () {
+      AudioMgr.sfx('tap');
+      toast('暂未开放');
+    });
   });
 
   /* 存档页 */
@@ -2038,6 +2053,17 @@ function init() {
 window.addEventListener('DOMContentLoaded', init);
 
 /* ---------- 更新日志 ---------- */
+function closeChangelog() {
+  $('changelog-box').classList.add('hidden');
+}
+function showAnnounceOnce() {
+  const cfg = Store.settings();
+  if (cfg.annSeen) return;
+  cfg.annSeen = true;
+  Store.setSettings(cfg);
+  renderChangelog();
+  $('changelog-box').classList.remove('hidden');
+}
 function renderChangelog() {
   const box = $('changelog-list');
   if (!box) return;

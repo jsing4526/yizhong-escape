@@ -16,13 +16,20 @@
     <div class="bg-veil"></div>
     <div class="scanline"></div>
     <button class="icon-btn tl" id="btn-saves">📁 存档</button>
-    <button class="icon-btn tl2" id="btn-changelog">📜 更新日志</button>
+    <button class="icon-btn tl2" id="btn-changelog">📢 公告</button>
+    <button class="icon-btn tl3" id="btn-rank">🏆 排行榜</button>
+    <button class="icon-btn tl4" id="btn-ach">🎖️ 成就</button>
+    <button class="icon-btn tl5" id="btn-dex">📖 图鉴</button>
     <button class="icon-btn tr" id="btn-settings">⚙️ 设置</button>
     <div class="home-center">
       <div class="game-logo">YIZHONG·ESCAPE</div>
       <h1 class="game-title">逃离遵化益众</h1>
       <p class="game-subtitle">—— 凌晨两点半,益众的铃声,又响了。</p>
       <button class="btn-big" id="btn-start">开始游戏</button>
+      <div class="home-sub-btns">
+        <button class="btn-sub" id="btn-group">👥 交流群</button>
+        <button class="btn-sub" id="btn-more">📦 其它功能</button>
+      </div>
     </div>
     <div class="home-footer">
       同人小游戏 v0.4.0 · 存档保存在本机浏览器 · 建议使用手机竖屏游玩<br>
@@ -54,6 +61,8 @@
           <label class="pill"><input type="radio" name="setm" value="morning" data-music>晨光钢琴</label>
           <label class="pill"><input type="radio" name="setm" value="night" data-music>夜雾氛围</label>
           <label class="pill"><input type="radio" name="setm" value="star" data-music>星夜电钢</label>
+          <label class="pill"><input type="radio" name="setm" value="bio" data-music>生化危机·氛围</label>
+          <label class="pill"><input type="radio" name="setm" value="horror" data-music>恐怖游戏·精选</label>
         </div>
       </div>
       <div class="set-block">
@@ -136,22 +145,32 @@
     <div class="class-banner hidden" id="class-banner"></div>
     <div class="game-floor" id="game-floor">1F</div>
     <div class="hud">
-      <div class="hud-top">
-        <span class="hud-name" id="hud-name">—</span>
-        <span class="hud-lv" id="hud-lv">Lv.1</span>
-        <span class="hud-form" id="hud-form">清醒</span>
+      <div class="hud-row">
+        <div class="hud-pic" id="hud-pic">?</div>
+        <div class="hud-right">
+          <div class="stat-row"><span class="stat-name">血量</span><div class="stat-bar"><div class="stat-fill" id="hp-fill" style="width:100%"></div></div><span class="stat-num" id="hp-num">100/100</span></div>
+          <div class="stat-row"><span class="stat-name">精力</span><div class="stat-bar"><div class="stat-fill" id="sp-fill" style="width:100%"></div></div><span class="stat-num" id="sp-num">100/100</span></div>
+          <div class="stat-row"><span class="stat-name">SAN</span><div class="stat-bar"><div class="stat-fill" id="san-fill" style="width:100%"></div></div><span class="stat-num" id="san-num">100/100</span></div>
+          <div class="hud-state" id="hud-state">正常</div>
+        </div>
       </div>
-      <div class="exp-row">
-        <div class="exp-bar"><div class="exp-fill" id="exp-fill" style="width:0%"></div></div>
-        <span class="exp-num" id="exp-num">0/5</span>
+      <div class="hud-meta">
+        <div class="hud-meta-l">
+          <span class="hud-name" id="hud-name">—</span>
+          <span class="hud-cls" id="hud-cls">—</span>
+        </div>
+        <div class="hud-meta-r">
+          <span class="hud-lv" id="hud-lv">Lv.1</span>
+          <div class="exp-row">
+            <div class="exp-bar"><div class="exp-fill" id="exp-fill" style="width:0%"></div></div>
+            <span class="exp-num" id="exp-num">0/5</span>
+          </div>
+        </div>
       </div>
-      <div class="hud-id" id="hud-id">身份:—</div>
-      <div class="hud-sub">属性</div>
-      <div class="stat-row"><span class="stat-name">血量</span><div class="stat-bar"><div class="stat-fill" id="hp-fill" style="width:100%"></div></div><span class="stat-num" id="hp-num">100/100</span></div>
-      <div class="stat-row"><span class="stat-name">精力</span><div class="stat-bar"><div class="stat-fill" id="sp-fill" style="width:100%"></div></div><span class="stat-num" id="sp-num">100/100</span></div>
-      <div class="stat-row"><span class="stat-name">SAN</span><div class="stat-bar"><div class="stat-fill" id="san-fill" style="width:100%"></div></div><span class="stat-num" id="san-num">100/100</span></div>
-      <div class="hud-sub">状态</div>
-      <div class="status-col" id="status-col"></div>
+      <div class="hud-anom">
+        <span class="hud-anom-t">异常</span>
+        <div class="status-col" id="status-col"></div>
+      </div>
       <div class="stat-pop" id="stat-pop"></div>
     </div>
     <button class="icon-btn tr" id="btn-map">🗺️ 地图</button>
@@ -233,6 +252,8 @@
           <label class="pill"><input type="radio" name="gmm" value="morning" data-music>晨光钢琴</label>
           <label class="pill"><input type="radio" name="gmm" value="night" data-music>夜雾氛围</label>
           <label class="pill"><input type="radio" name="gmm" value="star" data-music>星夜电钢</label>
+          <label class="pill"><input type="radio" name="gmm" value="bio" data-music>生化危机·氛围</label>
+          <label class="pill"><input type="radio" name="gmm" value="horror" data-music>恐怖游戏·精选</label>
         </div>
       </div>
       <div class="set-block">
@@ -355,14 +376,31 @@
     </div>
   </div>
 
-  <!-- ================= 更新日志 ================= -->
+  <!-- ================= 公告 / 更新日志 ================= -->
   <div class="overlay hidden" id="changelog-box">
-    <div class="sheet">
-      <div class="sheet-title">📜 更新日志</div>
+    <div class="modal-box">
+      <div class="changelog-header">
+        <div class="changelog-title">📢 更新公告</div>
+        <button class="changelog-close" id="btn-changelog-close">✕</button>
+      </div>
+      <div class="announce-text" id="announce-text">下个版本预计在11.28日凌晨更新完成 大家可以进交流群交流一下,不要举报!宣传有度!不要传给老师,发朋友圈发抖音请记得屏蔽老师和某些人,你们难道想看到这么神圣一个游戏完蛋吗😭</div>
+      <div class="changelog-title2">版本记录</div>
       <div class="changelog-list" id="changelog-list"></div>
       <div class="gm-btns">
-        <button class="pill" id="btn-changelog-close">关闭</button>
+        <button class="pill" id="btn-changelog-close2">知道了</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= 交流群 ================= -->
+  <div class="overlay hidden" id="group-box">
+    <div class="modal-box">
+      <div class="changelog-header">
+        <div class="changelog-title">👥 交流群</div>
+        <button class="changelog-close" id="btn-group-close">✕</button>
+      </div>
+      <div class="announce-text">大家可以进群交流,预计今天(2026.11.27)晚上至次日凌晨会更新下一个版本,更新排行榜,图鉴,成就等功能,进群可以联系作者</div>
+      <img class="qr-img" src="assets/images/qr-group.jpg" alt="交流群二维码">
     </div>
   </div>
 
