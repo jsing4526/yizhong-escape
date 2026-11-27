@@ -1786,6 +1786,12 @@ function renderCard() {
 function init() {
   if (window.__initDone) return;   // 防止 DOMContentLoaded 重复触发导致事件重复绑定
   window.__initDone = true;
+  /* 防御式绑定:某个元素缺失(如缓存混杂)也不至于让所有按钮失效 */
+  function on(id, fn) {
+    const el = $(id);
+    if (el) el.addEventListener('click', fn);
+    else console.warn('缺失元素:', id);
+  }
   document.addEventListener('pointerdown', function () {
     AudioMgr.boot();
     AudioMgr.startMusic(Store.settings().music);
@@ -1822,39 +1828,39 @@ function init() {
   });
 
   /* 主页 */
-  $('btn-start').addEventListener('click', function () {
+  on('btn-start', function () {
     AudioMgr.sfx('open');
     renderCard();
     show('scr-card');
   });
-  $('btn-saves').addEventListener('click', function () {
+  on('btn-saves', function () {
     AudioMgr.sfx('open');
     renderSaves();
     show('scr-saves');
   });
-  $('btn-settings').addEventListener('click', function () {
+  on('btn-settings', function () {
     AudioMgr.sfx('open');
     syncSettingsUI($('scr-settings'));
     $('set-box').classList.remove('hidden');
   });
-  $('btn-announce').addEventListener('click', function () {
+  on('btn-announce', function () {
     AudioMgr.sfx('open');
     $('announce-box').classList.remove('hidden');
   });
-  $('btn-announce-close').addEventListener('click', function () { $('announce-box').classList.add('hidden'); });
-  $('btn-announce-close2').addEventListener('click', function () { $('announce-box').classList.add('hidden'); });
-  $('btn-changelog').addEventListener('click', function () {
+  on('btn-announce-close', function () { $('announce-box').classList.add('hidden'); });
+  on('btn-announce-close2', function () { $('announce-box').classList.add('hidden'); });
+  on('btn-changelog', function () {
     AudioMgr.sfx('open');
     renderChangelog();
     $('changelog-box').classList.remove('hidden');
   });
   $('btn-changelog-close').addEventListener('click', closeChangelog);
   $('btn-changelog-close2').addEventListener('click', closeChangelog);
-  $('btn-group').addEventListener('click', function () {
+  on('btn-group', function () {
     AudioMgr.sfx('open');
     $('group-box').classList.remove('hidden');
   });
-  $('btn-group-close').addEventListener('click', function () {
+  on('btn-group-close', function () {
     AudioMgr.sfx('tap');
     $('group-box').classList.add('hidden');
   });
@@ -1866,7 +1872,7 @@ function init() {
   });
 
   /* 存档页 */
-  $('btn-saves-back').addEventListener('click', function () { show('scr-home'); });
+  on('btn-saves-back', function () { show('scr-home'); });
 
   /* 设置页 */
   const setBox = $('scr-settings');
@@ -1882,7 +1888,7 @@ function init() {
     });
   });
   setBox.querySelector('input[data-sfx]').addEventListener('change', function () { saveSettingsFrom(setBox); });
-  $('btn-set-back').addEventListener('click', function () {
+  on('btn-set-back', function () {
     AudioMgr.sfx('tap');
     $('set-box').classList.add('hidden');
     if (!G) show('scr-home');
@@ -1903,8 +1909,8 @@ function init() {
       AudioMgr.sfx('tap');
     });
   });
-  $('btn-card-back').addEventListener('click', function () { show('scr-home'); });
-  $('btn-card-back2').addEventListener('click', function () { show('scr-home'); });
+  on('btn-card-back', function () { show('scr-home'); });
+  on('btn-card-back2', function () { show('scr-home'); });
   document.querySelectorAll('#card-faction .faction').forEach(function (el) {
     el.addEventListener('click', function () {
       if (el.classList.contains('disabled')) {
@@ -1913,7 +1919,7 @@ function init() {
       }
     });
   });
-  $('btn-card-start').addEventListener('click', function () {
+  on('btn-card-start', function () {
     const name = ($('card-name').value || '').trim();
     const num = $('card-num').value;
     AudioMgr.sfx('open');
@@ -1921,7 +1927,7 @@ function init() {
   });
 
   /* 游戏内 */
-  $('btn-map').addEventListener('click', function () {
+  on('btn-map', function () {
     mapOpen = true;
     mapMode = 'building';
     AudioMgr.sfx('open');
@@ -1933,90 +1939,90 @@ function init() {
   $('btn-act').addEventListener('click', openAct);
   $('btn-cb').addEventListener('click', openCb);
   $('btn-cb-attack').addEventListener('click', attackNearby);
-  $('btn-cb-close').addEventListener('click', function () {
+  on('btn-cb-close', function () {
     AudioMgr.sfx('tap');
     $('cb-box').classList.add('hidden');
   });
 
   /* 背包 */
-  $('btn-bag').addEventListener('click', function () {
+  on('btn-bag', function () {
     AudioMgr.sfx('open');
     renderBag();
     $('bag-box').classList.remove('hidden');
   });
-  $('btn-bag-close').addEventListener('click', function () {
+  on('btn-bag-close', function () {
     AudioMgr.sfx('tap');
     $('bag-box').classList.add('hidden');
   });
 
   /* 状态详情 */
-  $('btn-status-close').addEventListener('click', function () {
+  on('btn-status-close', function () {
     AudioMgr.sfx('tap');
     $('status-box').classList.add('hidden');
   });
 
   /* 行为面板 */
-  $('btn-act-close').addEventListener('click', function () {
+  on('btn-act-close', function () {
     AudioMgr.sfx('tap');
     $('act-box').classList.add('hidden');
   });
-  $('btn-act-rest').addEventListener('click', function () { doAct('rest'); });
+  on('btn-act-rest', function () { doAct('rest'); });
   $('busy-cancel').addEventListener('click', cancelBusy);
-  $('btn-act-med').addEventListener('click', function () { doAct('med'); });
+  on('btn-act-med', function () { doAct('med'); });
 
   /* 战斗 */
   $('btn-foe-attack').addEventListener('click', attackFoe);
   $('btn-foe-flee').addEventListener('click', fleeBattle);
 
   /* 地图 */
-  $('btn-map-back').addEventListener('click', function () {
+  on('btn-map-back', function () {
     mapOpen = false;
     AudioMgr.sfx('tap');
     show('scr-game');
   });
-  $('btn-map-view').addEventListener('click', function () {
+  on('btn-map-view', function () {
     AudioMgr.sfx('tap');
     mapMode = mapMode === 'building' ? 'all' : 'building';
     renderMap();
   });
-  $('btn-map-classes').addEventListener('click', function () {
+  on('btn-map-classes', function () {
     AudioMgr.sfx('tap');
     $('map-class-panel').classList.toggle('hidden');
   });
-  $('btn-stair-up').addEventListener('click', function () {
+  on('btn-stair-up', function () {
     if (dlgBusy || !G) return;
     if (G.floor < 5) moveTo(G.nodeId, G.floor + 1, 'up');
   });
-  $('btn-stair-down').addEventListener('click', function () {
+  on('btn-stair-down', function () {
     if (dlgBusy || !G) return;
     if (G.floor > 1) moveTo(G.nodeId, G.floor - 1, 'down');
   });
   $('btn-enter-room').addEventListener('click', enterRoom);
-  $('btn-gate-act').addEventListener('click', function () {
+  on('btn-gate-act', function () {
     if (dlgBusy || !G) return;
     if (G.won) { showEnd(true); return; }
     runEvent(buildGateEvent());
   });
-  $('btn-d-up').addEventListener('click', function () { moveDir(0, -1); });
-  $('btn-d-down').addEventListener('click', function () { moveDir(0, 1); });
-  $('btn-d-left').addEventListener('click', function () { moveDir(-1, 0); });
-  $('btn-d-right').addEventListener('click', function () { moveDir(1, 0); });
+  on('btn-d-up', function () { moveDir(0, -1); });
+  on('btn-d-down', function () { moveDir(0, 1); });
+  on('btn-d-left', function () { moveDir(-1, 0); });
+  on('btn-d-right', function () { moveDir(1, 0); });
 
   /* 联系作者 */
-  $('btn-contact').addEventListener('click', function () {
+  on('btn-contact', function () {
     AudioMgr.sfx('open');
     $('contact-box').classList.remove('hidden');
   });
-  $('btn-contact-close').addEventListener('click', function () {
+  on('btn-contact-close', function () {
     AudioMgr.sfx('tap');
     $('contact-box').classList.add('hidden');
   });
-  $('btn-copy-qq').addEventListener('click', function () {
+  on('btn-copy-qq', function () {
     AudioMgr.sfx('tap');
     copyText('1132666296');
     toast('QQ群号已复制:1132666296');
   });
-  $('btn-open-qq').addEventListener('click', function () {
+  on('btn-open-qq', function () {
     AudioMgr.sfx('tap');
     try {
       window.location.href = 'mqqwpa://im/chat?chat_type=group&uin=1132666296&version=1&src_type=web';
@@ -2038,7 +2044,7 @@ function init() {
     });
   });
   gmBox.querySelector('input[data-sfx]').addEventListener('change', function () { saveSettingsFrom(gmBox); });
-  $('btn-gm-exit').addEventListener('click', function () {
+  on('btn-gm-exit', function () {
     if (G) {
       persist();
       G = null;
@@ -2049,10 +2055,10 @@ function init() {
     toast('已保存,欢迎再回来');
     show('scr-home');
   });
-  $('btn-gm-close').addEventListener('click', function () { closeGmenu(); });
+  on('btn-gm-close', function () { closeGmenu(); });
 
   /* 结局 */
-  $('btn-end-home').addEventListener('click', function () {
+  on('btn-end-home', function () {
     G = null;
     cancelDlg();
     show('scr-home');
