@@ -1789,8 +1789,8 @@ function init() {
   document.addEventListener('pointerdown', function () {
     AudioMgr.boot();
     AudioMgr.startMusic(Store.settings().music);
-  if (window.__testNoAnn) return;   // 测试跳过首次公告
-  showAnnounceOnce();
+  if (window.__testNoAnn) return;   // 测试跳过首次弹窗
+  showGroupOnce();
   }, { once: true });
 
   /* 游戏时钟每秒刷新 */
@@ -1833,8 +1833,14 @@ function init() {
   $('btn-settings').addEventListener('click', function () {
     AudioMgr.sfx('open');
     syncSettingsUI($('scr-settings'));
-    show('scr-settings');
+    $('set-box').classList.remove('hidden');
   });
+  $('btn-announce').addEventListener('click', function () {
+    AudioMgr.sfx('open');
+    $('announce-box').classList.remove('hidden');
+  });
+  $('btn-announce-close').addEventListener('click', function () { $('announce-box').classList.add('hidden'); });
+  $('btn-announce-close2').addEventListener('click', function () { $('announce-box').classList.add('hidden'); });
   $('btn-changelog').addEventListener('click', function () {
     AudioMgr.sfx('open');
     renderChangelog();
@@ -1874,7 +1880,11 @@ function init() {
     });
   });
   setBox.querySelector('input[data-sfx]').addEventListener('change', function () { saveSettingsFrom(setBox); });
-  $('btn-set-back').addEventListener('click', function () { show('scr-home'); });
+  $('btn-set-back').addEventListener('click', function () {
+    AudioMgr.sfx('tap');
+    $('set-box').classList.add('hidden');
+    if (!G) show('scr-home');
+  });
 
   /* 角色卡 */
   document.querySelectorAll('#card-grade button').forEach(function (el) {
@@ -2056,13 +2066,12 @@ window.addEventListener('DOMContentLoaded', init);
 function closeChangelog() {
   $('changelog-box').classList.add('hidden');
 }
-function showAnnounceOnce() {
+function showGroupOnce() {
   const cfg = Store.settings();
-  if (cfg.annSeen) return;
-  cfg.annSeen = true;
+  if (cfg.groupSeen) return;
+  cfg.groupSeen = true;
   Store.setSettings(cfg);
-  renderChangelog();
-  $('changelog-box').classList.remove('hidden');
+  $('group-box').classList.remove('hidden');
 }
 function renderChangelog() {
   const box = $('changelog-list');

@@ -12,15 +12,16 @@
 
   <!-- ================= 主页 ================= -->
   <div id="scr-home" class="screen active">
-    <img class="bg-img" id="home-bg" src="assets/images/gate.jpg" alt="遵化益众中学">
+    <img class="bg-img" id="home-bg" src="assets/images/home.jpg" alt="遵化益众中学">
     <div class="bg-veil"></div>
     <div class="scanline"></div>
     <button class="icon-btn tl" id="btn-saves">📁 存档</button>
-    <button class="icon-btn tl2" id="btn-changelog">📢 公告</button>
+    <button class="icon-btn tl2" id="btn-announce">📢 公告</button>
     <button class="icon-btn tl3" id="btn-rank">🏆 排行榜</button>
     <button class="icon-btn tl4" id="btn-ach">🎖️ 成就</button>
     <button class="icon-btn tl5" id="btn-dex">📖 图鉴</button>
     <button class="icon-btn tr" id="btn-settings">⚙️ 设置</button>
+    <button class="icon-btn tr2" id="btn-changelog">📜 更新日志</button>
     <div class="home-center">
       <div class="game-logo">YIZHONG·ESCAPE</div>
       <h1 class="game-title">逃离遵化益众</h1>
@@ -47,13 +48,14 @@
     <div class="panel-body" id="saves-list"></div>
   </div>
 
-  <!-- ================= 设置 ================= -->
-  <div id="scr-settings" class="screen panel-page">
-    <div class="panel-head">
-      <button class="btn-back" id="btn-set-back">‹ 返回</button>
-      <div class="panel-title">⚙️ 设置</div>
-    </div>
-    <div class="panel-body">
+  <!-- ================= 设置(半屏) ================= -->
+  <div class="overlay hidden" id="set-box">
+    <div class="modal-box" id="scr-settings">
+      <div class="changelog-header">
+        <div class="changelog-title">⚙️ 设置</div>
+        <button class="changelog-close" id="btn-set-back">✕</button>
+      </div>
+      <div class="set-body">
       <div class="set-block">
         <div class="set-label">纯音乐</div>
         <div class="pill-row">
@@ -81,6 +83,7 @@
           <span>音效</span>
           <input type="checkbox" data-sfx checked>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -376,18 +379,30 @@
     </div>
   </div>
 
-  <!-- ================= 公告 / 更新日志 ================= -->
-  <div class="overlay hidden" id="changelog-box">
+  <!-- ================= 公告 ================= -->
+  <div class="overlay hidden" id="announce-box">
     <div class="modal-box">
       <div class="changelog-header">
         <div class="changelog-title">📢 更新公告</div>
-        <button class="changelog-close" id="btn-changelog-close">✕</button>
+        <button class="changelog-close" id="btn-announce-close">✕</button>
       </div>
       <div class="announce-text" id="announce-text">下个版本预计在11.28日凌晨更新完成 大家可以进交流群交流一下,不要举报!宣传有度!不要传给老师,发朋友圈发抖音请记得屏蔽老师和某些人,你们难道想看到这么神圣一个游戏完蛋吗😭</div>
-      <div class="changelog-title2">版本记录</div>
+      <div class="gm-btns">
+        <button class="pill" id="btn-announce-close2">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 更新日志 ================= -->
+  <div class="overlay hidden" id="changelog-box">
+    <div class="modal-box">
+      <div class="changelog-header">
+        <div class="changelog-title">📜 更新日志</div>
+        <button class="changelog-close" id="btn-changelog-close">✕</button>
+      </div>
       <div class="changelog-list" id="changelog-list"></div>
       <div class="gm-btns">
-        <button class="pill" id="btn-changelog-close2">知道了</button>
+        <button class="pill" id="btn-changelog-close2">关闭</button>
       </div>
     </div>
   </div>
