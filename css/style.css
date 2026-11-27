@@ -1232,3 +1232,66 @@ body.light .hud {
 /* 自绘按钮图标 */
 .ic { width: 15px; height: 15px; vertical-align: -2.5px; margin-right: 4px; }
 .btn-sub .ic { width: 14px; height: 14px; }
+
+/* ---------- v0.5.3 ---------- */
+/* 对话头像:显示图片上半部分(修复值班老师看不见头) */
+.dlg-portrait img { object-position: center 8%; }
+
+/* 主页花体(可读的书法风) */
+.game-logo, .game-title, .game-subtitle, .home-footer, .btn-big {
+  font-family: "STXingkai", "华文行楷", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "FZKai-Z03S", cursive, serif;
+}
+.game-title {
+  background: linear-gradient(120deg, #ffd97a 10%, #7ad7ff 45%, #ff9ec4 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 8px rgba(63, 208, 245, 0.35));
+}
+.game-subtitle { color: #9db6cc; font-size: 14px; letter-spacing: 2px; }
+.home-footer { color: rgba(200, 220, 240, 0.8); }
+.btn-big { color: #fff; }
+
+/* 进主页加载条:横线渐变色 */
+.load-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle at 50% 40%, #0a1420, #03060b 75%);
+}
+.load-brand {
+  font-family: "STXingkai", "华文行楷", "Kaiti SC", "STKaiti", "KaiTi", "楷体", cursive, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(120deg, #ffd97a, #7ad7ff 55%, #ff9ec4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.load-track {
+  width: 66%;
+  max-width: 300px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.load-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3b9eff, #8b5cf6, #ff7ab8);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.8);
+  transition: width 0.18s ease;
+}
+.load-pct { font-size: 11px; color: #7fa8d8; letter-spacing: 2px; }
+
+/* 上课横幅下移,避开属性栏 */
+.class-banner { top: 202px; }

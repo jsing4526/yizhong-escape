@@ -1789,6 +1789,8 @@ function init() {
   document.addEventListener('pointerdown', function () {
     AudioMgr.boot();
     AudioMgr.startMusic(Store.settings().music);
+  show('scr-home');
+  runLoadBar();
   if (window.__testNoAnn) return;   // 测试跳过首次弹窗
   showGroupOnce();
   }, { once: true });
@@ -2061,8 +2063,31 @@ function init() {
 }
 
 window.addEventListener('DOMContentLoaded', init);
+window.addEventListener('pageshow', function () { if (!G) show('scr-home'); });   // 防止浏览器恢复旧页面状态
 
 /* ---------- 更新日志 ---------- */
+function runLoadBar() {
+  const ov = $('load-overlay');
+  const fill = $('load-fill');
+  const pct = $('load-pct');
+  if (!ov) return;
+  let p = 0;
+  const t = setInterval(function () {
+    p += 7 + Math.random() * 13;
+    if (p >= 100) {
+      p = 100;
+      clearInterval(t);
+      setTimeout(function () {
+        ov.style.opacity = '0';
+        ov.style.transition = 'opacity 0.4s ease';
+        setTimeout(function () { ov.style.display = 'none'; }, 420);
+      }, 220);
+    }
+    fill.style.width = Math.min(100, p) + '%';
+    pct.textContent = Math.min(100, Math.round(p)) + '%';
+  }, 90);
+}
+
 function closeChangelog() {
   $('changelog-box').classList.add('hidden');
 }
@@ -2077,8 +2102,10 @@ function renderChangelog() {
   const box = $('changelog-list');
   if (!box) return;
   let html = '';
-  const list = CFG.CHANGELOG || [];
-  for (let i = list.length - 1; i >= 0; i--) {
+  const list = (CFG.CHANGELOG || []).slice().sort(function (a, b) {
+    return String(b.t).localeCompare(String(a.t));
+  });
+  for (let i = 0; i < list.length; i++) {
     html += '<div class="log-row">' +
       '<div class="log-head"><b>' + list[i].v + '</b><span class="log-time">' + list[i].t + '</span></div>' +
       '<div class="log-text">' + list[i].c + '</div>' +
