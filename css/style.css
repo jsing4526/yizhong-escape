@@ -1183,7 +1183,7 @@ body.light .hud {
 .sheet-title { font-size: 16px; color: #cfe0ff; letter-spacing: 0.05em; }
 /* 整页面板(存档/角色卡)也做成居中卡片 */
 .panel-page {
-  display: flex;
+  /* 注意:不能写 display:flex,否则会覆盖 .screen 的 display:none,导致存档页/角色卡永远显示 */
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -1191,6 +1191,7 @@ body.light .hud {
   padding: 16px 14px;
   background: rgba(4, 8, 14, 0.55) !important;
 }
+.panel-page.active { display: flex; }
 .panel-head {
   width: 100%;
   max-width: 460px;
