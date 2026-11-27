@@ -1298,3 +1298,9 @@ body.light .hud {
 
 /* 加载条不拦截点击 */
 .load-overlay { pointer-events: none; }
+
+/* 加载条纯CSS兜底:JS失效时也能自动走完并淡出 */
+.load-fill { animation: loadcss 2.2s linear 2.8s forwards; }
+@keyframes loadcss { from { width: 0%; } to { width: 100%; } }
+.load-overlay { animation: loadfade 0.5s ease 5.2s forwards; }
+@keyframes loadfade { to { opacity: 0; visibility: hidden; } }

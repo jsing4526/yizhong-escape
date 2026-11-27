@@ -2070,7 +2070,10 @@ function init() {
 }
 
 window.addEventListener('DOMContentLoaded', init);
-window.addEventListener('pageshow', function () { if (!G) show('scr-home'); });   // 防止浏览器恢复旧页面状态
+window.addEventListener('pageshow', function (e) {
+  if (e.persisted) { location.reload(); return; }   // bfcache 恢复旧页面状态:强制刷新
+  if (!G) show('scr-home');
+});
 
 /* ---------- 更新日志 ---------- */
 function runLoadBar() {
